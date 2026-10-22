@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>李玄烨 · 设备软件与业务系统</title>
-  <meta name="description" content="李玄烨的个人网站。半导体设备 EAP / SECS-GEM、上位机界面，以及可打开源码的公开项目。">
+  <meta name="description" content="李玄烨的个人网站。现于南充惠科做 EAP 建厂导入，也做过半导体设备 SECS/GEM 与公开工程项目。">
   <meta name="theme-color" content="#101614">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -39,7 +39,7 @@
           <p class="kicker"><i></i> Equipment software · Chengdu / Hangzhou</p>
           <h1 id="name">李玄烨</h1>
           <p class="role">GEM / EAP 软件开发</p>
-          <p class="lede">我做半导体设备软件：机台状态、SECS/GEM 通信、配方和报警，以及旁边的业务界面。下面带仓库地址的项目，任何人都可以打开源码。客户现场程序不放在这里。</p>
+          <p class="lede">我做半导体设备软件。现在在南充惠科参与建厂阶段的 EAP 导入、设备 FAT 和生产爬坡。之前在苏州旭循写过机台的 SECS/GEM。下面带仓库地址的项目可以打开源码，工厂现场程序不放在这里。</p>
           <div class="hero-actions">
             <a class="btn" href="#projects">看项目</a>
             <a class="btn btn-ghost" href="https://github.com/lixuanye123" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -83,8 +83,8 @@
         <div class="facts-grid">
           <div class="fact">
             <small>现在</small>
-            <strong>EAP</strong>
-            <span>苏州旭循 · 设备自动化</span>
+            <strong>惠科</strong>
+            <span>南充 · EAP 建厂导入</span>
           </div>
           <div class="fact">
             <small>公开工程</small>
@@ -112,7 +112,7 @@
             <p class="section-kicker">Projects</p>
             <h2>做过的项目</h2>
           </div>
-          <p>EAP、上位机和一键发布器有公开仓库，点进去就能看代码。售后数据、识别和竞赛是工作和比赛，没有对外源码。</p>
+          <p>南充惠科是当前工作，没有对外源码。EAP 示例、上位机和一键发布器有公开仓库。售后数据、识别和竞赛也没有对外源码。</p>
         </div>
         <div class="filters" role="toolbar" aria-label="筛选项目">
           <button type="button" data-filter="all" aria-pressed="true">全部</button>
@@ -122,17 +122,58 @@
           <button type="button" data-filter="campus" aria-pressed="false">竞赛</button>
         </div>
         <nav class="jump" aria-label="项目目录">
-          <a href="#eap">01 EAP</a>
-          <a href="#ui">02 上位机</a>
-          <a href="#publisher">03 一键发布</a>
-          <a href="#solera">04 售后数据</a>
-          <a href="#vision">05 动物识别</a>
-          <a href="#robot">06 巡检机器人</a>
+          <a href="#hkc">01 惠科</a>
+          <a href="#eap">02 EAP</a>
+          <a href="#ui">03 上位机</a>
+          <a href="#publisher">04 一键发布</a>
+          <a href="#solera">05 售后数据</a>
+          <a href="#vision">06 动物识别</a>
+          <a href="#robot">07 巡检机器人</a>
         </nav>
 
-        <article class="case" id="eap" data-cat="industrial">
+        <article class="case" id="hkc" data-cat="industrial">
           <div>
-            <p class="index-no">01 · 公开仓库</p>
+            <p class="index-no">01 · 在职</p>
+            <h3>南充惠科 EAP 建厂导入</h3>
+            <p class="org">南充惠科 · EAP 工程师 · 2026.07 — 至今</p>
+            <p class="summary">建厂阶段把 EAP 从 0 做到上线：设备接入、自动化需求、验收测试，再到产线投产和爬坡。</p>
+            <ul class="duties">
+              <li>参与 EAP 建置和设备接入，配合梳理自动化需求，做上线前准备。</li>
+              <li>参与设备 FAT，和设备厂商及内部团队一起做测试验证、问题跟踪和整改闭环。</li>
+              <li>生产导入和爬坡期间跟设备联机与现场异常，配合定位问题，保障系统稳定运行。</li>
+            </ul>
+            <ul class="tags">
+              <li>EAP</li>
+              <li>设备接入</li>
+              <li>FAT</li>
+              <li>生产爬坡</li>
+            </ul>
+          </div>
+          <div class="flow">
+            <p class="flow-label">现场阶段</p>
+            <div class="flow-track">
+              <article>
+                <strong>导入</strong>
+                <span>建厂，EAP 从 0 到 1</span>
+              </article>
+              <span class="arrow" aria-hidden="true">→</span>
+              <article>
+                <strong>FAT</strong>
+                <span>验收测试与整改闭环</span>
+              </article>
+              <span class="arrow" aria-hidden="true">→</span>
+              <article>
+                <strong>爬坡</strong>
+                <span>联机、异常、稳定运行</span>
+              </article>
+            </div>
+            <figcaption>在职工厂项目，没有公开源码。</figcaption>
+          </div>
+        </article>
+
+        <article class="case case-flip" id="eap" data-cat="industrial">
+          <div>
+            <p class="index-no">02 · 公开仓库</p>
             <h3>设备自动化 EAP</h3>
             <p class="org">C# / .NET · HSMS / SECS-II · RabbitMQ · Vue 3 · Spring Boot</p>
             <p class="summary">一套可以在本机跑起来的设备自动化程序。模拟机台走 HSMS，Host 负责作业编排，MES 命令和事件走 RabbitMQ。旁边的看板用 Spring Boot 收事件，再用 WebSocket 推到 Vue。</p>
@@ -168,13 +209,13 @@
               <div><strong>eap.commands</strong><span>MES 命令进入 Host</span></div>
               <div><strong>eap.events</strong><span>状态、报警、作业事件出去</span></div>
             </div>
-            <figcaption>这是公开示例的结构。在职客户机台的程序另有仓库，不在这个网站上。</figcaption>
+            <figcaption>这是公开示例的结构。南充惠科和苏州旭循的现场程序不在这个网站上。</figcaption>
           </div>
         </article>
 
-        <article class="case case-flip" id="ui" data-cat="industrial">
+        <article class="case" id="ui" data-cat="industrial">
           <div>
-            <p class="index-no">02 · 公开仓库</p>
+            <p class="index-no">03 · 公开仓库</p>
             <h3>设备上位机界面</h3>
             <p class="org">C# · WinForms · AK_UI_Designer</p>
             <p class="summary">面向半导体设备操作的桌面界面，把配方、报警、作业、维护和晶圆同步拆成独立画面，而不是挤在一个窗口里。</p>
@@ -212,9 +253,9 @@
           </div>
         </article>
 
-        <article class="case" id="publisher" data-cat="product">
+        <article class="case case-flip" id="publisher" data-cat="product">
           <div>
-            <p class="index-no">03 · 公开仓库</p>
+            <p class="index-no">04 · 公开仓库</p>
             <h3>一键发布器</h3>
             <p class="org">Electron 35 · Vue 3 · TypeScript · Playwright</p>
             <p class="summary">Windows 桌面应用。在本机用 AI 写稿、改稿，再发到知乎、微信公众号、小红书、B 站、视频号和抖音。草稿、登录会话和 API Key 只留在本机。</p>
@@ -256,9 +297,9 @@
           </div>
         </article>
 
-        <article class="case case-flip" id="solera" data-cat="product">
+        <article class="case" id="solera" data-cat="product">
           <div>
-            <p class="index-no">04 · 工作项目</p>
+            <p class="index-no">05 · 工作项目</p>
             <h3>汽车售后数据协同</h3>
             <p class="org">翱特信息系统（中国）成都分公司 · Solera | Audatex<br>助理软件工程师 · 2025.09 — 2025.11</p>
             <p class="summary">汽车后市场的维修和维保数据要先录入，再校验，然后同步到另一套系统。我做接口、状态流转和业务界面。</p>
@@ -295,9 +336,9 @@
           </div>
         </article>
 
-        <article class="case" id="vision" data-cat="vision">
+        <article class="case case-flip" id="vision" data-cat="vision">
           <div>
-            <p class="index-no">05 · 实习</p>
+            <p class="index-no">06 · 实习</p>
             <h3>动物智能识别</h3>
             <p class="org">华清远见 · 软件开发实习生 · 2024.09 — 2024.11</p>
             <p class="summary">识别野外或养殖环境里的多种动物。链路是摄像头采集、边缘侧计算，再到云端。离线时也能认，网络恢复后可以远程看。</p>
@@ -325,9 +366,9 @@
           </figure>
         </article>
 
-        <article class="case case-flip" id="robot" data-cat="campus">
+        <article class="case" id="robot" data-cat="campus">
           <div>
-            <p class="index-no">06 · 竞赛</p>
+            <p class="index-no">07 · 竞赛</p>
             <h3>轨道巡检机器人</h3>
             <p class="org">西华大学 · 队长 · 2023.11</p>
             <p class="summary">第三届四川省大学生安全与应急创新实践大赛一等奖，作品是《轨道巡检机器人》。我负责开发板程序：发现烟雾或火焰后报警，并做降水处理。</p>
@@ -376,14 +417,21 @@
             <p class="section-kicker">Experience</p>
             <h2>经历</h2>
           </div>
-          <p>在职做的是真实机台。公开仓库是同一类技术的可运行示例，两者不是同一份代码。</p>
+          <p>当前在南充惠科。苏州旭循是上一份设备软件工作。公开仓库是同一类技术的可运行示例，不是工厂现场代码。</p>
         </div>
         <ol class="timeline">
           <li class="t-item">
-            <p class="when">2026.02 — 至今</p>
+            <p class="when">2026.07 — 至今</p>
             <div>
-              <h3>苏州旭循科技 <span class="now">在职</span></h3>
-              <p>EAP 软件开发。负责等离子去胶机、激光划片机一类设备的状态控制、SECS/GEM（HSMS）和 MES 联调，包括配方下发、槽位和载具状态、报警、数据采集。通信不稳时补超时重试和断线重连，并用异步把高频采集里的死锁和丢消息压下去。</p>
+              <h3>南充惠科 <span class="now">在职</span></h3>
+              <p>EAP 工程师。参与建厂阶段 EAP 从 0 到 1 的建设与导入，配合设备接入、自动化需求梳理和上线准备。参与设备 FAT，跟进测试、整改和验证。生产导入和爬坡期间跟联机与现场异常，配合定位问题。</p>
+            </div>
+          </li>
+          <li class="t-item">
+            <p class="when">2026.02 — 2026.06</p>
+            <div>
+              <h3>苏州旭循科技</h3>
+              <p>EAP 软件开发工程师。负责等离子去胶机、激光划片机的 EAP/GEM：Recipe 下发、Slot / Carrier Map、ALID 报警和 DVVAL 采集。按 SECS/GEM（HSMS）写 Stream / Function，并参与设备与 MES 联调。用 C# 异步并发处理通信模块里的线程死锁和消息丢失。</p>
             </div>
           </li>
           <li class="t-item">
@@ -521,7 +569,7 @@
       <div class="wrap">
         <p class="section-kicker">Contact</p>
         <h2>直接联系</h2>
-        <p class="contact-lead">如果在找做设备软件或业务系统的人，发邮件或打电话就行。现居意向是成都或杭州，人在苏州做 EAP。</p>
+        <p class="contact-lead">如果在找做设备软件或业务系统的人，发邮件或打电话就行。现在在南充惠科做 EAP，求职地是成都或杭州。</p>
         <div class="contact-grid">
           <a class="contact-card" href="mailto:1224846840@qq.com">
             <span>
