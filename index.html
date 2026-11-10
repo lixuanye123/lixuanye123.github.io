@@ -1,599 +1,471 @@
 <!DOCTYPE html>
-<html class="no-js" lang="zh-CN">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>李玄烨 · 设备软件与业务系统</title>
-  <meta name="description" content="李玄烨的个人网站。现于南充惠科做 EAP 建厂导入，也做过半导体设备 SECS/GEM 与公开工程项目。">
-  <meta name="theme-color" content="#101614">
+  <title>李玄烨 · EAP 工程师 · Fab 自动化</title>
+  <meta name="description" content="李玄烨，EAP 工程师。在设备商写过机台的 SECS/GEM 接口，现在在南充惠科参与建厂阶段的 EAP 导入、设备 FAT 和投产爬坡。">
+  <meta property="og:title" content="李玄烨 · EAP 工程师 · Fab 自动化">
+  <meta property="og:description" content="SECS/GEM 的两端都做过：设备商的机台 GEM 接口，Fab 的 EAP 建厂导入。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lixuanye123.github.io/">
+  <meta name="theme-color" content="#090b0c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body>
-  <a class="skip" href="#projects">跳到项目</a>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top">
-        <span class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <span class="brand-name">
-          <strong>李玄烨</strong>
-          <small>XUANYE LI</small>
-        </span>
+  <a class="skip" href="#experience">跳到经历</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" aria-label="李玄烨，回到顶部">
+        <span class="tower" aria-hidden="true"><i></i><i></i><i class="lit"></i></span>
+        <strong>李玄烨</strong>
+        <small>EAP ENGINEER</small>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-      <nav id="site-nav" class="nav-links" aria-label="页内">
-        <a href="#projects">项目</a>
+      <nav class="nav" aria-label="页内导航">
+        <a href="#layer">链路</a>
         <a href="#experience">经历</a>
-        <a href="#skills">能力</a>
-        <a href="#education">教育</a>
+        <a href="#projects">项目</a>
+        <a href="#skills">技能</a>
         <a href="#contact">联系</a>
       </nav>
+      <p class="status" aria-hidden="true">
+        <span class="led"></span>ONLINE / REMOTE
+        <span class="clock" data-clock>--:--:--</span>
+      </p>
     </div>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="name">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker"><i></i> Equipment software · Chengdu / Hangzhou</p>
+      <svg class="wafer" viewBox="0 0 600 600" aria-hidden="true" data-wafer>
+        <circle cx="300" cy="300" r="297"></circle>
+        <path d="M291 597 L300 585 L309 597"></path>
+        <g></g>
+      </svg>
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="ping"><b>S1F1 W</b>　Are You There?</p>
           <h1 id="name">李玄烨</h1>
-          <p class="role">GEM / EAP 软件开发</p>
-          <p class="lede">我做半导体设备软件。现在在南充惠科参与建厂阶段的 EAP 导入、设备 FAT 和生产爬坡。之前在苏州旭循写过机台的 SECS/GEM。下面带仓库地址的项目可以打开源码，工厂现场程序不放在这里。</p>
-          <div class="hero-actions">
+          <p class="role">EAP 工程师<span>/</span>Fab 自动化</p>
+          <p class="hook">SECS/GEM 的<em>两端</em>，我都做过。</p>
+          <p class="lede">在设备商，我给等离子去胶机和激光划片机写 GEM 接口，和晶圆厂 MES 联调到通过验收。现在在南充惠科，参与建厂阶段的 EAP 导入、设备 FAT 和投产爬坡。</p>
+          <div class="actions">
+            <a class="btn btn-main" href="#experience">看经历</a>
             <a class="btn" href="#projects">看项目</a>
-            <a class="btn btn-ghost" href="https://github.com/lixuanye123" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://github.com/lixuanye123" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a>
           </div>
-          <p class="hero-note">西华大学 · 计算机科学与技术 · 2025 届</p>
+          <dl class="facts">
+            <div><dt>现职</dt><dd>南充惠科 · EAP 工程师</dd></div>
+            <div><dt>主力</dt><dd>C# / .NET 8 · SECS/GEM（HSMS）</dd></div>
+            <div><dt>意向</dt><dd>EAP / GEM 软件工程师 · 成都 / 杭州</dd></div>
+            <div><dt>学历</dt><dd>西华大学 · 计算机科学与技术 · 本科</dd></div>
+          </dl>
         </div>
-        <figure class="panel">
-          <div class="panel-top">
-            <strong>联机示意</strong>
-            <span class="eyebrow"><span class="dot" aria-hidden="true"></span>HSMS</span>
+
+        <figure class="console" data-console aria-label="一段模拟的 HSMS 会话：建立通信、切到 Online Remote、下发配方、逐片加工并上报数据、处理报警、断线后自动重连。">
+          <div class="con-bar">
+            <span><span class="tower tower-live" data-tower aria-hidden="true"><i></i><i></i><i class="lit"></i></span>HOST ⇄ ASHER-01 · LP1</span>
+            <span data-st="conn" data-tone="ok">HSMS SELECTED</span>
           </div>
-          <div class="pills" aria-hidden="true">
-            <span>Offline</span>
-            <span>Online Local</span>
-            <span class="is-on">Online Remote</span>
+          <dl class="con-states">
+            <div><dt>COMM</dt><dd data-st="comm" data-tone="ok">COMMUNICATING</dd></div>
+            <div><dt>CONTROL</dt><dd data-st="control" data-tone="ok">ONLINE / REMOTE</dd></div>
+            <div><dt>PROCESS</dt><dd data-st="process" data-tone="run">EXECUTING</dd></div>
+          </dl>
+          <div class="con-body" aria-hidden="true">
+            <ol class="log" data-log>
+              <li class="tx"><time>09:12:01</time><span class="way">H→E</span><b>S1F13</b><span class="msg">Establish Communications</span><span class="ack ok">S1F14 ✓</span></li>
+              <li class="tx"><time>09:12:02</time><span class="way">H→E</span><b>S1F17</b><span class="msg">Request ON-LINE</span><span class="ack ok">S1F18 ✓</span></li>
+              <li class="tx"><time>09:12:02</time><span class="way">H→E</span><b>S2F37</b><span class="msg">Enable Event Reports</span><span class="ack ok">S2F38 ✓</span></li>
+              <li class="rx"><time>09:12:03</time><span class="way">E→H</span><b>S6F11</b><span class="msg">CEID 3010 CarrierArrived · LP1</span><span class="ack ok">S6F12 ✓</span></li>
+              <li class="rx"><time>09:12:04</time><span class="way">E→H</span><b>S6F11</b><span class="msg">CEID 3014 SlotMap · 13 / 25</span><span class="ack ok">S6F12 ✓</span></li>
+              <li class="tx"><time>09:12:05</time><span class="way">H→E</span><b>S7F3</b><span class="msg">PP Send · ASH-O2-60S</span><span class="ack ok">S7F4 ✓</span></li>
+              <li class="tx"><time>09:12:05</time><span class="way">H→E</span><b>S2F41</b><span class="msg">PP-SELECT · ASH-O2-60S</span><span class="ack ok">S2F42 ✓</span></li>
+              <li class="tx"><time>09:12:06</time><span class="way">H→E</span><b>S2F41</b><span class="msg">START</span><span class="ack ok">S2F42 ✓</span></li>
+              <li class="rx"><time>09:12:07</time><span class="way">E→H</span><b>S6F11</b><span class="msg">CEID 4001 ProcessStart</span><span class="ack ok">S6F12 ✓</span></li>
+              <li class="rx"><time>09:12:08</time><span class="way">E→H</span><b>S6F11</b><span class="msg">WaferEnd #01 · 601 W · 1.20 Torr</span><span class="ack ok">S6F12 ✓</span></li>
+              <li class="rx"><time>09:12:08</time><span class="way">E→H</span><b>S6F11</b><span class="msg">WaferEnd #02 · 598 W · 1.21 Torr</span><span class="ack ok">S6F12 ✓</span></li>
+              <li class="rx"><time>09:12:09</time><span class="way">E→H</span><b>S6F11</b><span class="msg">WaferEnd #03 · 600 W · 1.19 Torr</span><span class="ack ok">S6F12 ✓</span></li>
+            </ol>
+            <div class="foup">
+              <p>FOUP<span>25</span></p>
+              <ol class="slots" data-slots>
+                <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                <li class="in"></li><li class="in"></li><li></li><li class="in"></li><li class="in"></li><li class="in"></li><li></li>
+                <li class="in"></li><li class="in"></li><li class="in"></li><li class="in"></li><li class="run"></li>
+                <li class="done"></li><li class="done"></li><li class="done"></li>
+              </ol>
+              <p><span>01</span></p>
+            </div>
           </div>
-          <ol class="log">
-            <li><span>00:00:01</span><b>S1F13</b><span>Establish Communications</span></li>
-            <li><span>00:00:01</span><b>S1F14</b><span>COMMACK = 0</span></li>
-            <li><span>00:00:04</span><b>S2F41</b><span>PP-SELECT · RCP-A</span></li>
-            <li><span>00:00:06</span><b>S6F11</b><span>CEID ProcessEnd</span></li>
-          </ol>
-          <div class="slot-head">
-            <span>FOUP-A · Slot map</span>
-            <span>8 / 25</span>
-          </div>
-          <div class="slots" aria-hidden="true">
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
-            <span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <figcaption>结构示意，不是客户现场画面。公开示例见下方 EAP 仓库。</figcaption>
+          <figcaption>模拟会话 · 消息编排参照 SEMI E5 / E30 / E37</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="facts" aria-label="概览">
-      <div class="wrap">
-        <div class="facts-grid">
-          <div class="fact">
-            <small>现在</small>
-            <strong>惠科</strong>
-            <span>南充 · EAP 建厂导入</span>
+    <section class="sec" id="layer">
+      <div class="wrap sec-in">
+        <div class="rail">
+          <p class="code"><b>S1F13</b>Establish Communications</p>
+          <h2>我在哪一层</h2>
+          <p class="rail-note">EAP 夹在机台和 MES 中间。这条链路的两头，我各做过一段。</p>
+        </div>
+        <div class="sec-body">
+          <div class="chain" role="img" aria-label="链路：机台通过 HSMS 和 SECS-II 连接 EAP，EAP 再连接 MES。">
+            <div class="node node-eq">
+              <span class="node-k">EQUIPMENT</span>
+              <strong>机台</strong>
+              <span>去胶机 · 划片机</span>
+            </div>
+            <div class="wire">
+              <span class="wire-k">HSMS · SECS-II</span>
+              <i></i><i class="rev"></i>
+              <span class="wire-m">S6F11 ▸　S5F1 ▸　◂ S2F41</span>
+            </div>
+            <div class="node node-eap">
+              <span class="node-k">HOST</span>
+              <strong>EAP</strong>
+              <span>联机 · 作业 · 数据采集</span>
+            </div>
+            <div class="wire">
+              <span class="wire-k">指令 · 事件</span>
+              <i></i><i class="rev"></i>
+              <span class="wire-m">状态上报 ▸　◂ 指令下发</span>
+            </div>
+            <div class="node">
+              <span class="node-k">FACTORY</span>
+              <strong>MES</strong>
+              <span>批次 · 配方 · 派工</span>
+            </div>
           </div>
-          <div class="fact">
-            <small>公开工程</small>
-            <strong>4</strong>
-            <span>仓库可直接打开</span>
-          </div>
-          <div class="fact">
-            <small>2023</small>
-            <strong>一等奖</strong>
-            <span>省安全与应急创新实践大赛</span>
-          </div>
-          <div class="fact">
-            <small>语言</small>
-            <strong>C#</strong>
-            <span>.NET · Vue · Java · 英文协作</span>
+
+          <div class="sides">
+            <article class="side side-eq">
+              <p class="side-k"><b>设备侧</b>苏州旭循 · 2026.02 — 2026.06</p>
+              <h3>让机台说得出标准的 GEM</h3>
+              <ul>
+                <li>Recipe 下发、Slot / Carrier Map、ALID 报警、DVVAL 数据采集</li>
+                <li>Stream / Function 消息处理，超时重试与断线重连</li>
+                <li>和晶圆厂 MES 端到端联调，机台通过厂内验收</li>
+              </ul>
+            </article>
+            <article class="side side-fab">
+              <p class="side-k"><b>工厂侧</b>南充惠科 · 2026.07 — 至今</p>
+              <h3>把一座新厂的机台接进 EAP</h3>
+              <ul>
+                <li>建厂阶段 EAP 从 0 到 1 的建设与导入</li>
+                <li>设备接入、自动化需求梳理、上线准备</li>
+                <li>设备 FAT、整改闭环，投产与爬坡期的现场保障</li>
+              </ul>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Projects</p>
-            <h2>做过的项目</h2>
-          </div>
-          <p>南充惠科是当前工作，没有对外源码。EAP 示例、上位机和一键发布器有公开仓库。售后数据、识别和竞赛也没有对外源码。</p>
+    <section class="sec" id="experience">
+      <div class="wrap sec-in">
+        <div class="rail">
+          <p class="code"><b>S6F11</b>Event Report</p>
+          <h2>经历</h2>
+          <p class="rail-note">从业务系统，到设备商，再到 Fab。</p>
         </div>
-        <div class="filters" role="toolbar" aria-label="筛选项目">
-          <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="industrial" aria-pressed="false">设备软件</button>
-          <button type="button" data-filter="product" aria-pressed="false">业务系统</button>
-          <button type="button" data-filter="vision" aria-pressed="false">视觉</button>
-          <button type="button" data-filter="campus" aria-pressed="false">竞赛</button>
+        <div class="sec-body">
+          <ol class="jobs">
+            <li class="job">
+              <p class="when">2026.07 — 至今</p>
+              <div>
+                <h3>南充惠科<span class="tag tag-fab">工厂侧</span><span class="tag tag-now">在职</span></h3>
+                <p class="title">EAP 工程师</p>
+                <ul class="pts">
+                  <li>参与建厂阶段 EAP 系统从 0 到 1 的建设与导入，负责设备接入、自动化需求梳理和上线准备。</li>
+                  <li>参与设备 FAT，和设备厂商、内部团队一起完成测试验证、问题跟踪与整改闭环。</li>
+                  <li>支持生产导入和爬坡阶段的 EAP 运行，跟进设备联机与现场异常，定位问题，保障系统稳定。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="job">
+              <p class="when">2026.02 — 2026.06</p>
+              <div>
+                <h3>苏州旭循科技<span class="tag tag-eq">设备侧</span></h3>
+                <p class="title">EAP 软件开发工程师 · 半导体整机设备商</p>
+                <ul class="pts">
+                  <li>负责等离子去胶机、激光划片机的 EAP / GEM 功能开发：Recipe 下发、Slot / Carrier Map 状态监控、ALID 报警、DVVAL 数据采集。</li>
+                  <li>基于 SECS/GEM（HSMS）开发 Stream / Function 消息处理，完成设备与 MES 联调。</li>
+                  <li>用 C# 异步并发重构通信模块，解决高频数据采集下的线程死锁和消息丢失。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="job">
+              <p class="when">2025.09 — 2025.11</p>
+              <div>
+                <h3>翱特信息系统（中国）· Solera</h3>
+                <p class="title">助理软件工程师 · 全栈开发 · 全英文协作</p>
+                <ul class="pts">
+                  <li>用 C# .NET 8 开发 RESTful API，实现业务数据的采集、校验和跨系统同步；用 React 18 开发业务录入、状态可视化和数据对比。</li>
+                  <li>NUnit 覆盖边界场景，JMeter 压测定位瓶颈，接口响应速度提升 30%。</li>
+                  <li>和美国团队用英文完成需求沟通、接口联调与技术文档。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="job">
+              <p class="when">2024.09 — 2024.11</p>
+              <div>
+                <h3>华清远见</h3>
+                <p class="title">软件开发实习生</p>
+                <ul class="pts">
+                  <li>开发动物智能识别系统，集成摄像头采集、边缘计算与云端处理；优化模型在低光、遮挡场景下的识别效果。</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </div>
-        <nav class="jump" aria-label="项目目录">
-          <a href="#hkc">01 惠科</a>
-          <a href="#eap">02 EAP</a>
-          <a href="#ui">03 上位机</a>
-          <a href="#publisher">04 一键发布</a>
-          <a href="#solera">05 售后数据</a>
-          <a href="#vision">06 动物识别</a>
-          <a href="#robot">07 巡检机器人</a>
-        </nav>
-
-        <article class="case" id="hkc" data-cat="industrial">
-          <div>
-            <p class="index-no">01 · 在职</p>
-            <h3>南充惠科 EAP 建厂导入</h3>
-            <p class="org">南充惠科 · EAP 工程师 · 2026.07 — 至今</p>
-            <p class="summary">建厂阶段把 EAP 从 0 做到上线：设备接入、自动化需求、验收测试，再到产线投产和爬坡。</p>
-            <ul class="duties">
-              <li>参与 EAP 建置和设备接入，配合梳理自动化需求，做上线前准备。</li>
-              <li>参与设备 FAT，和设备厂商及内部团队一起做测试验证、问题跟踪和整改闭环。</li>
-              <li>生产导入和爬坡期间跟设备联机与现场异常，配合定位问题，保障系统稳定运行。</li>
-            </ul>
-            <ul class="tags">
-              <li>EAP</li>
-              <li>设备接入</li>
-              <li>FAT</li>
-              <li>生产爬坡</li>
-            </ul>
-          </div>
-          <div class="flow">
-            <p class="flow-label">现场阶段</p>
-            <div class="flow-track">
-              <article>
-                <strong>导入</strong>
-                <span>建厂，EAP 从 0 到 1</span>
-              </article>
-              <span class="arrow" aria-hidden="true">→</span>
-              <article>
-                <strong>FAT</strong>
-                <span>验收测试与整改闭环</span>
-              </article>
-              <span class="arrow" aria-hidden="true">→</span>
-              <article>
-                <strong>爬坡</strong>
-                <span>联机、异常、稳定运行</span>
-              </article>
-            </div>
-            <figcaption>在职工厂项目，没有公开源码。</figcaption>
-          </div>
-        </article>
-
-        <article class="case case-flip" id="eap" data-cat="industrial">
-          <div>
-            <p class="index-no">02 · 公开仓库</p>
-            <h3>设备自动化 EAP</h3>
-            <p class="org">C# / .NET · HSMS / SECS-II · RabbitMQ · Vue 3 · Spring Boot</p>
-            <p class="summary">一套可以在本机跑起来的设备自动化程序。模拟机台走 HSMS，Host 负责作业编排，MES 命令和事件走 RabbitMQ。旁边的看板用 Spring Boot 收事件，再用 WebSocket 推到 Vue。</p>
-            <ul class="duties">
-              <li>按插件拆设备驱动。示例里有涂胶类和刻蚀类两种，新设备加工程，不必改 Host 入口。</li>
-              <li>传输用 Secs4Net，一台设备一条会话。数据字典用代码声明 CEID / VID，而不是另维护一套大表。</li>
-              <li>命令带 commandId，重复投递可以认出来。失败会重试，超过次数进死信队列。</li>
-              <li>看板轮询健康状态、设备和作业，并能下发 Track In、Start、Abort。</li>
-            </ul>
-            <ul class="tags">
-              <li>Secs4Net</li>
-              <li>SQLite Outbox</li>
-              <li>插件热加载</li>
-              <li>WebSocket</li>
-            </ul>
-            <p class="links">
-              <a href="https://github.com/lixuanye123/eap-dotnet" target="_blank" rel="noopener noreferrer">打开 EAP 仓库</a>
-              <a href="https://github.com/lixuanye123/eap-console" target="_blank" rel="noopener noreferrer">打开看板仓库</a>
-            </p>
-          </div>
-          <div class="sheet">
-            <div class="sheet-top">
-              <strong>本机链路</strong>
-              <span>示例</span>
-            </div>
-            <div class="steps">
-              <div><b>01</b><span>模拟机台<br>:5000 / :5001</span></div>
-              <div><b>02</b><span>HSMS<br>Secs4Net</span></div>
-              <div><b>03</b><span>Eap.Host<br>:5080</span></div>
-              <div><b>04</b><span>看板<br>Vue + Java</span></div>
-            </div>
-            <div class="metrics">
-              <div><strong>eap.commands</strong><span>MES 命令进入 Host</span></div>
-              <div><strong>eap.events</strong><span>状态、报警、作业事件出去</span></div>
-            </div>
-            <figcaption>这是公开示例的结构。南充惠科和苏州旭循的现场程序不在这个网站上。</figcaption>
-          </div>
-        </article>
-
-        <article class="case" id="ui" data-cat="industrial">
-          <div>
-            <p class="index-no">03 · 公开仓库</p>
-            <h3>设备上位机界面</h3>
-            <p class="org">C# · WinForms · AK_UI_Designer</p>
-            <p class="summary">面向半导体设备操作的桌面界面，把配方、报警、作业、维护和晶圆同步拆成独立画面，而不是挤在一个窗口里。</p>
-            <ul class="duties">
-              <li>画面包括总览、Recipe、报警、作业、手动、维护、历史和数据采集。</li>
-              <li>晶圆同步单独做了窗口，用来看片匣和槽位状态。</li>
-              <li>设备型号用 XML 描述，界面和具体机台型号分开。</li>
-            </ul>
-            <ul class="tags">
-              <li>WinForms</li>
-              <li>Recipe</li>
-              <li>Alarm</li>
-              <li>Wafer Sync</li>
-            </ul>
-            <p class="links">
-              <a href="https://github.com/lixuanye123/AK_UI_Designer" target="_blank" rel="noopener noreferrer">打开界面仓库</a>
-            </p>
-          </div>
-          <div class="sheet">
-            <div class="sheet-top">
-              <strong>画面划分</strong>
-              <span>WinForms</span>
-            </div>
-            <div class="steps">
-              <div><b>OV</b><span>总览</span></div>
-              <div><b>RCP</b><span>配方</span></div>
-              <div><b>ALM</b><span>报警</span></div>
-              <div><b>JOB</b><span>作业</span></div>
-            </div>
-            <div class="metrics">
-              <div><strong>Wafer</strong><span>槽位同步</span></div>
-              <div><strong>Data</strong><span>采集与历史</span></div>
-            </div>
-            <figcaption>模块来自公开仓库里的界面工程，不是现场截图。</figcaption>
-          </div>
-        </article>
-
-        <article class="case case-flip" id="publisher" data-cat="product">
-          <div>
-            <p class="index-no">04 · 公开仓库</p>
-            <h3>一键发布器</h3>
-            <p class="org">Electron 35 · Vue 3 · TypeScript · Playwright</p>
-            <p class="summary">Windows 桌面应用。在本机用 AI 写稿、改稿，再发到知乎、微信公众号、小红书、B 站、视频号和抖音。草稿、登录会话和 API Key 只留在本机。</p>
-            <ul class="duties">
-              <li>AI 可以生成文章、润色、按平台改写，也能出视频口播和分镜。应用到草稿之前不会改内容，更不会自己点发布。</li>
-              <li>登录用系统里的 Edge 或 Chrome 扫码。会话过期就在账号卡片上重新登录。</li>
-              <li>发布结果分成成功、审核中、请手动查看和失败。缺封面、未登录这类错误不会空转重发。</li>
-              <li>浏览器崩溃或断网最多重试 3 次。平台差异写在各自的适配器里。</li>
-            </ul>
-            <ul class="tags">
-              <li>Electron</li>
-              <li>Vue 3</li>
-              <li>Playwright</li>
-              <li>Naive UI</li>
-            </ul>
-            <p class="links">
-              <a href="https://github.com/lixuanye123/yijian-publisher" target="_blank" rel="noopener noreferrer">打开发布器仓库</a>
-            </p>
-          </div>
-          <div class="flow">
-            <p class="flow-label">本机流程</p>
-            <div class="flow-track">
-              <article>
-                <strong>写作</strong>
-                <span>手写，或用 DeepSeek、通义、Claude、本地模型</span>
-              </article>
-              <span class="arrow" aria-hidden="true">→</span>
-              <article>
-                <strong>草稿</strong>
-                <span>排版、封面、标签、分平台字段</span>
-              </article>
-              <span class="arrow" aria-hidden="true">→</span>
-              <article>
-                <strong>发布</strong>
-                <span>勾选已登录账号，立即发或定时发</span>
-              </article>
-            </div>
-            <figcaption>桌面程序，需要在 Windows 上按仓库说明启动。这个网页打不开它的窗口。</figcaption>
-          </div>
-        </article>
-
-        <article class="case" id="solera" data-cat="product">
-          <div>
-            <p class="index-no">05 · 工作项目</p>
-            <h3>汽车售后数据协同</h3>
-            <p class="org">翱特信息系统（中国）成都分公司 · Solera | Audatex<br>助理软件工程师 · 2025.09 — 2025.11</p>
-            <p class="summary">汽车后市场的维修和维保数据要先录入，再校验，然后同步到另一套系统。我做接口、状态流转和业务界面。</p>
-            <ul class="duties">
-              <li>后端用 C# .NET 8 写 RESTful API，处理采集、校验和跨系统同步，并把异常和重复请求考虑进去。</li>
-              <li>前端用 React 18 做录入、数据对比、状态追踪和报告，重复界面收成组件。</li>
-              <li>用 NUnit 覆盖边界，用 JMeter 压核心接口。优化之后，接口响应大约提升 30%。</li>
-              <li>需求和联调用英文推进，并写技术文档。</li>
-            </ul>
-            <ul class="tags">
-              <li>C# .NET 8</li>
-              <li>React 18</li>
-              <li>MySQL</li>
-              <li>NUnit</li>
-              <li>JMeter</li>
-            </ul>
-          </div>
-          <div class="sheet">
-            <div class="sheet-top">
-              <strong>数据怎么走</strong>
-              <span>Solera</span>
-            </div>
-            <div class="steps">
-              <div><b>01</b><span>采集</span></div>
-              <div><b>02</b><span>校验</span></div>
-              <div><b>03</b><span>同步</span></div>
-              <div><b>04</b><span>展示</span></div>
-            </div>
-            <div class="metrics">
-              <div><strong>.NET 8</strong><span>接口与状态机</span></div>
-              <div><strong>约 30%</strong><span>优化后的响应变化</span></div>
-            </div>
-            <figcaption>公司项目，没有公开仓库。</figcaption>
-          </div>
-        </article>
-
-        <article class="case case-flip" id="vision" data-cat="vision">
-          <div>
-            <p class="index-no">06 · 实习</p>
-            <h3>动物智能识别</h3>
-            <p class="org">华清远见 · 软件开发实习生 · 2024.09 — 2024.11</p>
-            <p class="summary">识别野外或养殖环境里的多种动物。链路是摄像头采集、边缘侧计算，再到云端。离线时也能认，网络恢复后可以远程看。</p>
-            <ul class="duties">
-              <li>针对低光和遮挡做模型效果优化：光线差，或者动物只露出一部分，也要尽量认对。</li>
-              <li>同一段实习里，还参与企业内部管理系统的开发、单元测试和代码评审。</li>
-            </ul>
-            <ul class="tags">
-              <li>计算机视觉</li>
-              <li>边缘计算</li>
-              <li>Git</li>
-            </ul>
-          </div>
-          <figure class="frame">
-            <div class="frame-screen" aria-hidden="true">
-              <span class="scan"></span>
-              <span class="box box-a"><em>低光</em></span>
-              <span class="box box-b"><em>物种</em></span>
-              <span class="box box-c"><em>遮挡</em></span>
-            </div>
-            <div class="frame-meta">
-              <span>摄像头 → 边缘 → 云端</span>
-              <span>示意画面</span>
-            </div>
-          </figure>
-        </article>
-
-        <article class="case" id="robot" data-cat="campus">
-          <div>
-            <p class="index-no">07 · 竞赛</p>
-            <h3>轨道巡检机器人</h3>
-            <p class="org">西华大学 · 队长 · 2023.11</p>
-            <p class="summary">第三届四川省大学生安全与应急创新实践大赛一等奖，作品是《轨道巡检机器人》。我负责开发板程序：发现烟雾或火焰后报警，并做降水处理。</p>
-            <ul class="duties">
-              <li>从选题到功能闭环都参与了，开发板上的检测、报警和降水是我写的部分。</li>
-              <li>本科阶段还参加过正大杯，那次没有单独的获奖记录。</li>
-            </ul>
-            <ul class="tags">
-              <li>开发板</li>
-              <li>检测</li>
-              <li>报警</li>
-              <li>队长</li>
-            </ul>
-          </div>
-          <div class="flow">
-            <p class="flow-label">动作顺序</p>
-            <div class="flow-track">
-              <article>
-                <strong>检测</strong>
-                <span>烟雾或火焰</span>
-              </article>
-              <span class="arrow" aria-hidden="true">→</span>
-              <article>
-                <strong>报警</strong>
-                <span>自动触发</span>
-              </article>
-              <span class="arrow" aria-hidden="true">→</span>
-              <article>
-                <strong>降水</strong>
-                <span>及时处理</span>
-              </article>
-            </div>
-            <div class="award">
-              <b>一等奖</b>
-              <span>2023 · 四川省赛</span>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
-    <section class="section" id="experience" style="padding-top: 0">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Experience</p>
-            <h2>经历</h2>
-          </div>
-          <p>当前在南充惠科。苏州旭循是上一份设备软件工作。公开仓库是同一类技术的可运行示例，不是工厂现场代码。</p>
+    <section class="sec" id="projects">
+      <div class="wrap sec-in">
+        <div class="rail">
+          <p class="code"><b>S7F19</b>Process Program Directory</p>
+          <h2>项目</h2>
+          <p class="rail-note">工作项目在前。带仓库的可以直接点进去看代码。</p>
         </div>
-        <ol class="timeline">
-          <li class="t-item">
-            <p class="when">2026.07 — 至今</p>
-            <div>
-              <h3>南充惠科 <span class="now">在职</span></h3>
-              <p>EAP 工程师。参与建厂阶段 EAP 从 0 到 1 的建设与导入，配合设备接入、自动化需求梳理和上线准备。参与设备 FAT，跟进测试、整改和验证。生产导入和爬坡期间跟联机与现场异常，配合定位问题。</p>
+        <div class="sec-body">
+
+          <article class="pj" id="hkc">
+            <header class="pj-head">
+              <span class="ppid">HKC-EAP-RAMP</span>
+              <h3>EAP 建厂导入与生产爬坡</h3>
+              <p class="pj-meta">南充惠科 · 2026.07 — 至今</p>
+            </header>
+            <div class="pj-body">
+              <div>
+                <p class="pj-sum">一座新厂从设备进厂到量产，EAP 从 0 做到 1。我参与建置、设备接入、验收和爬坡保障。</p>
+                <ul class="pts pts-k">
+                  <li><b>建厂导入与设备接入</b>参与 EAP 建置和设备接入协调，梳理自动化需求，完成上线前准备。</li>
+                  <li><b>设备 FAT 与问题闭环</b>跟进测试问题记录、整改协调与验证，支持设备验收交付。</li>
+                  <li><b>投产爬坡保障</b>跟进 EAP 运行、设备联机和现场异常，协同各团队定位问题并推进闭环。</li>
+                </ul>
+              </div>
+              <ol class="fig route" aria-label="阶段">
+                <li><span>10</span><b>EAP 建置</b><i>从 0 到 1</i></li>
+                <li><span>20</span><b>设备接入</b><i>联机 · 自动化需求</i></li>
+                <li><span>30</span><b>设备 FAT</b><i>验证 · 整改 · 闭环</i></li>
+                <li><span>40</span><b>投产爬坡</b><i>现场异常 · 稳定运行</i></li>
+              </ol>
             </div>
-          </li>
-          <li class="t-item">
-            <p class="when">2026.02 — 2026.06</p>
-            <div>
-              <h3>苏州旭循科技</h3>
-              <p>EAP 软件开发工程师。负责等离子去胶机、激光划片机的 EAP/GEM：Recipe 下发、Slot / Carrier Map、ALID 报警和 DVVAL 采集。按 SECS/GEM（HSMS）写 Stream / Function，并参与设备与 MES 联调。用 C# 异步并发处理通信模块里的线程死锁和消息丢失。</p>
+          </article>
+
+          <article class="pj" id="asher">
+            <header class="pj-head">
+              <span class="ppid">ASHER-GEM</span>
+              <h3>去胶设备 EAP / GEM 开发与逻辑重构</h3>
+              <p class="pj-meta">苏州旭循 · 2026.02 — 2026.06 · C# / .NET · SECS/GEM（HSMS）· TCP/IP</p>
+            </header>
+            <div class="pj-body">
+              <div>
+                <p class="pj-sum">给新一代半导体去胶设备开发自动化程序，让机台满足晶圆厂自动化生产、MES 联机和远程控制的要求。</p>
+                <ul class="pts pts-k">
+                  <li><b>整机业务逻辑</b>在现有 C# 框架上负责核心逻辑的开发与闭环：Recipe 下发、晶圆搬送状态监控（Slot / Carrier Map）、设备报警（ALID）、数据采集（DVVAL）。</li>
+                  <li><b>GEM 通信模块</b>按 SECS/GEM 标准开发消息监听与响应；针对通信不稳定的场景优化超时重试和断线重连，保证长时间运行下的数据可靠。</li>
+                  <li><b>MES 端到端联调</b>排查并解决 Stream 格式错配、事务冲突等问题，推动机台通过厂内验收。</li>
+                </ul>
+              </div>
+              <table class="fig map">
+                <caption>GEM 能力与对应消息</caption>
+                <tbody>
+                  <tr><th>Recipe 下发</th><td>S7F3 · S2F41</td></tr>
+                  <tr><th>Slot / Carrier Map</th><td>S6F11</td></tr>
+                  <tr><th>报警 ALID</th><td>S5F1</td></tr>
+                  <tr><th>数据采集 DVVAL</th><td>S6F11</td></tr>
+                  <tr><th>通信可靠性</th><td>T3 重试 · T5 重连</td></tr>
+                </tbody>
+              </table>
             </div>
-          </li>
-          <li class="t-item">
-            <p class="when">2026</p>
-            <div>
-              <h3>公开工程</h3>
-              <p>把设备自动化、上位机界面和多平台发布做成可以克隆的仓库：eap-dotnet、eap-console、AK_UI_Designer、yijian-publisher。</p>
+          </article>
+
+          <article class="pj" id="eap">
+            <header class="pj-head">
+              <span class="ppid">EAP-DOTNET</span>
+              <h3>可本机跑通的 EAP 平台</h3>
+              <p class="pj-meta">个人项目 · 公开仓库 · C# / .NET · Secs4Net · RabbitMQ · Spring Boot · Vue 3</p>
+            </header>
+            <div class="pj-body">
+              <div>
+                <p class="pj-sum">把 EAP 的整条链路做成能克隆、能启动的工程：模拟机台走 HSMS，Host 编排作业，MES 指令和事件走 RabbitMQ，看板实时显示。</p>
+                <ul class="pts pts-k">
+                  <li><b>设备驱动插件化</b>涂胶、刻蚀两类示例驱动。新设备只加一个 DLL 和一段配置，单台设备可以热加载，不用重启 Host。</li>
+                  <li><b>消息不丢、不重</b>MES 指令带 commandId 做幂等，失败重试，超限进死信队列；事件先落 SQLite Outbox 再发出。</li>
+                  <li><b>数据字典写在代码里</b>一台设备一条 HSMS 会话，CEID / VID 用代码声明，不再另外维护一张大表。</li>
+                  <li><b>看板</b>Spring Boot 订阅事件，经 WebSocket 推到 Vue 3，可下发 Track In、Start、Abort。</li>
+                </ul>
+                <p class="links">
+                  <a href="https://github.com/lixuanye123/eap-dotnet" target="_blank" rel="noopener noreferrer">eap-dotnet<span aria-hidden="true"> ↗</span></a>
+                  <a href="https://github.com/lixuanye123/eap-console" target="_blank" rel="noopener noreferrer">eap-console<span aria-hidden="true"> ↗</span></a>
+                </p>
+              </div>
+              <ol class="fig stack-fig" aria-label="架构">
+                <li><b>EquipmentSimulator</b><i>HSMS passive · :5000 / :5001</i></li>
+                <li class="via">HSMS · SECS-II</li>
+                <li class="hot"><b>Eap.Host</b><i>作业编排 · Outbox · :5080</i></li>
+                <li class="via">RabbitMQ · eap.commands / eap.events</li>
+                <li><b>eap-console</b><i>Spring Boot :8090 · Vue 3 :5173</i></li>
+              </ol>
             </div>
-          </li>
-          <li class="t-item">
-            <p class="when">2025.12 — 2026.02</p>
-            <div>
-              <h3>技术练习</h3>
-              <p>把 .NET 8、React 18、Spring Boot 和 MySQL 重新写熟，复现过后台管理，并完成 150 道以上算法题。</p>
-            </div>
-          </li>
-          <li class="t-item">
-            <p class="when">2025.09 — 2025.11</p>
-            <div>
-              <h3>翱特信息系统（中国）</h3>
-              <p>Solera | Audatex，助理软件工程师。汽车售后数据的接口、同步和 React 界面，英文协作。</p>
-            </div>
-          </li>
-          <li class="t-item">
-            <p class="when">2024.09 — 2024.11</p>
-            <div>
-              <h3>华清远见</h3>
-              <p>软件开发实习生。动物识别系统，以及企业内部管理系统的开发和单元测试。</p>
-            </div>
-          </li>
-          <li class="t-item">
+          </article>
+
+          <ul class="dir">
+            <li>
+              <span class="ppid">AK-UI</span>
+              <div>
+                <h3>设备上位机界面</h3>
+                <p>半导体设备的操作界面。总览、Recipe、报警、作业、手动、维护、历史、数据采集各自成画面，晶圆同步单独开窗，机台型号用 XML 描述。</p>
+              </div>
+              <span class="stack">C# · WinForms</span>
+              <a href="https://github.com/lixuanye123/AK_UI_Designer" target="_blank" rel="noopener noreferrer">仓库<span aria-hidden="true"> ↗</span></a>
+            </li>
+            <li>
+              <span class="ppid">SOLERA-SYNC</span>
+              <div>
+                <h3>汽车售后业务与数据协同平台</h3>
+                <p>整合车辆交易和历史维保数据，为汽车金融机构和二手车商提供估值、风险画像和流程化数据服务。负责接口、状态流转和业务界面，接口响应速度提升 30%。</p>
+              </div>
+              <span class="stack">C# .NET 8 · React 18 · MySQL · NUnit · JMeter</span>
+              <span class="none">Solera</span>
+            </li>
+            <li>
+              <span class="ppid">YIJIAN-PUB</span>
+              <div>
+                <h3>一键发布器</h3>
+                <p>Windows 桌面应用。在本机用 AI 写稿、改稿，一键发到知乎、公众号、小红书、B 站、视频号和抖音。六个平台各有适配器，草稿和登录会话只留在本机。</p>
+              </div>
+              <span class="stack">Electron · Vue 3 · TypeScript · Playwright</span>
+              <a href="https://github.com/lixuanye123/yijian-publisher" target="_blank" rel="noopener noreferrer">仓库<span aria-hidden="true"> ↗</span></a>
+            </li>
+            <li>
+              <span class="ppid">ANIMAL-AI</span>
+              <div>
+                <h3>动物智能识别系统</h3>
+                <p>识别野外和养殖环境里的多种动物。摄像头采集、边缘计算、云端处理打通，支持离线识别和远程监控。</p>
+              </div>
+              <span class="stack">深度学习 · 边缘计算</span>
+              <span class="none">华清远见</span>
+            </li>
+            <li>
+              <span class="ppid">RAIL-BOT</span>
+              <div>
+                <h3>轨道巡检机器人</h3>
+                <p>省赛一等奖作品，我是队长。负责开发板程序：检测烟雾和火焰，自动报警并做降水处理。</p>
+              </div>
+              <span class="stack">嵌入式 · 传感器</span>
+              <span class="none">西华大学</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="skills">
+      <div class="wrap sec-in">
+        <div class="rail">
+          <p class="code"><b>S1F11</b>Status Variable Namelist</p>
+          <h2>技能</h2>
+          <p class="rail-note">主力是 C#。机台侧认 SECS/GEM，界面用 WPF、React 或 Vue。</p>
+        </div>
+        <div class="sec-body">
+          <table class="sv">
+            <thead>
+              <tr><th scope="col">SVID</th><th scope="col">名称</th><th scope="col">值</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1001</td><th scope="row">语言</th><td><em>C#</em>Java<i></i>C / C++<i></i>TypeScript</td></tr>
+              <tr><td>1002</td><th scope="row">工业通信</th><td><em>SECS/GEM</em><em>HSMS</em>SECS-II<i></i>TCP/IP<i></i>Secs4Net</td></tr>
+              <tr><td>1003</td><th scope="row">设备功能</th><td>Recipe 管理<i></i>Slot / Carrier Map<i></i>Alarm（ALID）<i></i>数据采集（DVVAL）</td></tr>
+              <tr><td>1004</td><th scope="row">现场</th><td>设备接入<i></i>设备 FAT<i></i>MES 联调<i></i>投产爬坡<i></i>异常定位</td></tr>
+              <tr><td>1005</td><th scope="row">并发与可靠性</th><td>async / await<i></i>多线程<i></i>超时重试<i></i>断线重连<i></i>幂等</td></tr>
+              <tr><td>1006</td><th scope="row">桌面与前端</th><td>WPF<i></i>WinForms<i></i>React 18<i></i>Vue 3<i></i>Electron</td></tr>
+              <tr><td>1007</td><th scope="row">后端与数据</th><td>.NET 8<i></i>Spring Boot<i></i>RESTful API<i></i>MySQL<i></i>SQLite<i></i>RabbitMQ</td></tr>
+              <tr><td>1008</td><th scope="row">质量与工具</th><td>NUnit<i></i>JMeter<i></i>Git<i></i>Cursor / Claude 辅助开发</td></tr>
+              <tr><td>1009</td><th scope="row">英语</th><td>CET-6<i></i>全英文需求沟通、联调与技术文档</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="education">
+      <div class="wrap sec-in">
+        <div class="rail">
+          <p class="code"><b>S2F13</b>Equipment Constants</p>
+          <h2>教育与荣誉</h2>
+        </div>
+        <div class="sec-body edu">
+          <div>
             <p class="when">2021.09 — 2025.06</p>
-            <div>
-              <h3>西华大学</h3>
-              <p>计算机与软件工程学院，计算机科学与技术，本科。</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="skills" style="padding-top: 10px">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Stack</p>
-            <h2>能力</h2>
+            <h3>西华大学</h3>
+            <p class="title">计算机科学与技术 · 本科 · 计算机与软件工程学院</p>
+            <p class="courses">数据结构与算法 · 计算机网络 · 操作系统 · 数据库原理 · 软件工程 · 计算机视觉</p>
           </div>
-          <p>日常主力是 C#。界面和看板用 Vue 或 React。设备侧认 SECS/GEM。</p>
-        </div>
-        <div class="skill-grid">
-          <article class="skill">
-            <h3>语言</h3>
-            <ul>
-              <li>C#、.NET 8</li>
-              <li>Java、Spring Boot</li>
-              <li>TypeScript、JavaScript</li>
-              <li>C、C++</li>
-            </ul>
-          </article>
-          <article class="skill">
-            <h3>设备通信</h3>
-            <ul>
-              <li>SECS/GEM、HSMS</li>
-              <li>Secs4Net</li>
-              <li>TCP/IP</li>
-              <li>Recipe、Alarm、采集</li>
-            </ul>
-          </article>
-          <article class="skill">
-            <h3>界面与桌面</h3>
-            <ul>
-              <li>WPF、WinForms</li>
-              <li>Vue 3、React 18</li>
-              <li>Electron</li>
-              <li>组件拆分</li>
-            </ul>
-          </article>
-          <article class="skill">
-            <h3>工程</h3>
-            <ul>
-              <li>MySQL、SQLite、SQL Server</li>
-              <li>RabbitMQ</li>
-              <li>NUnit、JMeter、Git</li>
-              <li>Playwright、英文文档</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="split" id="education">
-          <div>
-            <p class="section-kicker">Education</p>
-            <h3 class="school">西华大学</h3>
-            <p>计算机科学与技术 · 本科 · 2021.09 — 2025.06</p>
-            <p class="summary">课程覆盖数据结构、计算机网络、操作系统、数据库、软件工程、计算机视觉，以及 Web 前后端。虚拟现实相关课也修过。</p>
-            <ul class="courses">
-              <li>数据结构与算法</li>
-              <li>计算机网络</li>
-              <li>操作系统</li>
-              <li>数据库原理</li>
-              <li>软件工程</li>
-              <li>计算机视觉</li>
-              <li>Web 前端</li>
-              <li>Web 后端</li>
-              <li>Java</li>
-              <li>C / C++</li>
-            </ul>
-          </div>
-          <div>
-            <p class="section-kicker">Honors</p>
-            <ul class="honors">
-              <li>
-                <strong>省赛一等奖</strong>
-                <span>2023 四川省大学生安全与应急创新实践大赛 · 《轨道巡检机器人》</span>
-              </li>
-              <li>
-                <strong>院级奖学金</strong>
-                <span>西华大学</span>
-              </li>
-              <li>
-                <strong>英语四级、六级</strong>
-                <span>可以做全英文的需求沟通和文档</span>
-              </li>
-              <li>
-                <strong>计算机等级二级</strong>
-                <span>全国计算机等级考试</span>
-              </li>
-            </ul>
-          </div>
+          <ul class="honors">
+            <li><b>一等奖</b><span>2023 第三届四川省大学生安全与应急创新实践大赛 ·《轨道巡检机器人》· 队长</span></li>
+            <li><b>奖学金</b><span>西华大学院级奖学金</span></li>
+            <li><b>英语</b><span>CET-4 / CET-6</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <p class="section-kicker">Contact</p>
-        <h2>直接联系</h2>
-        <p class="contact-lead">如果在找做设备软件或业务系统的人，发邮件或打电话就行。现在在南充惠科做 EAP，求职地是成都或杭州。</p>
-        <div class="contact-grid">
-          <a class="contact-card" href="mailto:1224846840@qq.com">
-            <span>
-              <small>Email</small>
-              <strong>1224846840@qq.com</strong>
-            </span>
-            <em>写信</em>
-          </a>
-          <a class="contact-card" href="tel:+8615068364321">
-            <span>
-              <small>Phone</small>
-              <strong>150 6836 4321</strong>
-            </span>
-            <em>拨打</em>
-          </a>
+    <section class="sec sec-contact" id="contact">
+      <div class="wrap sec-in">
+        <div class="rail">
+          <p class="code"><b>S10F1</b>Terminal Request</p>
+          <h2>联系</h2>
         </div>
-        <p class="where">也可以先看 <a href="https://github.com/lixuanye123" target="_blank" rel="noopener noreferrer">github.com/lixuanye123</a></p>
-        <footer class="footer">
-          <span>© 2026 李玄烨</span>
-          <span>静态页面。手机和电脑浏览器都能打开。证件和合同不在这个网站里。</span>
-        </footer>
+        <div class="sec-body">
+          <p class="call">有机台要联机，或者有岗位想聊，<br>直接找我。</p>
+          <div class="reach">
+            <ul class="lines">
+              <li>
+                <span>EMAIL</span>
+                <a href="mailto:1224846840@qq.com">1224846840@qq.com</a>
+                <button type="button" data-copy="1224846840@qq.com">复制</button>
+              </li>
+              <li>
+                <span>PHONE</span>
+                <a href="tel:+8615068364321">150 6836 4321</a>
+                <button type="button" data-copy="15068364321">复制</button>
+              </li>
+              <li>
+                <span>GITHUB</span>
+                <a href="https://github.com/lixuanye123" target="_blank" rel="noopener noreferrer">github.com/lixuanye123</a>
+                <i aria-hidden="true">↗</i>
+              </li>
+              <li>
+                <span>BASE</span>
+                <em>成都 / 杭州</em>
+              </li>
+            </ul>
+            <pre class="sml" aria-hidden="true"><b>S10F1 W</b>
+&lt;L [2]
+  &lt;B [1] 0x00&gt;
+  &lt;A "你好，想和你聊聊 EAP 的岗位。"&gt;
+&gt;<span class="caret"></span></pre>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>© 2026 李玄烨</span>
+      <span>EAP ENGINEER · FAB AUTOMATION</span>
+    </div>
+  </footer>
+
   <script src="main.js"></script>
 </body>
 </html>
