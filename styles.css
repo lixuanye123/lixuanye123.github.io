@@ -366,6 +366,79 @@ h1 {
   color: #14100a;
 }
 
+.dl-menu {
+  position: relative;
+}
+
+.dl-menu summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dl-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.dl-caret {
+  margin-left: 4px;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+
+.dl-menu[open] .dl-caret {
+  transform: rotate(180deg);
+}
+
+.dl-list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  min-width: 288px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.dl-list li {
+  border-top: 1px solid var(--line);
+}
+
+.dl-list li:first-child {
+  border-top: 0;
+}
+
+.dl-list a {
+  display: block;
+  padding: 11px 14px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.dl-list a:hover {
+  background: var(--bg-2);
+}
+
+.dl-list strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.dl-list a:hover strong {
+  color: var(--amber);
+}
+
+.dl-list span {
+  display: block;
+  margin-top: 2px;
+  font: 400 11.5px/1.45 var(--mono);
+  color: var(--text-3);
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1283,6 +1356,36 @@ h3 {
   font-weight: 400;
 }
 
+.lines em.masked {
+  font: 500 15px var(--mono);
+  color: var(--text-2);
+}
+
+.lines li.resume-row {
+  grid-template-columns: 84px minmax(0, 1fr);
+  padding: 12px 0;
+}
+
+.dl-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+}
+
+.dl-inline a {
+  font: 500 13.5px/1.6 var(--mono);
+  color: var(--amber);
+  border-bottom: 1px solid rgba(255, 178, 36, 0.35);
+  word-break: normal;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.dl-inline a:hover {
+  border-bottom-color: var(--amber);
+}
+
 .lines a:hover {
   color: var(--amber);
 }
@@ -1636,6 +1739,15 @@ h3 {
   .lines li {
     grid-template-columns: 64px minmax(0, 1fr) auto;
     gap: 10px;
+  }
+
+  .lines li.resume-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .dl-list {
+    min-width: 260px;
+    max-width: calc(100vw - 40px);
   }
 
   .lines a,

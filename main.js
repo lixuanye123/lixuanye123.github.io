@@ -19,6 +19,22 @@
     }, 1000);
   }
 
+  /* resume download menu: close on outside click or Escape */
+  var dl = doc.querySelector("[data-dl]");
+  if (dl) {
+    doc.addEventListener("click", function (e) {
+      if (dl.open && !dl.contains(e.target)) dl.open = false;
+    });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dl.open) dl.open = false;
+    });
+    dl.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        dl.open = false;
+      });
+    });
+  }
+
   /* copy buttons */
   doc.querySelectorAll("[data-copy]").forEach(function (button) {
     var label = button.textContent;
