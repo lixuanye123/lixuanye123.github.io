@@ -1,0 +1,947 @@
+(function () {
+  "use strict";
+
+  var CFG = window.SECSGEMKIT_CONFIG || {
+    trialDownloadUrl: "https://github.com/lixuanye123/SecsGemKit/releases/latest",
+    wechatId: "",
+    xianyuUrl: "",
+    githubIssuesUrl: "https://github.com/lixuanye123",
+    contactEmail: "1224846840@qq.com",
+    authorHomeUrl: "../index.html",
+    wechatRemarkCn: "添加请备注：SecsGemKit + 机型/框架（如 net48 / net8）",
+    wechatRemarkEn: "Please include note: SecsGemKit + target framework (net48 / net8 / net10)",
+  };
+
+  /* ==================== Bilingual Text Dictionary ==================== */
+  var I18N = {
+    zh: {
+      metaTitle: "SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 源码协议栈（.NET 4.8 ~ .NET 10）",
+      "nav.home": "作者主页",
+      "nav.cap": "核心能力",
+      "nav.demo": "实测验证",
+      "nav.pricing": "版本定价",
+      "nav.services": "联调服务",
+      "nav.faq": "常见问题",
+      "nav.cta": "免费下载评估版",
+
+      "hero.title": "零第三方依赖的 C# 设备端 <span class=\"hl\">SECS/GEM</span> 协议栈，<br>一套源码覆盖 .NET&nbsp;Framework&nbsp;4.8 至 .NET&nbsp;10",
+      "hero.sub": "专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；解压 3 步本机跑通 8 步验收闭环，支持先下免费 Trial 实测验证再决策采购。",
+      "hero.ctaPrimary": "下载 30 分钟免费评估版（Trial）",
+      "hero.ctaSecondary": "查看版本与企业采购",
+      "hero.trust1": "全源码明文交付 · 零混淆无加密狗",
+      "hero.trust2": "无单机台 Runtime 抽成 · 支持多机型复用",
+      "hero.trust3": "可配合企业报销开票与商业授权协议",
+
+      "m.m1": "第三方 SECS 依赖（Native 零反射）",
+      "m.m2": "net48 · netstandard2.0 · net8 · net10",
+      "m.m3": "双运行时单测（net48 94 + net10 106）",
+      "m.m4": "Python secsgem v0.3.0 跨栈互通",
+      "m.m5": "P50 往返时延 · 100% Spool 补发",
+
+      "cap.kicker": "ARCHITECTURE & CAPABILITIES",
+      "cap.title": "按产线 FAT 验收标准打磨的三层协议栈架构",
+      "cap.sub": "不是拼凑的开源包装壳——从字节级 SECS-II 编解码到 E30/E41/GEM300 表驱动状态机与 PLC 桥接，每一层边界清晰、单测覆盖、可直接二次开发。",
+      "cap.c1t": "纯自研 Secs.Hsms 零依赖引擎",
+      "cap.c1d": "完整实现 15 种 SECS-II 数据格式（1/2/3 字节长度头、大端序、严格畸形帧防御）与 HSMS-SS 主被动状态机。原生单会话保护（SelectStatus=3）、无反射、T3–T8 与 LinkTest 毫秒级可配。",
+      "cap.c2t": "三态独立回读与远程命令门控",
+      "cap.c2d": "HSMS 链路态、GEM 通信子态（WaitCra / WaitDelay）与 E30 五态控制模型（含 AttemptOnline / HostOffline）三层独立回读；离线与 OnlineLocal 自动拒令（HCACK=2）并上报拒令原因。",
+      "cap.c3t": "GEM 全系 S/F 与 GEM300 表驱动建模",
+      "cap.c3d": "覆盖 S1/S2/S3/S5（含完整 E41 异常恢复）/S6/S7（单文件与 ZIP 程式及 S7F27 校验）/S9（F1–F13 全系）/S10/S14/S16；内置表驱动 E87 载具与装片口、E40 Process Job 及 E94 Control Job 状态机。",
+      "cap.c4t": "内存 + 落盘双 Spool 与 CSV 热重载",
+      "cap.c4d": "断线缓存默认内存队列，一行注入 FileSpoolStore（JSON Lines + fsync）即支持工控机重启恢复；CSV 字典热重载自动保留主机已下发的 S2F33/S2F35 报告链接。",
+      "cap.c5t": "西门子 S7 / 倍福 ADS 桥接模板",
+      "cap.c5d": "附独立类库 samples/PlcBridge：西门子 S7（DB100/101 字节序与 STRING 清洗）与倍福 TwinCAT 3 ADS（Pack=1）三通道解耦轮询、四步批次握手防漏脉冲、32 路报警边沿与断线自恢复。",
+      "cap.c6t": "跨语言实测互通与 24h 浸泡压测工具",
+      "cap.c6d": "附独立 Python secsgem v0.3.0 互通脚本（Native / Secs4Net 双引擎 15/15 全通）与 SoakRunner 压测工具；5 分钟实测工作集仅增 +1.31%、P50 0.31ms / P99 1.57ms、3,158 条事件零丢失。",
+
+      "demo.kicker": "LIVE VERIFICATION & INTEGRATION",
+      "demo.title": "真实运行截图与 15 行 C# 极简三层接入",
+      "demo.sub": "解压运行 start-demo.bat 即可在无工厂 EAP、无收费测试工具的本机上跑通 8 步验收闭环；业务侧仅需订阅状态与远程命令，零协议握手样板代码。",
+      "shot.t0": "双端 8 步总览",
+      "shot.t1": "主机一键验收",
+      "shot.t2": "三态独立监控",
+      "shot.t3": "状态门控拒令",
+      "shot.t4": "S7 / ADS 桥接",
+      "demo.zoom": "点击放大",
+      "code.copy": "复制代码",
+      "code.copied": "已复制",
+      "code.note": "新机型仅需复制 CSV 字典 + 业务适配类，无需改动底层协议栈",
+
+      "cmp.kicker": "TECHNICAL SELECTION MATRIX",
+      "cmp.title": "给技术负责人的选型对照：一次通过厂内 FAT 验收",
+      "cmp.sub": "对比海外高价商业 SDK、低价残缺/破解源码与 SecsGemKit 2.0，在成本可控、供应链安全与交付确定性之间取得最佳平衡。",
+      "cmp.hDim": "对比维度",
+      "cmp.hForeign": "海外商业 SDK（闭源）",
+      "cmp.hCheap": "低价残缺 / 破解源码",
+      "cmp.hOurs": "SecsGemKit 2.0（自研全源码）",
+      "cmp.r1d": "采购成本与授权风险",
+      "cmp.r1a": "数千至数万美元起，常按机台收 Runtime License，存在出口管制与续费涨价风险",
+      "cmp.r1b": "看似便宜，但来源不明存在版权与合规隐患，无法签正规授权或报销",
+      "cmp.r1c": "¥599–¥1,499 一次性源码买断，无单机台抽成，签规范中英文商业授权，可配合报销开票",
+      "cmp.r2d": ".NET 4.8 老工控机兼容",
+      "cmp.r2a": "部分依赖旧版 COM / C++ 桥接或加密狗驱动，跨 .NET 8/10 迁移成本高",
+      "cmp.r2b": "大多直接套壳 Secs4Net，不支持 .NET Framework 4.8，老机台被迫升级系统",
+      "cmp.r2c": "一套源码同时输出 net48 / netstandard2.0 / net8.0 / net10.0，老工控机免升级直嵌",
+      "cmp.r3d": "代码审计与可控性",
+      "cmp.r3a": "闭源黑盒 DLL，现场遇到晶圆厂 EAP 细节差异时只能等海外提单排期",
+      "cmp.r3b": "代码耦合在 WinForms 按钮事件里，无注释无分层，改一个 S/F 牵一发动全身",
+      "cmp.r3c": "Native 版 0 第三方 SECS DLL，100% 明文 C# 源码 + 全量中文 XML 注释，任意深度定制",
+      "cmp.r4d": "状态机与 FAT 验收风险",
+      "cmp.r4a": "协议成熟，但入门学习曲线陡峭，配套文档多为英文且集成周期长",
+      "cmp.r4b": "无单测、无状态门控、断线丢事件、S9 错误响应缺失，到厂 FAT 频频被打回",
+      "cmp.r4c": "三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附一键 8 步自测与 S/F 覆盖矩阵",
+      "cmp.r5d": "实测证据与验证门槛",
+      "cmp.r5a": "申请评估版需走销售审批周期，测试工具往往需另行付费购买",
+      "cmp.r5b": "拍前不可测，零自动化测试与第三方主机互通证据，买完发现跑不通",
+      "cmp.r5c": "公开 30 分钟免费 Trial 先测后买；附 200 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner",
+
+      "scope.kicker": "TRANSPARENT DELIVERY BOUNDARY",
+      "scope.title": "把交付边界写在前面，拒绝夸大宣传",
+      "scope.sub": "所有已实现能力均对应源码模块与自动化单测；明确列出不包含项，帮助工程团队在立项前精准评估工作量。",
+      "scope.inPill": "INCLUDED",
+      "scope.inTitle": "完整包含项",
+      "scope.in1": "<strong>HSMS-SS 全状态传输层：</strong>主动/被动模式、Select/Deselect/Separate、单会话保护、LinkTest 心跳与 T3/T5/T6/T7/T8 超时。",
+      "scope.in2": "<strong>全系 GEM + E41 + GEM300 报文：</strong>S1/S2/S3/S5（含完整 E41 异常恢复）/S6（含内存+落盘 FileSpoolStore）/S7（含 ZIP 与 S7F27）/S9（F1–F13 全系）/S10/S14/S16。",
+      "scope.in3": "<strong>GEM300 表驱动状态机：</strong>E87（Carrier ID / SlotMap / Accessing / LoadPort Transfer &amp; AccessMode）、E40 Process Job、E94 Control Job 及标准回调桩。",
+      "scope.in4": "<strong>5 大核心库全源码与中文 XML 注释：</strong>统一覆盖 net48 / netstandard2.0 / net8.0 / net10.0（按所选版本物理隔离打包），附 Generic Host DI 扩展。",
+      "scope.in5": "<strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（含一键 8 步闭环）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、200 项自动化单测、secsgem 互通脚本与 SoakRunner 压测工具。",
+      "scope.in6": "<strong>完备工程文档：</strong>开发手册（含 E30 状态图与 8.17 PLC 对接专章）、演示与验收手册、GEM 能力声明表、SF 覆盖矩阵与中英文商业授权协议。",
+      "scope.outPill": "OUT OF SCOPE",
+      "scope.outTitle": "明确不包含项",
+      "scope.out1": "<strong>SECS-I 串口与 HSMS-GS 多会话：</strong>仅实现工业主流 TCP/IP HSMS-SS 单会话协议，串口 T1/T2/T4 超时不适用。",
+      "scope.out2": "<strong>C/C++、LabVIEW 原生封装：</strong>纯 C# / .NET 方案，已原生覆盖 .NET Framework 4.8 至 .NET 10，不含非托管 C++ / LabVIEW 封装层。",
+      "scope.out3": "<strong>SEMI E90 独立 Substrate 状态表：</strong>当前提供 MoveWafer/ProcessWafer 回调桩及基板事件上报 API，不含独立 E90 Substrate 对象与 S14F1 查询。",
+      "scope.out4": "<strong>特定晶圆厂私有 EAP 方言：</strong>不含某一家 Fab 专属私有 CEID/VID 字典或专有二进制 Recipe 格式解析（可通过 CSV 与 IRecipeStore 自行扩展）。",
+      "scope.out5": "<strong>真机 PLC / 运动轴现场调试：</strong>PlcBridge 附标准 S7 / ADS 代码模板与内存模拟内核，不含真机硬件联锁与电气调试。",
+      "scope.out6": "<strong>SEMI 官方认证背书与驻场开发：</strong>所有互通与测试结果均为工程实测数据；如需远程 FAT 陪跑或整机定制接入，请参阅下方企业增值服务。",
+
+      "price.kicker": "EDITIONS & COMMERCIAL LICENSING",
+      "price.title": "按目标运行时物理隔离分版，先测后买零踩坑",
+      "price.sub": "所有源码版均按单生成含专属 LicenseId 与 SHA-256 校验的商业发行包，支持自有设备多机型复用，后续可随时补差价跨版升级。",
+      "p0.name": "Trial 免费评估版",
+      "p0.fit": "选型验证、演示汇报与本机 8 步闭环实测",
+      "p0.note": "免费下载",
+      "p0.f1": "完整 SECS/GEM + GEM300 协议功能",
+      "p0.f2": "单次运行 30 分钟自动断链（可重启复测）",
+      "p0.f3": "附双端 WinForms 演示与一键 8 步验收",
+      "p0.f4": "附 Python secsgem v0.3.0 互通验证脚本",
+      "p0.f5": "不含完整 C# 源码与商业生产授权",
+      "p0.cta": "下载免费评估版",
+
+      "p1.name": "标准源码版 · Secs4Net",
+      "p1.fit": "适合新建 .NET 8 / .NET 10 现代上位机项目",
+      "p1.note": "试水价",
+      "p1.f1": "基于开源 Secs4Net 3.1.0 传输层（MIT）",
+      "p1.f2": "全套自研 GEM (E30/E41) + GEM300 源码",
+      "p1.f3": "含西门子 S7 / 倍福 ADS 桥接与落盘 Spool",
+      "p1.f4": "含双端 Demo、单测、手册与 7 天启动答疑",
+      "p1.f5": "不含 .NET 4.8 目标与自研 Secs.Hsms 底层",
+      "p1.cta": "咨询 / 购买标准版",
+
+      "p2.badge": "RECOMMENDED · 主推",
+      "p2.name": "专业源码版 · Native 纯自研",
+      "p2.fit": "老产线 .NET 4.8 工控机 & 零第三方依赖首选",
+      "p2.note": "早鸟价",
+      "p2.f1": "100% 自研 Secs.Hsms，0 个第三方 SECS DLL",
+      "p2.f2": "四目标原生支持 .NET 4.8 ~ .NET 10 LTS",
+      "p2.f3": "附 Net48QuickStart + 全套 GEM300 / PLC 桥接",
+      "p2.f4": "200/200 双运行时单测 + SoakRunner 压测",
+      "p2.f5": "2.0.x 缺陷修复永久免费 + 6 个月功能更新",
+      "p2.cta": "立即采购专业版",
+
+      "p3.name": "双引擎旗舰源码版 · Dual",
+      "p3.fit": "多产线团队与需要双引擎对照验证的研发部门",
+      "p3.note": "全功能旗舰",
+      "p3.f1": "Native + Secs4Net 双引擎同包运行期一键切换",
+      "p3.f2": "完整覆盖 .NET 4.8 / netstandard2.0 / 8 / 10",
+      "p3.f3": "含 Native ↔ Secs4Net 跨引擎互操作单测集",
+      "p3.f4": "全套 PLC 桥接、互通脚本、压测与中英文档",
+      "p3.f5": "支持企业多机型复用与 7 天架构级启动答疑",
+      "p3.cta": "采购双引擎旗舰版",
+      "price.policy": "升级政策：2.0.x 协议缺陷修复永久免费 · 2.x 功能更新 6 个月内免费 · 标准版后续支持按差价平滑升级专业版 / 旗舰版",
+
+      "svc.title": "企业级联调与交钥匙增值服务",
+      "svc.sub": "除了标准化源码授权，如果你正面临紧迫的晶圆厂进厂验收（FAT）窗口或人手紧张，可直接委托工程师深度陪跑交付。",
+      "svc.s1t": "远程 FAT 验收陪跑 / Spec 评审 / 联调排障",
+      "svc.s1p": "¥1,500 起",
+      "svc.s1d": "针对已采购源码或现有 C# 机台：逐项评审晶圆厂 SECS/GEM Spec 差异、梳理 VID/CEID/ALID 字典、解析现场 SML 抓包定位联调卡点，协助团队快速通过设备 FAT 验收。",
+      "svc.cta": "预约技术评估",
+      "svc.s2t": "单机型交钥匙 SECS/GEM 定制接入",
+      "svc.s2p": "¥5,000 起",
+      "svc.s2d": "基于 SecsGemKit 2.0 为单一设备机型提供端到端定制集成：包含目标厂 CSV 数据字典定制、PLC 通讯桥接适配（S7 / ADS / Modbus）、状态机业务联调与全套验收测试交付。",
+      "svc.cta2": "沟通机型需求",
+      "trust.t1": "支持先下 Trial 实测验证",
+      "trust.t2": "支持配合企业报销开票",
+      "trust.t3": "签规范商业授权协议",
+
+      "faq.kicker": "FREQUENTLY ASKED QUESTIONS",
+      "faq.title": "工程选型与企业采购常见问题",
+      "faq.sub": "整理了设备研发团队、自动化主管与采购在正式下单前最关心的 6 个核心问题。",
+      "faq.q1": "老产线工控机只有 Windows 7 / 10 自带的 .NET Framework 4.8，能直接用吗？",
+      "faq.a1": "完全可以。专业版（Native）与旗舰版（Dual）内置 100% 自研零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生编译输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境跑通 94/94 项单测及 Net48QuickStart 示例，老 WinForms/WPF 工控机无需安装 .NET 8/10 运行时即可直接嵌入。",
+      "faq.q2": "SecsGemKit 2.0 和开源 Secs4Net 有什么区别？该如何选版本？",
+      "faq.a2": "开源 Secs4Net 仅提供底层 HSMS 传输与编解码（且不支持 .NET 4.8），不包含 E30/E41 状态机、远程命令门控、CSV 字典、断线 Spool、Recipe 与 GEM300 协议逻辑。SecsGemKit 2.0 完整封装了上述业务协议层，并在 Native 版中以自研零依赖引擎彻底替代 Secs4Net：仅用 .NET 8/10 试水可选标准版；需支持 .NET 4.8 或追求 0 第三方 SECS DLL 选专业版（Native）；希望双引擎对照切换选旗舰版（Dual）。",
+      "faq.q3": "是否支持对接西门子 S7、倍福 TwinCAT ADS 等常见产线 PLC？",
+      "faq.a3": "支持。源码包自带独立类库 samples/PlcBridge，提供西门子 S7（DB100/101 大端字节序与 S7 STRING 清洗）与倍福 TwinCAT 3 ADS（Pack=1 结构体）三通道解耦桥接模板，涵盖慢主机防阻塞、四步批次握手防漏脉冲、32 路报警边沿触发与 PLC 断线自动切 Offline 恢复机制；换三菱 MC / 欧姆龙 FINS 只需替换 IPlcClient 接口。",
+      "faq.q4": "授权范围是什么？买一次可以复用在公司的多个设备机型上吗？",
+      "faq.a4": "可以。商业源码集成授权允许被授权主体（个人开发者或企业主体）阅读、修改并将 SecsGemKit 集成到自有设备软件及旗下多个不同机型中随设备出货，无任何单机台 Runtime 抽成；仅禁止将 SecsGemKit 作为独立 SECS/GEM SDK 或源码包进行二次转售、分发或公开开源。",
+      "faq.q5": "公司走研发报销或对公流程，可以开票并签正规授权协议吗？",
+      "faq.a5": "支持。每份商业发行包均按买家主体生成专属 LicenseId、SHA-256 校验文件及规范的中英文《商业源码集成授权协议》，同时支持配合企业研发报销开具对应票据。建议先下载免费 Trial 评估版在团队本机跑通验收闭环，再提交内部采购审批。",
+      "faq.q6": "购买后怎么发货？包含哪些售后服务与版本更新权益？",
+      "faq.a6": "确认版本与授权抬头后，当天打包交付专属加密校验压缩包（含全量源码、Demo、200 项测试、互通与压测工具及中文开发/验收手册）。售后包含发货后 7 天内文字答疑（协助跑通 Demo 与三层架构接入）及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。",
+
+      "cta.title": "3 分钟跑通本机 8 步闭环，用实测结果说话",
+      "cta.sub": "无需注册、无需销售审批——立即下载 30 分钟免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。",
+      "cta.btn1": "下载免费 Trial 评估版",
+      "cta.btn2": "联系购买 / 咨询联调",
+      "foot.home": "作者主页与简历",
+      "foot.repo": "GitHub 仓库",
+      "foot.contact": "商务与技术联系",
+
+      "lb.prev": "上一张",
+      "lb.next": "下一张",
+      "cm.title": "获取 SecsGemKit 2.0 / 预约技术咨询",
+      "cm.sub": "支持先下载 Trial 实机验证，确认目标框架与需求后再拍单或走对公采购。",
+      "cm.wechatLbl": "WECHAT · 微信直连",
+      "cm.emailLbl": "EMAIL · 企业采购 / 开票 / Spec 发送",
+      "cm.xianyuLbl": "XIANYU · 闲鱼担保交易",
+      "cm.copy": "一键复制",
+      "cm.xianyuBtn": "前往闲鱼",
+      "cm.ghHint": "先下载 30 分钟免费评估版实测，或提交协议技术问题",
+      "cm.trialBtn": "下载 Trial",
+      "cm.note": "合规声明：所有商业发行包均签署正式中英文《商业源码集成授权协议》，附专属 LicenseId 与 SHA-256 校验值；源码属可复制数字商品，请务必先跑通免费 Trial 评估版并确认需求。",
+      "cm.wechatEmptyVal": "暂请优先通过下方邮箱联系",
+      "cm.wechatEmptyHint": "也可在邮件中留下微信号，作者将在工作日内主动添加对接",
+      "cm.xianyuReady": "个人或小团队可直接通过闲鱼拍下对应规格，按单打包发货",
+      "cm.xianyuEmpty": "暂未配置直链，微信或邮件联系即可获取最新闲鱼拍单口令",
+      "toast.copied": "已复制到剪贴板",
+      "toast.copyFail": "复制失败，请手动选中复制",
+      "ctx.prefix": "当前咨询：",
+      "ctx.p1": "标准源码版 · Secs4Net（¥599 试水价 / .NET 8~10）",
+      "ctx.p2": "专业源码版 · Native 纯自研（¥999 早鸟价 / .NET 4.8~10）",
+      "ctx.p3": "双引擎旗舰源码版 · Dual（¥1,499 / Native + Secs4Net）",
+      "ctx.svc1": "远程 FAT 验收陪跑 / Spec 评审 / 联调排障（¥1,500 起）",
+      "ctx.svc2": "单机型交钥匙 SECS/GEM 定制接入（¥5,000 起）",
+    },
+
+    en: {
+      metaTitle: "SecsGemKit 2.0 · Zero-Dependency C# SECS/GEM & GEM300 Equipment Protocol Stack (.NET 4.8 – .NET 10)",
+      "nav.home": "Author Profile",
+      "nav.cap": "Capabilities",
+      "nav.demo": "Live Proof",
+      "nav.pricing": "Pricing",
+      "nav.services": "Engineering",
+      "nav.faq": "FAQ",
+      "nav.cta": "Free Trial",
+
+      "hero.title": "Zero-Dependency C# Equipment <span class=\"hl\">SECS/GEM</span> Stack,<br>One Source Codebase from .NET&nbsp;Framework&nbsp;4.8 to .NET&nbsp;10",
+      "hero.sub": "Built for semiconductor, PV, FPD, and factory automation equipment controllers. Embed directly into legacy WinForms/WPF IPCs without runtime upgrades; verify the 8-step closed loop locally in 3 steps via our free Trial before purchasing.",
+      "hero.ctaPrimary": "Download 30-Min Free Trial",
+      "hero.ctaSecondary": "View Editions & Licensing",
+      "hero.trust1": "Full Readable C# Source · Zero Obfuscation or Dongles",
+      "hero.trust2": "Zero Per-Tool Runtime Royalties · Multi-Model Reuse",
+      "hero.trust3": "Commercial License Agreement & Corporate Invoice Support",
+
+      "m.m1": "Third-Party SECS DLLs (Pure Native, Zero Reflection)",
+      "m.m2": "net48 · netstandard2.0 · net8.0 · net10.0 Targets",
+      "m.m3": "Dual-Runtime Unit Tests Passing (net48 94 + net10 106)",
+      "m.m4": "Python secsgem v0.3.0 Cross-Stack Interop Verified",
+      "m.m5": "P50 Loopback Latency · 100% Spool Recovery",
+
+      "cap.kicker": "ARCHITECTURE & CAPABILITIES",
+      "cap.title": "3-Layer Equipment Architecture Engineered to Pass Fab FAT",
+      "cap.sub": "Not a thin open-source wrapper—every layer from byte-level SECS-II codec to table-driven E30/E41/GEM300 state machines and PLC bridging is cleanly isolated, unit-tested, and ready for direct extension.",
+      "cap.c1t": "Pure Self-Developed Secs.Hsms Engine",
+      "cap.c1d": "Full 15-format SECS-II codec (1/2/3-byte length headers, big-endian, malformed-frame guard) and HSMS-SS Active/Passive state machine with native single-session SelectStatus=3 rejection, zero reflection, and configurable T3–T8/LinkTest.",
+      "cap.c2t": "Independent 3-Layer State Readback & Command Gating",
+      "cap.c2d": "Reads HSMS Connection, GEM Comm SubState (WaitCra / WaitDelay), and SEMI E30 5-State Control (including AttemptOnline / HostOffline) independently; auto-rejects remote commands in Offline/Local with HCACK=2 and reason codes.",
+      "cap.c3t": "Complete GEM (E30/E41) & Table-Driven GEM300",
+      "cap.c3d": "Covers S1/S2/S3/S5 (full E41 exception recovery)/S6/S7 (single file, ZIP, S7F27)/S9 (F1–F13)/S10/S14/S16, plus table-driven E87 Carrier/LoadPort, E40 Process Job, and E94 Control Job state machines.",
+      "cap.c4t": "Memory + Disk FileSpoolStore & CSV Hot-Reload",
+      "cap.c4d": "In-memory spool by default, or drop in FileSpoolStore (JSON Lines + fsync) for power-cycle resilience; hot-reloading CSV dictionaries preserves host-linked S2F33/S2F35 reports automatically.",
+      "cap.c5t": "Siemens S7 & Beckhoff TwinCAT ADS Bridge",
+      "cap.c5d": "Includes standalone samples/PlcBridge: Siemens S7 (DB100/101 big-endian & STRING sanitization) and TwinCAT 3 ADS (Pack=1 struct) with 3-channel isolation, 4-step batch handshake, 32-bit alarm edge detection, and auto-recovery.",
+      "cap.c6t": "Cross-Stack Interop & 24h Soak Stress Tooling",
+      "cap.c6d": "Includes Python secsgem v0.3.0 interop suite (15/15 PASS on both Native & Secs4Net) and SoakRunner stress harness (+1.31% working set over 5 min smoke, P50 0.31ms / P99 1.57ms, 3,158/3,158 events delivered).",
+
+      "demo.kicker": "LIVE VERIFICATION & INTEGRATION",
+      "demo.title": "Real Runtime Captures & 15-Line C# 3-Layer Integration",
+      "demo.sub": "Run start-demo.bat locally to pass the full 8-step closed loop with zero external Fab EAP or paid simulators. Equipment code subscribes only to state & remote commands—zero HSMS boilerplate.",
+      "shot.t0": "Dual-App 8-Step",
+      "shot.t1": "Host 8-Step Pass",
+      "shot.t2": "3-Layer Status",
+      "shot.t3": "Command Gating",
+      "shot.t4": "S7 / ADS Bridge",
+      "demo.zoom": "Click to Zoom",
+      "code.copy": "Copy Code",
+      "code.copied": "Copied",
+      "code.note": "Add new tool models by copying CSV tables + adapter class—never touch protocol code",
+
+      "cmp.kicker": "TECHNICAL SELECTION MATRIX",
+      "cmp.title": "Architecture Comparison: Pass Fab FAT on the First Attempt",
+      "cmp.sub": "Compare high-cost closed commercial SDKs, fragile low-cost/cracked code, and SecsGemKit 2.0 across licensing risk, legacy IPC support, and auditability.",
+      "cmp.hDim": "Criteria",
+      "cmp.hForeign": "Overseas Closed SDKs",
+      "cmp.hCheap": "Low-Cost / Cracked Snippets",
+      "cmp.hOurs": "SecsGemKit 2.0 (Full Source)",
+      "cmp.r1d": "Cost & Licensing Risk",
+      "cmp.r1a": "Thousands to tens of thousands USD, per-tool runtime fees, export-control & renewal risk",
+      "cmp.r1b": "Unclear provenance & IP liability; impossible to pass corporate legal audit or reimbursement",
+      "cmp.r1c": "One-time source buyout (¥599–¥1,499), zero per-tool royalties, formal bilingual license & invoice support",
+      "cmp.r2d": ".NET 4.8 Legacy IPCs",
+      "cmp.r2a": "Often tied to legacy COM/C++ bridges or hardware dongles; costly migration to .NET 8/10",
+      "cmp.r2b": "Typically wraps Secs4Net only—no .NET Framework 4.8 support, forcing OS/runtime upgrades",
+      "cmp.r2c": "Single codebase targets net48 / netstandard2.0 / net8.0 / net10.0 natively on existing IPCs",
+      "cmp.r3d": "Auditability & Control",
+      "cmp.r3a": "Closed black-box DLLs; stuck waiting on vendor tickets for Fab-specific EAP quirks",
+      "cmp.r3b": "Spaghetti code coupled to WinForms button clicks; changing one S/F breaks existing behavior",
+      "cmp.r3c": "Zero external SECS DLLs in Native edition; clean layered C# source with XML docs for full control",
+      "cmp.r4d": "State Machine & FAT Risk",
+      "cmp.r4a": "Mature protocol coverage, but steep learning curve and long integration lead times",
+      "cmp.r4b": "No unit tests, missing Offline/Local gating, lost events on disconnect, frequent FAT rejection",
+      "cmp.r4c": "3-layer state readback, E30 5-state, S9F1–F13, disk Spool, 8-step verifier & S/F coverage matrix",
+      "cmp.r5d": "Pre-Purchase Verification",
+      "cmp.r5a": "Trial access gated by sales approvals; host simulators frequently sold separately",
+      "cmp.r5b": "No pre-purchase test build, zero automated tests or independent host interop proof",
+      "cmp.r5c": "Public 30-min Trial ready to test immediately; backed by 200 unit tests, secsgem 15/15 & SoakRunner",
+
+      "scope.kicker": "TRANSPARENT DELIVERY BOUNDARY",
+      "scope.title": "Clear Engineering Scope—Zero Overpromising",
+      "scope.sub": "Every included feature maps directly to source modules and automated tests, while out-of-scope items are declared upfront for accurate project planning.",
+      "scope.inPill": "INCLUDED",
+      "scope.inTitle": "Included in Delivery",
+      "scope.in1": "<strong>Complete HSMS-SS Transport:</strong> Active/Passive modes, Select/Deselect/Separate, single-session guard, LinkTest heartbeat, and T3/T5/T6/T7/T8 timers.",
+      "scope.in2": "<strong>Full GEM + E41 + GEM300 Messages:</strong> S1/S2/S3/S5 (complete E41 exception recovery)/S6 (Memory + FileSpoolStore)/S7 (ZIP &amp; S7F27)/S9 (F1–F13)/S10/S14/S16.",
+      "scope.in3": "<strong>Table-Driven GEM300 State Machines:</strong> E87 (Carrier ID / SlotMap / Accessing / LoadPort Transfer &amp; AccessMode), E40 Process Job, E94 Control Job + hardware hooks.",
+      "scope.in4": "<strong>5 Core C# Libraries + XML Docs:</strong> Multi-targeted for net48 / netstandard2.0 / net8.0 / net10.0 (physically isolated by edition) plus Generic Host DI extensions.",
+      "scope.in5": "<strong>End-to-End Verification Suite:</strong> Dual WinForms demos (8-step verifier), Net48QuickStart, Siemens S7 &amp; Beckhoff ADS bridge templates, 200 unit tests, secsgem interop &amp; SoakRunner.",
+      "scope.in6": "<strong>Engineering Documentation:</strong> Integration &amp; acceptance manuals (with E30 diagrams &amp; PLC chapter), GEM compliance table, S/F matrix, and bilingual commercial license.",
+      "scope.outPill": "OUT OF SCOPE",
+      "scope.outTitle": "Explicitly Excluded",
+      "scope.out1": "<strong>SECS-I Serial &amp; HSMS-GS Multi-Session:</strong> Covers industrial TCP/IP HSMS-SS single-session only; serial T1/T2/T4 timers do not apply.",
+      "scope.out2": "<strong>Native C/C++ or LabVIEW Wrappers:</strong> Pure managed C# / .NET solution spanning .NET Framework 4.8 through .NET 10.",
+      "scope.out3": "<strong>SEMI E90 Independent Substrate Table:</strong> Provides MoveWafer/ProcessWafer hooks and substrate event APIs; no standalone E90 S14F1 substrate table.",
+      "scope.out4": "<strong>Fab-Proprietary EAP Dialects:</strong> Excludes factory-specific private CEID/VID maps or proprietary binary recipe parsers (extendable via CSV &amp; IRecipeStore).",
+      "scope.out5": "<strong>Live PLC / Motion Hardware Commissioning:</strong> PlcBridge provides production-grade S7/ADS templates and in-memory simulation, not physical electrical commissioning.",
+      "scope.out6": "<strong>Formal SEMI Certification &amp; On-Site Engineering:</strong> Metrics reflect verified engineering tests; for remote FAT coaching or turnkey integration, see services below.",
+
+      "price.kicker": "EDITIONS & COMMERCIAL LICENSING",
+      "price.title": "Physically Isolated Editions—Test Locally Before Buying",
+      "price.sub": "Every commercial order ships as a dedicated LicenseId package with SHA-256 checksum, multi-model reuse rights, and upgrade-by-difference flexibility.",
+      "p0.name": "Trial Evaluation",
+      "p0.fit": "Technical evaluation, internal demos & 8-step local verification",
+      "p0.note": "Free Download",
+      "p0.f1": "Full SECS/GEM + GEM300 protocol feature set",
+      "p0.f2": "30-minute session limit (restartable for testing)",
+      "p0.f3": "Includes dual WinForms demos & 1-click 8-step verifier",
+      "p0.f4": "Includes Python secsgem v0.3.0 interop scripts",
+      "p0.f5": "Excludes full C# source & production license",
+      "p0.cta": "Download Free Trial",
+
+      "p1.name": "Standard Source · Secs4Net",
+      "p1.fit": "Modern greenfield .NET 8 / .NET 10 equipment apps",
+      "p1.note": "Intro Price",
+      "p1.f1": "Built on open-source Secs4Net 3.1.0 transport (MIT)",
+      "p1.f2": "Full self-developed GEM (E30/E41) + GEM300 source",
+      "p1.f3": "Includes Siemens S7 / Beckhoff ADS bridge & disk Spool",
+      "p1.f4": "Includes dual demos, tests, manuals & 7-day onboarding Q&A",
+      "p1.f5": "Excludes .NET 4.8 target & pure Native Secs.Hsms engine",
+      "p1.cta": "Inquire / Buy Standard",
+
+      "p2.badge": "RECOMMENDED",
+      "p2.name": "Pro Source · Pure Native",
+      "p2.fit": "Legacy .NET 4.8 IPCs & strict zero-dependency compliance",
+      "p2.note": "Early Bird",
+      "p2.f1": "100% self-developed Secs.Hsms—0 external SECS DLLs",
+      "p2.f2": "Native 4-TFM support: .NET 4.8 through .NET 10 LTS",
+      "p2.f3": "Includes Net48QuickStart + full GEM300 & PLC bridge",
+      "p2.f4": "200/200 dual-runtime unit tests + SoakRunner harness",
+      "p2.f5": "Lifetime 2.0.x bug fixes + 6-month 2.x feature updates",
+      "p2.cta": "Acquire Pro Native",
+
+      "p3.name": "Dual-Engine Flagship · Dual",
+      "p3.fit": "Multi-line teams requiring live Native vs. Secs4Net switching",
+      "p3.note": "Flagship",
+      "p3.f1": "Native + Secs4Net engines in one package, runtime switchable",
+      "p3.f2": "Full coverage across .NET 4.8 / netstandard2.0 / 8 / 10",
+      "p3.f3": "Includes Native ↔ Secs4Net cross-engine interop test suite",
+      "p3.f4": "Full PLC bridge, interop scripts, soak tool & bilingual docs",
+      "p3.f5": "Multi-model corporate reuse & 7-day architecture onboarding",
+      "p3.cta": "Acquire Dual Flagship",
+      "price.policy": "Update Policy: Lifetime free 2.0.x bug fixes · 6 months free 2.x updates · Upgrade from Standard to Pro/Dual anytime by paying the difference",
+
+      "svc.title": "Enterprise FAT Coaching & Turnkey Integration",
+      "svc.sub": "Facing a tight wafer-fab FAT window or short on SECS/GEM specialists? Engage the author directly for hands-on engineering delivery.",
+      "svc.s1t": "Remote FAT Coaching / Spec Review / SML Troubleshooting",
+      "svc.s1p": "From ¥1,500",
+      "svc.s1d": "Line-by-line review of your customer Fab SECS/GEM spec, VID/CEID/ALID alignment, and live SML packet diagnosis to unblock factory acceptance tests rapidly.",
+      "svc.cta": "Book Technical Review",
+      "svc.s2t": "Single-Model Turnkey SECS/GEM Integration",
+      "svc.s2p": "From ¥5,000",
+      "svc.s2d": "End-to-end custom integration on top of SecsGemKit 2.0 for one tool model: tailored CSV dictionary, PLC bridge wiring (S7 / ADS / Modbus), state-machine adaptation, and acceptance sign-off.",
+      "svc.cta2": "Discuss Tool Scope",
+      "trust.t1": "Verify First with Free Trial",
+      "trust.t2": "Corporate Invoice & Reimbursement Ready",
+      "trust.t3": "Formal Bilingual Commercial License",
+
+      "faq.kicker": "FREQUENTLY ASKED QUESTIONS",
+      "faq.title": "Engineering & Procurement FAQ",
+      "faq.sub": "Straightforward answers to the 6 questions equipment engineers and procurement leads ask most before ordering.",
+      "faq.q1": "Can legacy Windows 7 / 10 IPCs running only .NET Framework 4.8 use SecsGemKit 2.0 directly?",
+      "faq.a1": "Yes. Both Pro (Native) and Flagship (Dual) ship with our pure C# Secs.Hsms engine with zero external SECS DLLs. All 5 core libraries compile natively to net48 and netstandard2.0 and pass 94/94 real .NET Framework 4.8 unit tests plus Net48QuickStart—no .NET 8/10 runtime installation required on legacy IPCs.",
+      "faq.q2": "How does SecsGemKit 2.0 differ from open-source Secs4Net, and which edition should we choose?",
+      "faq.a2": "Secs4Net only handles low-level HSMS transport/encoding (and does not support .NET Framework 4.8). It lacks GEM E30/E41 state machines, command gating, CSV dictionaries, disk spooling, recipes, and GEM300 logic. SecsGemKit 2.0 delivers the full equipment protocol stack—choose Standard for modern .NET 8/10 pilots, Pro Native for .NET 4.8 & zero external SECS DLLs, or Dual to benchmark both engines side by side.",
+      "faq.q3": "Does it support Siemens S7 and Beckhoff TwinCAT ADS PLC integration?",
+      "faq.a3": "Yes. The standalone samples/PlcBridge library provides 3-channel decoupled templates for Siemens S7 (DB100/101 big-endian & S7 STRING cleanup) and Beckhoff TwinCAT 3 ADS (Pack=1 structs), including slow-host isolation, 4-step batch handshakes, 32-bit alarm edge detection, and automatic Offline failover on PLC disconnect. Swap IPlcClient for Mitsubishi MC or Omron FINS.",
+      "faq.q4": "What does the commercial license cover? Can we reuse one license across multiple tool models?",
+      "faq.a4": "Yes. One commercial source license permits the licensed entity to read, modify, and embed SecsGemKit into its own equipment software across multiple tool models shipped to end customers with zero per-tool runtime fees. Reselling, redistributing, or open-sourcing SecsGemKit as a standalone SDK/source package is prohibited.",
+      "faq.q5": "Can you support corporate procurement, invoicing, and formal license agreements?",
+      "faq.a5": "Yes. Each commercial package is generated with a unique LicenseId, SHA-256 checksum, and bilingual Commercial Source Integration License (LICENSE.txt / LICENSE.zh-CN.txt), with invoice support for corporate reimbursement. We encourage running the free Trial first before initiating internal PO approval.",
+      "faq.q6": "How is the package delivered and what post-purchase support is included?",
+      "faq.a6": "Same-day delivery of your dedicated verified archive containing full source, dual WinForms demos, 200 unit tests, secsgem interop & SoakRunner tools, and manuals. Includes 7 days of written onboarding Q&A, reproducible protocol bug fixes within scope, lifetime free 2.0.x bug-fix releases, and 6 months of free 2.x feature updates.",
+
+      "cta.title": "Verify the 8-Step Closed Loop Locally in 3 Minutes",
+      "cta.sub": "No registration, no sales gate—download the 30-minute free Trial right now or reach out to review your target runtime & Fab spec.",
+      "cta.btn1": "Download Free Trial",
+      "cta.btn2": "Contact / Purchase",
+      "foot.home": "Author Home & Resume",
+      "foot.repo": "GitHub Repo",
+      "foot.contact": "Sales & Technical Contact",
+
+      "lb.prev": "Previous",
+      "lb.next": "Next",
+      "cm.title": "Acquire SecsGemKit 2.0 / Technical Consultation",
+      "cm.sub": "Evaluate locally with the free Trial first, then contact us directly to confirm edition, invoicing, or FAT support.",
+      "cm.wechatLbl": "WECHAT · DIRECT MESSAGE",
+      "cm.emailLbl": "EMAIL · CORPORATE PO / INVOICE / SPEC REVIEW",
+      "cm.xianyuLbl": "XIANYU · ESCROW CHECKOUT (CN)",
+      "cm.copy": "Copy",
+      "cm.xianyuBtn": "Open Xianyu",
+      "cm.ghHint": "Download the 30-min Trial or open technical protocol questions on GitHub",
+      "cm.trialBtn": "Get Trial",
+      "cm.note": "License Notice: Every commercial archive includes a signed bilingual Commercial Source Integration License, unique LicenseId, and SHA-256 digest. Please validate your environment with the free Trial prior to purchase.",
+      "cm.wechatEmptyVal": "Please reach out via Email below first",
+      "cm.wechatEmptyHint": "Share your WeChat ID or tool requirements via email for fast direct follow-up",
+      "cm.xianyuReady": "Self-service checkout via Xianyu escrow for individual engineers & small teams",
+      "cm.xianyuEmpty": "Direct listing link not configured yet—contact via WeChat or Email for checkout link",
+      "toast.copied": "Copied to clipboard",
+      "toast.copyFail": "Copy failed—please copy manually",
+      "ctx.prefix": "Selected Inquiry: ",
+      "ctx.p1": "Standard Source · Secs4Net (¥599 Intro / .NET 8–10)",
+      "ctx.p2": "Pro Source · Pure Native (¥999 Early Bird / .NET 4.8–10)",
+      "ctx.p3": "Dual-Engine Flagship · Dual (¥1,499 / Native + Secs4Net)",
+      "ctx.svc1": "Remote FAT Coaching / Spec Review / Troubleshooting (From ¥1,500)",
+      "ctx.svc2": "Single-Model Turnkey SECS/GEM Integration (From ¥5,000)",
+    },
+  };
+
+  /* ==================== 5 Curated Verified Screenshots ==================== */
+  var SHOTS = [
+    {
+      src: "assets/demo-overview.png",
+      badge: "8/8 PASS",
+      zhTitle: "双端 WinForms 实拍与 8/8 自动验收闭环",
+      zhDesc: "双击 start-demo.bat 并排拉起设备模拟端与主机测试端，自动验证 HSMS 建链、S1F13、Offline/Local 拒令、Remote 接令、S6F11 收回及断线重连恢复。",
+      enTitle: "Side-by-Side Equipment & Host Demo — 8/8 Auto-Verification",
+      enDesc: "Launch start-demo.bat locally to validate HSMS Select, S1F13, Offline/Local gating, Remote START acceptance, S6F11 reporting, and clean disconnect recovery.",
+    },
+    {
+      src: "assets/host-8step.png",
+      badge: "S1–S7 · SML",
+      zhTitle: "主机测试端（HostSimulator）一键 8 步验收全部通过",
+      zhDesc: "顶部三态独立指示灯实时回读设备控制态（S1F3 VID 103），完整记录每一步 HCACK 应答与原始 SML 报文，无须依赖工厂 EAP 或付费模拟器。",
+      enTitle: "HostSimulator — 1-Click 8-Step Acceptance Pass with SML Trace",
+      enDesc: "Independent 3-layer status indicators read back equipment control state via S1F3 (VID 103) while logging every HCACK response and raw SML transaction.",
+    },
+    {
+      src: "assets/eqp-states.png",
+      badge: "E30 5-STATE",
+      zhTitle: "设备模拟端（EquipmentDemo）三态独立监控总览",
+      zhDesc: "独立展示 HSMS 链路、GEM 通信（含 WaitCra / WaitDelay）与 E30 五态控制模型（含 HostOffline / AttemptOnline），支持收发统计与 CSV 字典热重载。",
+      enTitle: "EquipmentDemo — Independent 3-Layer State & Telemetry Console",
+      enDesc: "Displays HSMS Connection, GEM Comm SubState, and E30 5-State Control independently alongside message counters and live CSV hot-reload.",
+    },
+    {
+      src: "assets/eqp-gating.png",
+      badge: "HCACK=2 GATE",
+      zhTitle: "状态门控实拍：Offline / Local 自动拒令与 Remote 放行",
+      zhDesc: "设备处于 HostOffline 或 OnlineLocal 时，SDK 自动拦截 S2F41/S2F49/S2F21 业务远程命令返回 HCACK=2 并携带原因，切回 OnlineRemote 后立即放行。",
+      enTitle: "State-Driven Command Gating — Offline/Local Rejection & Remote Accept",
+      enDesc: "Automatically intercepts S2F41/S2F49/S2F21 commands with HCACK=2 while in HostOffline or OnlineLocal, resuming execution immediately in OnlineRemote.",
+    },
+    {
+      src: "assets/plc-bridge.png",
+      badge: "S7 · ADS",
+      zhTitle: "产线 PLC 桥接实拍：西门子 S7（DB100/101）与倍福 TwinCAT ADS",
+      zhDesc: "独立类库 samples/PlcBridge 实现采集/上报/写命令三线程解耦、四步握手防漏脉冲（CEID 11/12）与 32 路报警位图边沿检测，勾选模拟开关即可零硬件实测。",
+      enTitle: "Production PLC Bridge — Siemens S7 (DB100/101) & Beckhoff TwinCAT ADS",
+      enDesc: "Decoupled 3-channel polling/reporting/command pipeline with 4-step batch handshake (CEID 11/12), 32-bit alarm edge detection, and built-in simulator mode.",
+    },
+  ];
+
+  /* ==================== 15-Line C# Code Samples ==================== */
+  var CODE_SAMPLES = {
+    net48: {
+      tfm: "Target: net48 / netstandard2.0 (0 External SECS DLLs)",
+      rawZh: [
+        "// 15 行完成 .NET Framework 4.8 零第三方 SECS 依赖设备接入",
+        "using Secs.Equipment;",
+        "using Secs.Gem;",
+        "",
+        "await using var eqp = new SecsEquipment();",
+        "eqp.Configure(new SecsGemOptions {",
+        "    Transport = HsmsTransport.Native,  // 纯自研引擎，原生支持 net48~net10",
+        "    IpAddress = \"0.0.0.0\", Port = 5000, IsActive = false, DeviceId = 0,",
+        "    MdlN = \"ASHER_300\", SoftRev = \"2.0.0\", RejectRemoteCommandsInLocal = true",
+        "});",
+        "eqp.LoadCsv(Path.Combine(AppContext.BaseDirectory, \"config\", \"ModelA\"));",
+        "eqp.ControlStateChanged   += (_, e) => eqp.VariableSet(103, e.Current.ToString());",
+        "eqp.RemoteCommandRejected += (_, e) => Log($\"拒令 {e.CommandName}: {e.Reason}\");",
+        "eqp.RemoteCommandReceived += (_, c) => c.Hcack = c.CommandName == \"START\" ? Hcack.Ok : Hcack.InvalidCommand;",
+        "eqp.SetControlMode(ControlState.OnlineRemote); eqp.CommEnable();",
+      ].join("\n"),
+      rawEn: [
+        "// 15-line .NET Framework 4.8 equipment setup (zero external SECS DLLs)",
+        "using Secs.Equipment;",
+        "using Secs.Gem;",
+        "",
+        "await using var eqp = new SecsEquipment();",
+        "eqp.Configure(new SecsGemOptions {",
+        "    Transport = HsmsTransport.Native,  // Pure native engine: net48 ~ net10",
+        "    IpAddress = \"0.0.0.0\", Port = 5000, IsActive = false, DeviceId = 0,",
+        "    MdlN = \"ASHER_300\", SoftRev = \"2.0.0\", RejectRemoteCommandsInLocal = true",
+        "});",
+        "eqp.LoadCsv(Path.Combine(AppContext.BaseDirectory, \"config\", \"ModelA\"));",
+        "eqp.ControlStateChanged   += (_, e) => eqp.VariableSet(103, e.Current.ToString());",
+        "eqp.RemoteCommandRejected += (_, e) => Log($\"Rejected {e.CommandName}: {e.Reason}\");",
+        "eqp.RemoteCommandReceived += (_, c) => c.Hcack = c.CommandName == \"START\" ? Hcack.Ok : Hcack.InvalidCommand;",
+        "eqp.SetControlMode(ControlState.OnlineRemote); eqp.CommEnable();",
+      ].join("\n"),
+    },
+    net10: {
+      tfm: "Target: net8.0 / net10.0 (Microsoft.Extensions.Hosting)",
+      rawZh: [
+        "// 15 行完成 .NET 10 Generic Host + DI + 落盘 Spool 托管接入",
+        "using Microsoft.Extensions.Hosting;",
+        "using Secs.Equipment; using Secs.Equipment.Hosting; using Secs.Gem;",
+        "",
+        "var builder = Host.CreateApplicationBuilder(args);",
+        "builder.Services.AddSecsEquipment(opt => {",
+        "    opt.Transport = HsmsTransport.Native; // Dual 版可切 HsmsTransport.Secs4Net",
+        "    opt.IpAddress = \"0.0.0.0\"; opt.Port = 5000; opt.DeviceId = 0;",
+        "    opt.SpoolStore = new FileSpoolStore(\"spool/events.jsonl\"); // 断电落盘不丢包",
+        "}, csvDirectory: \"config/ModelA\", configureEquipment: eqp => {",
+        "    eqp.SetRecipeDirectory(\"recipes\", extension: \".rcp\");",
+        "    new SampleMachineAdapter(eqp).Attach(); // 业务层与协议握手完全解耦",
+        "    eqp.SetControlMode(ControlState.OnlineRemote);",
+        "});",
+        "await builder.Build().RunAsync();",
+      ].join("\n"),
+      rawEn: [
+        "// 15-line .NET 10 Generic Host + DI + persistent disk Spool setup",
+        "using Microsoft.Extensions.Hosting;",
+        "using Secs.Equipment; using Secs.Equipment.Hosting; using Secs.Gem;",
+        "",
+        "var builder = Host.CreateApplicationBuilder(args);",
+        "builder.Services.AddSecsEquipment(opt => {",
+        "    opt.Transport = HsmsTransport.Native; // Or HsmsTransport.Secs4Net in Dual",
+        "    opt.IpAddress = \"0.0.0.0\"; opt.Port = 5000; opt.DeviceId = 0;",
+        "    opt.SpoolStore = new FileSpoolStore(\"spool/events.jsonl\"); // fsync Spool",
+        "}, csvDirectory: \"config/ModelA\", configureEquipment: eqp => {",
+        "    eqp.SetRecipeDirectory(\"recipes\", extension: \".rcp\");",
+        "    new SampleMachineAdapter(eqp).Attach(); // Clean 3-layer separation",
+        "    eqp.SetControlMode(ControlState.OnlineRemote);",
+        "});",
+        "await builder.Build().RunAsync();",
+      ].join("\n"),
+    },
+  };
+
+  /* ==================== State & DOM Refs ==================== */
+  var state = {
+    lang: "zh",
+    shotIdx: 0,
+    codeTab: "net48",
+    contactContext: null,
+  };
+
+  var langBtn = document.getElementById("lang-btn");
+  var demoImg = document.getElementById("demo-img");
+  var demoStage = document.getElementById("demo-stage");
+  var demoCapTitle = document.getElementById("demo-cap-title");
+  var demoCapBadge = document.getElementById("demo-cap-badge");
+  var demoCapDesc = document.getElementById("demo-cap-desc");
+  var shotBtns = Array.from(document.querySelectorAll("[data-shot]"));
+
+  var codeDisplay = document.getElementById("code-display");
+  var codeTfm = document.getElementById("code-tfm");
+  var codeBtns = Array.from(document.querySelectorAll("[data-code]"));
+  var copyCodeBtn = document.getElementById("copy-code-btn");
+
+  var lightbox = document.getElementById("lightbox");
+  var lbTitle = document.getElementById("lb-title");
+  var lbImg = document.getElementById("lb-img");
+  var lbDesc = document.getElementById("lb-desc");
+  var lbClose = document.getElementById("lb-close");
+  var lbPrev = document.getElementById("lb-prev");
+  var lbNext = document.getElementById("lb-next");
+
+  var contactModal = document.getElementById("contact-modal");
+  var cmClose = document.getElementById("cm-close");
+  var cmContext = document.getElementById("cm-context");
+  var cmWechatVal = document.getElementById("cm-wechat-val");
+  var cmWechatHint = document.getElementById("cm-wechat-hint");
+  var cmCopyWechat = document.getElementById("cm-copy-wechat");
+  var cmEmailVal = document.getElementById("cm-email-val");
+  var cmCopyEmail = document.getElementById("cm-copy-email");
+  var cmMailto = document.getElementById("cm-mailto");
+  var cmXianyuHint = document.getElementById("cm-xianyu-hint");
+  var cmXianyuLink = document.getElementById("cm-xianyu-link");
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  /* ==================== Utilities ==================== */
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.zh[key] || key;
+  }
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2000);
+  }
+
+  function copyText(text, onDone) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(t("toast.copied"));
+        if (onDone) onDone();
+      }).catch(function () {
+        fallbackCopy(text, onDone);
+      });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      var ok = document.execCommand("copy");
+      showToast(ok ? t("toast.copied") : t("toast.copyFail"));
+      if (ok && onDone) onDone();
+    } catch (_) {
+      showToast(t("toast.copyFail"));
+    }
+    document.body.removeChild(ta);
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlightCSharp(code) {
+    return code.split("\n").map(function (line) {
+      var trimmed = line.trim();
+      if (trimmed.indexOf("//") === 0) {
+        return '<span class="tok-c">' + escapeHtml(line) + "</span>";
+      }
+      var commentIdx = line.indexOf(" //");
+      var mainPart = commentIdx >= 0 ? line.slice(0, commentIdx) : line;
+      var commentPart = commentIdx >= 0 ? line.slice(commentIdx) : "";
+
+      var safe = escapeHtml(mainPart);
+      // Strings first via placeholder tokens so keywords inside strings stay intact
+      var strs = [];
+      safe = safe.replace(/(\$?"[^"]*")/g, function (m) {
+        strs.push('<span class="tok-s">' + m + "</span>");
+        return "\u0000S" + (strs.length - 1) + "\u0000";
+      });
+      safe = safe.replace(/\b(using|await|var|new|false|true)\b/g, '<span class="tok-k">$1</span>');
+      safe = safe.replace(/\b(SecsEquipment|SecsGemOptions|HsmsTransport|ControlState|Hcack|FileSpoolStore|Host|Path|AppContext|SampleMachineAdapter)\b/g, '<span class="tok-t">$1</span>');
+      safe = safe.replace(/\b(\d+)\b/g, '<span class="tok-n">$1</span>');
+      safe = safe.replace(/\u0000S(\d+)\u0000/g, function (_, i) {
+        return strs[Number(i)];
+      });
+
+      if (commentPart) {
+        safe += '<span class="tok-c">' + escapeHtml(commentPart) + "</span>";
+      }
+      return safe;
+    }).join("\n");
+  }
+
+  /* ==================== Config Binding ==================== */
+  function applyConfigLinks() {
+    document.querySelectorAll('[data-cfg="trialLink"]').forEach(function (el) {
+      el.setAttribute("href", CFG.trialDownloadUrl || "https://github.com/lixuanye123");
+    });
+    document.querySelectorAll('[data-cfg="issuesLink"]').forEach(function (el) {
+      el.setAttribute("href", CFG.githubIssuesUrl || "https://github.com/lixuanye123/SecsGemKit/issues");
+    });
+    document.querySelectorAll('[data-cfg="repoLink"]').forEach(function (el) {
+      el.setAttribute("href", CFG.githubRepoUrl || "https://github.com/lixuanye123/SecsGemKit");
+    });
+    document.querySelectorAll('[data-cfg="authorHome"]').forEach(function (el) {
+      el.setAttribute("href", CFG.authorHomeUrl || "../index.html");
+    });
+    if (cmEmailVal) cmEmailVal.textContent = CFG.contactEmail || "1224846840@qq.com";
+    if (cmMailto) cmMailto.setAttribute("href", "mailto:" + (CFG.contactEmail || "1224846840@qq.com"));
+  }
+
+  function refreshContactDynamic() {
+    var hasWechat = Boolean(CFG.wechatId && CFG.wechatId.trim());
+    if (cmWechatVal) {
+      cmWechatVal.textContent = hasWechat ? CFG.wechatId.trim() : t("cm.wechatEmptyVal");
+    }
+    if (cmWechatHint) {
+      cmWechatHint.textContent = hasWechat
+        ? (state.lang === "en" ? (CFG.wechatRemarkEn || "") : (CFG.wechatRemarkCn || ""))
+        : t("cm.wechatEmptyHint");
+    }
+    if (cmCopyWechat) cmCopyWechat.hidden = !hasWechat;
+
+    var hasXianyu = Boolean(CFG.xianyuUrl && CFG.xianyuUrl.trim());
+    if (cmXianyuHint) {
+      cmXianyuHint.textContent = hasXianyu ? t("cm.xianyuReady") : t("cm.xianyuEmpty");
+    }
+    if (cmXianyuLink) {
+      cmXianyuLink.hidden = !hasXianyu;
+      if (hasXianyu) cmXianyuLink.setAttribute("href", CFG.xianyuUrl.trim());
+    }
+
+    if (cmContext) {
+      if (state.contactContext && state.contactContext !== "general") {
+        cmContext.hidden = false;
+        cmContext.textContent = t("ctx.prefix") + t("ctx." + state.contactContext);
+      } else {
+        cmContext.hidden = true;
+      }
+    }
+  }
+
+  /* ==================== Shot & Code Renderers ==================== */
+  function renderShot(idx) {
+    state.shotIdx = (idx + SHOTS.length) % SHOTS.length;
+    var s = SHOTS[state.shotIdx];
+    var title = state.lang === "en" ? s.enTitle : s.zhTitle;
+    var desc = state.lang === "en" ? s.enDesc : s.zhDesc;
+    if (demoImg) {
+      demoImg.src = s.src;
+      demoImg.alt = title;
+    }
+    if (demoCapTitle) demoCapTitle.textContent = title;
+    if (demoCapBadge) demoCapBadge.textContent = s.badge;
+    if (demoCapDesc) demoCapDesc.textContent = desc;
+    shotBtns.forEach(function (b, i) {
+      var active = i === state.shotIdx;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    if (lightbox && !lightbox.hidden) {
+      if (lbImg) { lbImg.src = s.src; lbImg.alt = title; }
+      if (lbTitle) lbTitle.textContent = title + " (" + (state.shotIdx + 1) + "/" + SHOTS.length + ")";
+      if (lbDesc) lbDesc.textContent = desc;
+    }
+  }
+
+  function renderCode(tabKey) {
+    state.codeTab = tabKey in CODE_SAMPLES ? tabKey : "net48";
+    var sample = CODE_SAMPLES[state.codeTab];
+    var raw = state.lang === "en" ? sample.rawEn : sample.rawZh;
+    if (codeDisplay) codeDisplay.innerHTML = highlightCSharp(raw);
+    if (codeTfm) codeTfm.textContent = sample.tfm;
+    codeBtns.forEach(function (b) {
+      var active = b.getAttribute("data-code") === state.codeTab;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  /* ==================== Language Switcher ==================== */
+  function setLanguage(lang, syncUrl) {
+    state.lang = lang === "en" ? "en" : "zh";
+    document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+    document.title = t("metaTitle");
+    if (langBtn) langBtn.setAttribute("data-lang", state.lang);
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-html");
+      if (key) el.innerHTML = t(key);
+    });
+
+    if (demoStage) {
+      demoStage.setAttribute("aria-label", state.lang === "en" ? "Click to open full-resolution screenshot" : "点击放大查看高清截图");
+    }
+    renderShot(state.shotIdx);
+    renderCode(state.codeTab);
+    refreshContactDynamic();
+
+    if (syncUrl) {
+      try {
+        var url = new URL(window.location.href);
+        if (state.lang === "en") url.searchParams.set("lang", "en");
+        else url.searchParams.delete("lang");
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {
+        // Safe ignore under restricted file:// contexts
+      }
+    }
+  }
+
+  /* ==================== Modals ==================== */
+  function openLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = false;
+    document.body.classList.add("modal-open");
+    if (demoStage) {
+      demoStage.setAttribute("aria-label", state.lang === "en" ? "Click to open full-resolution screenshot" : "点击放大查看高清截图");
+    }
+    renderShot(state.shotIdx);
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    if (!contactModal || contactModal.hidden) document.body.classList.remove("modal-open");
+  }
+
+  function openContact(ctx) {
+    if (!contactModal) return;
+    state.contactContext = ctx || "general";
+    refreshContactDynamic();
+    contactModal.hidden = false;
+    document.body.classList.add("modal-open");
+    if (cmClose) cmClose.focus();
+  }
+
+  function closeContact() {
+    if (!contactModal) return;
+    contactModal.hidden = true;
+    if (!lightbox || lightbox.hidden) document.body.classList.remove("modal-open");
+  }
+
+  /* ==================== Event Bindings ==================== */
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      setLanguage(state.lang === "zh" ? "en" : "zh", true);
+    });
+  }
+
+  shotBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      renderShot(Number(btn.getAttribute("data-shot")));
+    });
+  });
+
+  if (demoStage) {
+    demoStage.addEventListener("click", openLightbox);
+    demoStage.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+  }
+
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lbPrev) lbPrev.addEventListener("click", function () { renderShot(state.shotIdx - 1); });
+  if (lbNext) lbNext.addEventListener("click", function () { renderShot(state.shotIdx + 1); });
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  codeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      renderCode(btn.getAttribute("data-code"));
+    });
+  });
+
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener("click", function () {
+      var sample = CODE_SAMPLES[state.codeTab];
+      var raw = state.lang === "en" ? sample.rawEn : sample.rawZh;
+      copyText(raw, function () {
+        copyCodeBtn.classList.add("copied");
+        var lbl = copyCodeBtn.querySelector("span");
+        if (lbl) lbl.textContent = t("code.copied");
+        setTimeout(function () {
+          copyCodeBtn.classList.remove("copied");
+          if (lbl) lbl.textContent = t("code.copy");
+        }, 1600);
+      });
+    });
+  }
+
+  document.querySelectorAll(".faq-q").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".faq-item");
+      if (!item) return;
+      var willOpen = !item.classList.contains("open");
+      item.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+
+  document.querySelectorAll("[data-open-contact]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openContact(btn.getAttribute("data-open-contact"));
+    });
+  });
+
+  if (cmClose) cmClose.addEventListener("click", closeContact);
+  if (contactModal) {
+    contactModal.addEventListener("click", function (e) {
+      if (e.target === contactModal) closeContact();
+    });
+  }
+
+  if (cmCopyWechat) {
+    cmCopyWechat.addEventListener("click", function () {
+      if (CFG.wechatId) copyText(CFG.wechatId.trim());
+    });
+  }
+
+  if (cmCopyEmail) {
+    cmCopyEmail.addEventListener("click", function () {
+      copyText(CFG.contactEmail || "1224846840@qq.com");
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (lightbox && !lightbox.hidden) closeLightbox();
+      if (contactModal && !contactModal.hidden) closeContact();
+    } else if (lightbox && !lightbox.hidden) {
+      if (e.key === "ArrowLeft") renderShot(state.shotIdx - 1);
+      else if (e.key === "ArrowRight") renderShot(state.shotIdx + 1);
+    }
+  });
+
+  /* ==================== Boot ==================== */
+  applyConfigLinks();
+  var initLang = "zh";
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if ((params.get("lang") || "").toLowerCase() === "en") initLang = "en";
+  } catch (_) {}
+  setLanguage(initLang, false);
+})();

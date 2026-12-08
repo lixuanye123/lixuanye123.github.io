@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 源码协议栈（.NET 4.8 ~ .NET 10）</title>
+  <meta name="description" content="SecsGemKit 2.0.0：面向半导体、光伏、面板与自动化设备上位机的 C# 设备端 SECS/GEM + GEM300 完整源码包。自研零依赖 Secs.Hsms 引擎原生覆盖 .NET Framework 4.8 至 .NET 10，200/200 双运行时单测全绿，Python secsgem v0.3.0 15/15 跨栈互通，支持免费 Trial 先测后买。">
+  <meta name="keywords" content="SECS/GEM,HSMS-SS,GEM300,SEMI E5,SEMI E30,SEMI E37,SEMI E41,E87,E40,E94,C# SECS/GEM SDK,.NET Framework 4.8 SECS/GEM,SecsGemKit,半导体设备上位机,西门子S7 PLC SECS桥接">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://lixuanye123.github.io/secsgemkit/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lixuanye123.github.io/secsgemkit/">
+  <meta property="og:title" content="SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 协议栈源码">
+  <meta property="og:description" content="一套 C# 源码覆盖 .NET Framework 4.8 至 .NET 10，0 第三方 SECS DLL，200 项双运行时单测通过，Python secsgem 15/15 互通，支持 30 分钟免费评估版实测。">
+  <meta property="og:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SecsGemKit 2.0 · Zero-Dependency C# SECS/GEM &amp; GEM300 Equipment SDK">
+  <meta name="twitter:description" content="Pure C# SEMI E5/E30/E37/E41 &amp; GEM300 (E87/E40/E94) source stack for .NET Framework 4.8 through .NET 10. 200/200 tests passing, 15/15 secsgem interop.">
+  <meta name="twitter:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-overview.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- SEO & 2026 GEO Structured Data (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SecsGemKit",
+        "softwareVersion": "2.0.0",
+        "url": "https://lixuanye123.github.io/secsgemkit/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 7, Windows 10, Windows 11, Linux",
+        "programmingLanguage": "C#",
+        "softwareRequirements": ".NET Framework 4.8, .NET Standard 2.0, .NET 8, or .NET 10",
+        "description": "Zero-third-party-SECS-dependency C# equipment-side SECS/GEM (SEMI E5, E30, E37, E41) and GEM300 (E87, E40, E94) source-code protocol stack supporting .NET Framework 4.8 through .NET 10 LTS, verified with 200 dual-runtime unit tests, 15/15 Python secsgem v0.3.0 interop, and 0.31ms P50 loopback latency with 100% Spool recovery.",
+        "featureList": [
+          "Zero external SECS DLLs via pure C# Secs.Hsms (SEMI E5 + E37) engine",
+          "Multi-target net48, netstandard2.0, net8.0, net10.0 from a single codebase",
+          "Independent 3-layer state readback: HSMS Connection, GEM Comm SubState, and E30 5-State Control",
+          "GEM E30/E41 + GEM300 table-driven E87/E40/E94 state machines",
+          "Memory and fsync FileSpoolStore offline spooling (S2F43/S6F23)",
+          "Siemens S7 (DB100/101) and Beckhoff TwinCAT ADS (Pack=1) 3-channel PLC bridge sample",
+          "200/200 automated tests across net48 and net10 plus Python secsgem v0.3.0 15/15 cross-stack interop"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Li Xuanye",
+          "url": "https://lixuanye123.github.io/"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "SecsGemKit 2.0 Trial Evaluation",
+            "price": "0",
+            "priceCurrency": "CNY",
+            "availability": "https://schema.org/InStock",
+            "description": "Full-featured 30-minute session evaluation build with EquipmentDemo, HostSimulator 8-step verification, and secsgem interop scripts."
+          },
+          {
+            "@type": "Offer",
+            "name": "SecsGemKit 2.0 Standard Source (Secs4Net Edition, .NET 8/10)",
+            "price": "599",
+            "priceCurrency": "CNY",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "SecsGemKit 2.0 Pro Source (Native Pure Self-Developed, .NET 4.8 ~ .NET 10)",
+            "price": "999",
+            "priceCurrency": "CNY",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "SecsGemKit 2.0 Dual-Engine Flagship Source (Native + Secs4Net)",
+            "price": "1499",
+            "priceCurrency": "CNY",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "老产线工控机只有 Windows 7 / 10 自带的 .NET Framework 4.8，能直接接入 SecsGemKit 2.0 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。SecsGemKit 2.0 专业版（Native）与旗舰版（Dual）内置 100% 自研、零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境下通过 94/94 全量单测与 Net48QuickStart 实跑验证，老工控机无需安装 .NET 8 或 .NET 10 运行时。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "SecsGemKit 2.0 和开源 Secs4Net 有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Secs4Net 仅负责底层 HSMS 传输与 SECS-II 编解码（且不支持 .NET Framework 4.8），不包含 GEM E30/E41 状态机、远程命令门控、CSV 数据字典、断线 Spool、Recipe 传输与 GEM300 协议逻辑。SecsGemKit 2.0 不仅完整实现了上述设备端业务与协议层，还在 2.0 中新增了零反射、零第三方 SECS DLL 的自研 Secs.Hsms 引擎，支持 .NET 4.8 ~ .NET 10。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "是否支持西门子 S7 和倍福 TwinCAT ADS 等 PLC 对接？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。源码包自带独立类库 samples/PlcBridge，提供西门子 S7（DB100/101 大端字节序与 S7 STRING 清洗）与倍福 TwinCAT 3 ADS（Pack=1 结构体）三通道解耦桥接模板、四步批次握手防漏脉冲、32 路报警位图边沿检测及断线自恢复逻辑，并内置内存模拟内核可零硬件实测。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "商业源码授权范围是什么？能否在多个机型上复用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "商业源码集成授权允许被授权主体阅读、修改并集成到自有设备软件及旗下多个设备机型中随设备交付，无单机台 Runtime License 抽成；禁止将 SecsGemKit 作为独立 SDK、源码包或竞品协议栈进行二次转售、公开分发或开源。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "企业采购能否配合报销开票和签署规范商业授权协议？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。可配合提供企业研发报销所需票据与规范的中英文《商业源码集成授权协议》（含专属 LicenseId 与 SHA-256 发行包校验文件），且建议先下载免费 Trial 评估版实机跑通 8 步验收闭环后再立项采购。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "购买后的交付内容与售后服务范围是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "交付含完整源码、双端 WinForms 演示程序、200 项自动化单测、secsgem 互通脚本、SoakRunner 稳定性压测工具与中文开发/验收手册的专属发行包。售后含发货后 7 天内文字答疑与固定范围内可复现协议缺陷修复，2.0.x 缺陷修复永久免费，2.x 功能更新 6 个月内免费。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="SecsGemKit 2.0">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
+          </span>
+          <span>SecsGemKit</span>
+          <span class="brand-ver">2.0</span>
+        </a>
+        <span class="header-sep" aria-hidden="true"></span>
+        <a class="back-home" href="../index.html" data-cfg="authorHome">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span class="back-txt" data-i18n="nav.home">作者主页</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#capabilities" data-i18n="nav.cap">核心能力</a>
+        <a href="#demo" data-i18n="nav.demo">实测验证</a>
+        <a href="#pricing" data-i18n="nav.pricing">版本定价</a>
+        <a href="#services" data-i18n="nav.services">联调服务</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="lang-toggle" id="lang-btn" data-lang="zh" aria-label="Switch language between Chinese and English">
+          <span data-l="zh">CN</span>
+          <span data-l="en">EN</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="nav.cta">免费下载评估版</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-main">
+          <div class="spec-pill">
+            <span class="spec-dot" aria-hidden="true"></span>
+            <span>SEMI E5 · E30 · E37 · E41 · GEM300 (E87 / E40 / E94)</span>
+          </div>
+
+          <h1 data-i18n-html="hero.title">
+            零第三方依赖的 C# 设备端 <span class="hl">SECS/GEM</span> 协议栈，<br>一套源码覆盖 .NET&nbsp;Framework&nbsp;4.8 至 .NET&nbsp;10
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero.sub">
+            专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；解压 3 步本机跑通 8 步验收闭环，支持先下免费 Trial 实测验证再决策采购。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero.ctaPrimary">下载 30 分钟免费评估版（Trial）</span>
+            </a>
+            <a class="btn btn-secondary" href="#pricing">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span data-i18n="hero.ctaSecondary">查看版本与企业采购</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span>
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <em style="font-style:normal" data-i18n="hero.trust1">全源码明文交付 · 零混淆无加密狗</em>
+            </span>
+            <span>
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <em style="font-style:normal" data-i18n="hero.trust2">无单机台 Runtime 抽成 · 支持多机型复用</em>
+            </span>
+            <span>
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <em style="font-style:normal" data-i18n="hero.trust3">可配合企业报销开票与商业授权协议</em>
+            </span>
+          </div>
+        </div>
+
+        <!-- 5 Hard Verified Engineering Metrics -->
+        <dl class="metrics-strip" aria-label="Core Verified Engineering Metrics">
+          <div class="metric-item">
+            <dt class="metric-val">0 <span class="unit">DLL</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m1">第三方 SECS 依赖（Native 零反射）</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">4 <span class="unit">TFM</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m2">net48 · netstandard2.0 · net8 · net10</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">200/200</dt>
+            <dd class="metric-lbl" data-i18n="m.m3">双运行时单测（net48 94 + net10 106）</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">15/15</dt>
+            <dd class="metric-lbl" data-i18n="m.m4">Python secsgem v0.3.0 跨栈互通</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">0.31 <span class="unit">ms</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m5">P50 往返时延 · 100% Spool 补发</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span data-i18n="cap.kicker">ARCHITECTURE &amp; CAPABILITIES</span>
+          </p>
+          <h2 data-i18n="cap.title">按产线 FAT 验收标准打磨的三层协议栈架构</h2>
+          <p data-i18n="cap.sub">不是拼凑的开源包装壳——从字节级 SECS-II 编解码到 E30/E41/GEM300 表驱动状态机与 PLC 桥接，每一层边界清晰、单测覆盖、可直接二次开发。</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span>
+              <span class="cap-tag">SEMI E5 + E37</span>
+            </div>
+            <h3 data-i18n="cap.c1t">纯自研 Secs.Hsms 零依赖引擎</h3>
+            <p data-i18n="cap.c1d">完整实现 15 种 SECS-II 数据格式（1/2/3 字节长度头、大端序、严格畸形帧防御）与 HSMS-SS 主被动状态机。原生单会话保护（SelectStatus=3）、无反射、T3–T8 与 LinkTest 毫秒级可配。</p>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <span class="cap-tag">SEMI E30 · 5-STATE</span>
+            </div>
+            <h3 data-i18n="cap.c2t">三态独立回读与远程命令门控</h3>
+            <p data-i18n="cap.c2d">HSMS 链路态、GEM 通信子态（WaitCra / WaitDelay）与 E30 五态控制模型（含 AttemptOnline / HostOffline）三层独立回读；离线与 OnlineLocal 自动拒令（HCACK=2）并上报拒令原因。</p>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
+              <span class="cap-tag">E41 · E87 · E40 · E94</span>
+            </div>
+            <h3 data-i18n="cap.c3t">GEM 全系 S/F 与 GEM300 表驱动建模</h3>
+            <p data-i18n="cap.c3d">覆盖 S1/S2/S3/S5（含完整 E41 异常恢复）/S6/S7（单文件与 ZIP 程式及 S7F27 校验）/S9（F1–F13 全系）/S10/S14/S16；内置表驱动 E87 载具与装片口、E40 Process Job 及 E94 Control Job 状态机。</p>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+              <span class="cap-tag">S2F43 / S6F23 SPOOL</span>
+            </div>
+            <h3 data-i18n="cap.c4t">内存 + 落盘双 Spool 与 CSV 热重载</h3>
+            <p data-i18n="cap.c4d">断线缓存默认内存队列，一行注入 FileSpoolStore（JSON Lines + fsync）即支持工控机重启恢复；CSV 字典热重载自动保留主机已下发的 S2F33/S2F35 报告链接。</p>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+              <span class="cap-tag">S7 · TWINCAT ADS</span>
+            </div>
+            <h3 data-i18n="cap.c5t">西门子 S7 / 倍福 ADS 桥接模板</h3>
+            <p data-i18n="cap.c5d">附独立类库 samples/PlcBridge：西门子 S7（DB100/101 字节序与 STRING 清洗）与倍福 TwinCAT 3 ADS（Pack=1）三通道解耦轮询、四步批次握手防漏脉冲、32 路报警边沿与断线自恢复。</p>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+              <span class="cap-tag">SOAK &amp; INTEROP</span>
+            </div>
+            <h3 data-i18n="cap.c6t">跨语言实测互通与 24h 浸泡压测工具</h3>
+            <p data-i18n="cap.c6d">附独立 Python secsgem v0.3.0 互通脚本（Native / Secs4Net 双引擎 15/15 全通）与 SoakRunner 压测工具；5 分钟实测工作集仅增 +1.31%、P50 0.31ms / P99 1.57ms、3,158 条事件零丢失。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Demo + 15-Line C# Code Preview -->
+    <section class="section section-alt" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span data-i18n="demo.kicker">LIVE VERIFICATION &amp; INTEGRATION</span>
+          </p>
+          <h2 data-i18n="demo.title">真实运行截图与 15 行 C# 极简三层接入</h2>
+          <p data-i18n="demo.sub">解压运行 start-demo.bat 即可在无工厂 EAP、无收费测试工具的本机上跑通 8 步验收闭环；业务侧仅需订阅状态与远程命令，零协议握手样板代码。</p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Left: Interactive Screenshot Tabs + Lightbox Trigger -->
+          <div class="panel">
+            <div class="tabs-bar" role="tablist" aria-label="Product Screenshots">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-shot="0" data-i18n="shot.t0">双端 8 步总览</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="1" data-i18n="shot.t1">主机一键验收</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="2" data-i18n="shot.t2">三态独立监控</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="3" data-i18n="shot.t3">状态门控拒令</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="4" data-i18n="shot.t4">S7 / ADS 桥接</button>
+            </div>
+
+            <div class="demo-stage" id="demo-stage" role="button" tabindex="0" aria-label="点击放大查看高清截图">
+              <img id="demo-img" src="assets/demo-overview.png" alt="SecsGemKit 2.0 双端实拍与 8 步验收通过">
+              <span class="zoom-chip">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="demo.zoom">点击放大</span>
+              </span>
+            </div>
+
+            <div class="demo-caption">
+              <div class="demo-caption-head">
+                <h3 id="demo-cap-title">双端 WinForms 实拍与 8/8 自动验收闭环</h3>
+                <span class="demo-badge" id="demo-cap-badge">8/8 PASS</span>
+              </div>
+              <p id="demo-cap-desc">双击 start-demo.bat 并排拉起设备模拟端与主机测试端，自动验证 HSMS 建链、S1F13、Offline/Local 拒令、Remote 接令、S6F11 收回及断线重连恢复。</p>
+            </div>
+          </div>
+
+          <!-- Right: 15-Line C# Code Card -->
+          <div class="panel">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist" aria-label="C# Integration Examples">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-code="net48">.NET 4.8 Native</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-code="net10">.NET 10 Generic Host</button>
+              </div>
+              <button type="button" class="copy-btn" id="copy-code-btn">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="code.copy">复制代码</span>
+              </button>
+            </div>
+
+            <div class="code-wrap">
+              <pre><code id="code-display"></code></pre>
+            </div>
+
+            <div class="code-foot">
+              <span data-i18n="code.note">新机型仅需复制 CSV 字典 + 业务适配类，无需改动底层协议栈</span>
+              <code id="code-tfm">Target: net48 / netstandard2.0</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decision Comparison Table -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-i18n="cmp.kicker">TECHNICAL SELECTION MATRIX</span>
+          </p>
+          <h2 data-i18n="cmp.title">给技术负责人的选型对照：一次通过厂内 FAT 验收</h2>
+          <p data-i18n="cmp.sub">对比海外高价商业 SDK、低价残缺/破解源码与 SecsGemKit 2.0，在成本可控、供应链安全与交付确定性之间取得最佳平衡。</p>
+        </div>
+
+        <div class="table-card">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th class="col-dim" data-i18n="cmp.hDim">对比维度</th>
+                <th data-i18n="cmp.hForeign">海外商业 SDK（闭源）</th>
+                <th data-i18n="cmp.hCheap">低价残缺 / 破解源码</th>
+                <th class="col-win" data-i18n="cmp.hOurs">SecsGemKit 2.0（自研全源码）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r1d">采购成本与授权风险</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r1a">数千至数万美元起，常按机台收 Runtime License，存在出口管制与续费涨价风险</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="cmp.r1b">看似便宜，但来源不明存在版权与合规隐患，无法签正规授权或报销</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r1c">¥599–¥1,499 一次性源码买断，无单机台抽成，签规范中英文商业授权，可配合报销开票</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r2d">.NET 4.8 老工控机兼容</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-i18n="cmp.r2a">部分依赖旧版 COM / C++ 桥接或加密狗驱动，跨 .NET 8/10 迁移成本高</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r2b">大多直接套壳 Secs4Net，不支持 .NET Framework 4.8，老机台被迫升级系统</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r2c">一套源码同时输出 net48 / netstandard2.0 / net8.0 / net10.0，老工控机免升级直嵌</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r3d">代码审计与可控性</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r3a">闭源黑盒 DLL，现场遇到晶圆厂 EAP 细节差异时只能等海外提单排期</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r3b">代码耦合在 WinForms 按钮事件里，无注释无分层，改一个 S/F 牵一发动全身</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r3c">Native 版 0 第三方 SECS DLL，100% 明文 C# 源码 + 全量中文 XML 注释，任意深度定制</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r4d">状态机与 FAT 验收风险</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4a">协议成熟，但入门学习曲线陡峭，配套文档多为英文且集成周期长</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r4b">无单测、无状态门控、断线丢事件、S9 错误响应缺失，到厂 FAT 频频被打回</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4c">三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附一键 8 步自测与 S/F 覆盖矩阵</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r5d">实测证据与验证门槛</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-i18n="cmp.r5a">申请评估版需走销售审批周期，测试工具往往需另行付费购买</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r5b">拍前不可测，零自动化测试与第三方主机互通证据，买完发现跑不通</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r5c">公开 30 分钟免费 Trial 先测后买；附 200 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Delivery Scope -->
+    <section class="section section-alt" id="scope">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span data-i18n="scope.kicker">TRANSPARENT DELIVERY BOUNDARY</span>
+          </p>
+          <h2 data-i18n="scope.title">把交付边界写在前面，拒绝夸大宣传</h2>
+          <p data-i18n="scope.sub">所有已实现能力均对应源码模块与自动化单测；明确列出不包含项，帮助工程团队在立项前精准评估工作量。</p>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-card is-in">
+            <div class="scope-head">
+              <span class="scope-pill" data-i18n="scope.inPill">INCLUDED</span>
+              <h3 data-i18n="scope.inTitle">完整包含项</h3>
+            </div>
+            <ul class="scope-list">
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="scope.in1"><strong>HSMS-SS 全状态传输层：</strong>主动/被动模式、Select/Deselect/Separate、单会话保护、LinkTest 心跳与 T3/T5/T6/T7/T8 超时。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="scope.in2"><strong>全系 GEM + E41 + GEM300 报文：</strong>S1/S2/S3/S5（含完整 E41 异常恢复）/S6（含内存+落盘 FileSpoolStore）/S7（含 ZIP 与 S7F27）/S9（F1–F13 全系）/S10/S14/S16。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="scope.in3"><strong>GEM300 表驱动状态机：</strong>E87（Carrier ID / SlotMap / Accessing / LoadPort Transfer &amp; AccessMode）、E40 Process Job、E94 Control Job 及标准回调桩。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="scope.in4"><strong>5 大核心库全源码与中文 XML 注释：</strong>统一覆盖 net48 / netstandard2.0 / net8.0 / net10.0（按所选版本物理隔离打包），附 Generic Host DI 扩展。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="scope.in5"><strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（含一键 8 步闭环）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、200 项自动化单测、secsgem 互通脚本与 SoakRunner 压测工具。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n-html="scope.in6"><strong>完备工程文档：</strong>开发手册（含 E30 状态图与 8.17 PLC 对接专章）、演示与验收手册、GEM 能力声明表、SF 覆盖矩阵与中英文商业授权协议。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="scope-card is-out">
+            <div class="scope-head">
+              <span class="scope-pill" data-i18n="scope.outPill">OUT OF SCOPE</span>
+              <h3 data-i18n="scope.outTitle">明确不包含项</h3>
+            </div>
+            <ul class="scope-list">
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span data-i18n-html="scope.out1"><strong>SECS-I 串口与 HSMS-GS 多会话：</strong>仅实现工业主流 TCP/IP HSMS-SS 单会话协议，串口 T1/T2/T4 超时不适用。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span data-i18n-html="scope.out2"><strong>C/C++、LabVIEW 原生封装：</strong>纯 C# / .NET 方案，已原生覆盖 .NET Framework 4.8 至 .NET 10，不含非托管 C++ / LabVIEW 封装层。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span data-i18n-html="scope.out3"><strong>SEMI E90 独立 Substrate 状态表：</strong>当前提供 MoveWafer/ProcessWafer 回调桩及基板事件上报 API，不含独立 E90 Substrate 对象与 S14F1 查询。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span data-i18n-html="scope.out4"><strong>特定晶圆厂私有 EAP 方言：</strong>不含某一家 Fab 专属私有 CEID/VID 字典或专有二进制 Recipe 格式解析（可通过 CSV 与 IRecipeStore 自行扩展）。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span data-i18n-html="scope.out5"><strong>真机 PLC / 运动轴现场调试：</strong>PlcBridge 附标准 S7 / ADS 代码模板与内存模拟内核，不含真机硬件联锁与电气调试。</span>
+              </li>
+              <li>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span data-i18n-html="scope.out6"><strong>SEMI 官方认证背书与驻场开发：</strong>所有互通与测试结果均为工程实测数据；如需远程 FAT 陪跑或整机定制接入，请参阅下方企业增值服务。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Matrix & Value-Add Services -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-i18n="price.kicker">EDITIONS &amp; COMMERCIAL LICENSING</span>
+          </p>
+          <h2 data-i18n="price.title">按目标运行时物理隔离分版，先测后买零踩坑</h2>
+          <p data-i18n="price.sub">所有源码版均按单生成含专属 LicenseId 与 SHA-256 校验的商业发行包，支持自有设备多机型复用，后续可随时补差价跨版升级。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Trial -->
+          <article class="plan-card">
+            <span class="plan-tier">EDITION 00 · TRIAL</span>
+            <h3 class="plan-name" data-i18n="p0.name">Trial 免费评估版</h3>
+            <p class="plan-fit" data-i18n="p0.fit">选型验证、演示汇报与本机 8 步闭环实测</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥0</span>
+              <span class="plan-note" data-i18n="p0.note">免费下载</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f1">完整 SECS/GEM + GEM300 协议功能</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f2">单次运行 30 分钟自动断链（可重启复测）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f3">附双端 WinForms 演示与一键 8 步验收</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f4">附 Python secsgem v0.3.0 互通验证脚本</span></li>
+              <li class="muted"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n="p0.f5">不含完整 C# 源码与商业生产授权</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="p0.cta">下载免费评估版</span>
+            </a>
+          </article>
+
+          <!-- Tier 2: Standard Secs4Net -->
+          <article class="plan-card">
+            <span class="plan-tier">EDITION 01 · SECS4NET</span>
+            <h3 class="plan-name" data-i18n="p1.name">标准源码版 · Secs4Net</h3>
+            <p class="plan-fit" data-i18n="p1.fit">适合新建 .NET 8 / .NET 10 现代上位机项目</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥599</span>
+              <span class="plan-orig">¥799</span>
+              <span class="plan-note" data-i18n="p1.note">试水价</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f1">基于开源 Secs4Net 3.1.0 传输层（MIT）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f2">全套自研 GEM (E30/E41) + GEM300 源码</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f3">含西门子 S7 / 倍福 ADS 桥接与落盘 Spool</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f4">含双端 Demo、单测、手册与 7 天启动答疑</span></li>
+              <li class="muted"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n="p1.f5">不含 .NET 4.8 目标与自研 Secs.Hsms 底层</span></li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-block" data-open-contact="p1">
+              <span data-i18n="p1.cta">咨询 / 购买标准版</span>
+            </button>
+          </article>
+
+          <!-- Tier 3: Pro Native (Recommended) -->
+          <article class="plan-card recommended">
+            <span class="plan-rec-tag" data-i18n="p2.badge">RECOMMENDED · 主推</span>
+            <span class="plan-tier">EDITION 02 · NATIVE</span>
+            <h3 class="plan-name" data-i18n="p2.name">专业源码版 · Native 纯自研</h3>
+            <p class="plan-fit" data-i18n="p2.fit">老产线 .NET 4.8 工控机 &amp; 零第三方依赖首选</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥999</span>
+              <span class="plan-orig">¥1,199</span>
+              <span class="plan-note" data-i18n="p2.note">早鸟价</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f1">100% 自研 Secs.Hsms，0 个第三方 SECS DLL</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f2">四目标原生支持 .NET 4.8 ~ .NET 10 LTS</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f3">附 Net48QuickStart + 全套 GEM300 / PLC 桥接</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f4">200/200 双运行时单测 + SoakRunner 压测</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f5">2.0.x 缺陷修复永久免费 + 6 个月功能更新</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-open-contact="p2">
+              <span data-i18n="p2.cta">立即采购专业版</span>
+            </button>
+          </article>
+
+          <!-- Tier 4: Dual Flagship -->
+          <article class="plan-card">
+            <span class="plan-tier">EDITION 03 · DUAL</span>
+            <h3 class="plan-name" data-i18n="p3.name">双引擎旗舰源码版 · Dual</h3>
+            <p class="plan-fit" data-i18n="p3.fit">多产线团队与需要双引擎对照验证的研发部门</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥1,499</span>
+              <span class="plan-note" data-i18n="p3.note">全功能旗舰</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f1">Native + Secs4Net 双引擎同包运行期一键切换</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f2">完整覆盖 .NET 4.8 / netstandard2.0 / 8 / 10</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f3">含 Native ↔ Secs4Net 跨引擎互操作单测集</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f4">全套 PLC 桥接、互通脚本、压测与中英文档</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f5">支持企业多机型复用与 7 天架构级启动答疑</span></li>
+            </ul>
+            <button type="button" class="btn btn-amber btn-block" data-open-contact="p3">
+              <span data-i18n="p3.cta">采购双引擎旗舰版</span>
+            </button>
+          </article>
+        </div>
+
+        <div class="policy-bar">
+          <span data-i18n="price.policy">升级政策：2.0.x 协议缺陷修复永久免费 · 2.x 功能更新 6 个月内免费 · 标准版后续支持按差价平滑升级专业版 / 旗舰版</span>
+          <span class="mono" style="color:var(--text-3);font-size:12px;">ZIP + SHA-256 + LICENSE.zh-CN.txt</span>
+        </div>
+
+        <!-- Enterprise Value-Add Services -->
+        <div class="services-wrap" id="services">
+          <div class="services-head">
+            <div>
+              <h3 data-i18n="svc.title">企业级联调与交钥匙增值服务</h3>
+              <p data-i18n="svc.sub">除了标准化源码授权，如果你正面临紧迫的晶圆厂进厂验收（FAT）窗口或人手紧张，可直接委托工程师深度陪跑交付。</p>
+            </div>
+          </div>
+
+          <div class="services-grid">
+            <article class="svc-card">
+              <div>
+                <div class="svc-top">
+                  <h4 data-i18n="svc.s1t">远程 FAT 验收陪跑 / Spec 评审 / 联调排障</h4>
+                  <span class="svc-price" data-i18n="svc.s1p">¥1,500 起</span>
+                </div>
+                <p style="margin-top:10px" data-i18n="svc.s1d">针对已采购源码或现有 C# 机台：逐项评审晶圆厂 SECS/GEM Spec 差异、梳理 VID/CEID/ALID 字典、解析现场 SML 抓包定位联调卡点，协助团队快速通过设备 FAT 验收。</p>
+              </div>
+              <div class="svc-foot">
+                <div class="svc-tags">
+                  <span>Spec Review</span>
+                  <span>SML Debug</span>
+                  <span>FAT Closure</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc1" data-i18n="svc.cta">预约技术评估</button>
+              </div>
+            </article>
+
+            <article class="svc-card">
+              <div>
+                <div class="svc-top">
+                  <h4 data-i18n="svc.s2t">单机型交钥匙 SECS/GEM 定制接入</h4>
+                  <span class="svc-price" data-i18n="svc.s2p">¥5,000 起</span>
+                </div>
+                <p style="margin-top:10px" data-i18n="svc.s2d">基于 SecsGemKit 2.0 为单一设备机型提供端到端定制集成：包含目标厂 CSV 数据字典定制、PLC 通讯桥接适配（S7 / ADS / Modbus）、状态机业务联调与全套验收测试交付。</p>
+              </div>
+              <div class="svc-foot">
+                <div class="svc-tags">
+                  <span>Turnkey Delivery</span>
+                  <span>PLC Integration</span>
+                  <span>Custom CSV</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc2" data-i18n="svc.cta2">沟通机型需求</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-badge">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <span data-i18n="trust.t1">支持先下 Trial 实测验证</span>
+            </span>
+            <span class="trust-badge">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span data-i18n="trust.t2">支持配合企业报销开票</span>
+            </span>
+            <span class="trust-badge">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="trust.t3">签规范商业授权协议</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i18n="faq.kicker">FREQUENTLY ASKED QUESTIONS</span>
+          </p>
+          <h2 data-i18n="faq.title">工程选型与企业采购常见问题</h2>
+          <p data-i18n="faq.sub">整理了设备研发团队、自动化主管与采购在正式下单前最关心的 6 个核心问题。</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="faq.q1">老产线工控机只有 Windows 7 / 10 自带的 .NET Framework 4.8，能直接用吗？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a1">完全可以。专业版（Native）与旗舰版（Dual）内置 100% 自研零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生编译输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境跑通 94/94 项单测及 Net48QuickStart 示例，老 WinForms/WPF 工控机无需安装 .NET 8/10 运行时即可直接嵌入。</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q2">SecsGemKit 2.0 和开源 Secs4Net 有什么区别？该如何选版本？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a2">开源 Secs4Net 仅提供底层 HSMS 传输与编解码（且不支持 .NET 4.8），不包含 E30/E41 状态机、远程命令门控、CSV 字典、断线 Spool、Recipe 与 GEM300 协议逻辑。SecsGemKit 2.0 完整封装了上述业务协议层，并在 Native 版中以自研零依赖引擎彻底替代 Secs4Net：仅用 .NET 8/10 试水可选标准版；需支持 .NET 4.8 或追求 0 第三方 SECS DLL 选专业版（Native）；希望双引擎对照切换选旗舰版（Dual）。</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q3">是否支持对接西门子 S7、倍福 TwinCAT ADS 等常见产线 PLC？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a3">支持。源码包自带独立类库 samples/PlcBridge，提供西门子 S7（DB100/101 大端字节序与 S7 STRING 清洗）与倍福 TwinCAT 3 ADS（Pack=1 结构体）三通道解耦桥接模板，涵盖慢主机防阻塞、四步批次握手防漏脉冲、32 路报警边沿触发与 PLC 断线自动切 Offline 恢复机制；换三菱 MC / 欧姆龙 FINS 只需替换 IPlcClient 接口。</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q4">授权范围是什么？买一次可以复用在公司的多个设备机型上吗？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a4">可以。商业源码集成授权允许被授权主体（个人开发者或企业主体）阅读、修改并将 SecsGemKit 集成到自有设备软件及旗下多个不同机型中随设备出货，无任何单机台 Runtime 抽成；仅禁止将 SecsGemKit 作为独立 SECS/GEM SDK 或源码包进行二次转售、分发或公开开源。</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q5">公司走研发报销或对公流程，可以开票并签正规授权协议吗？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a5">支持。每份商业发行包均按买家主体生成专属 LicenseId、SHA-256 校验文件及规范的中英文《商业源码集成授权协议》，同时支持配合企业研发报销开具对应票据。建议先下载免费 Trial 评估版在团队本机跑通验收闭环，再提交内部采购审批。</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q6">购买后怎么发货？包含哪些售后服务与版本更新权益？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a6">确认版本与授权抬头后，当天打包交付专属加密校验压缩包（含全量源码、Demo、200 项测试、互通与压测工具及中文开发/验收手册）。售后包含发货后 7 天内文字答疑（协助跑通 Demo 与三层架构接入）及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Conversion CTA Band -->
+    <section class="cta-band">
+      <div class="wrap cta-box">
+        <div>
+          <h2 data-i18n="cta.title">3 分钟跑通本机 8 步闭环，用实测结果说话</h2>
+          <p data-i18n="cta.sub">无需注册、无需销售审批——立即下载 30 分钟免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn btn-primary" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="cta.btn1">下载免费 Trial 评估版</span>
+          </a>
+          <button type="button" class="btn btn-secondary" data-open-contact="general">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-i18n="cta.btn2">联系购买 / 咨询联调</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span class="mono">© 2026 SecsGemKit 2.0.0 · Built by Li Xuanye</span>
+      <div class="footer-links">
+        <a href="../index.html" data-cfg="authorHome" data-i18n="foot.home">作者主页与简历</a>
+        <a href="https://github.com/lixuanye123/SecsGemKit" data-cfg="repoLink" target="_blank" rel="noopener noreferrer" data-i18n="foot.repo">GitHub 仓库</a>
+        <a href="https://github.com/lixuanye123/SecsGemKit/issues" data-cfg="issuesLink" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        <button type="button" data-open-contact="general" style="color:inherit;font-size:inherit" data-i18n="foot.contact">商务与技术联系</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <span class="lightbox-title" id="lb-title"></span>
+        <button type="button" class="close-btn" id="lb-close" aria-label="关闭大图预览">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lb-img" src="assets/demo-overview.png" alt="">
+      </div>
+      <div class="lightbox-foot">
+        <span id="lb-desc"></span>
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-prev" data-i18n="lb.prev">上一张</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-next" data-i18n="lb.next">下一张</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact & Purchase Modal -->
+  <div class="modal-backdrop" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="contact-box">
+      <div class="contact-top">
+        <div>
+          <h3 id="cm-title" data-i18n="cm.title">获取 SecsGemKit 2.0 / 预约技术咨询</h3>
+          <p class="contact-sub" data-i18n="cm.sub">支持先下载 Trial 实机验证，确认目标框架与需求后再拍单或走对公采购。</p>
+        </div>
+        <button type="button" class="close-btn" id="cm-close" aria-label="关闭联系弹窗">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="plan-context" id="cm-context" hidden></div>
+
+      <div class="contact-list">
+        <!-- WeChat Row -->
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.wechatLbl">WECHAT · 微信直连</span>
+            <span class="contact-val" id="cm-wechat-val"></span>
+            <span class="contact-hint" id="cm-wechat-hint"></span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-wechat" hidden>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="cm.copy">一键复制</span>
+          </button>
+        </div>
+
+        <!-- Email Row -->
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.emailLbl">EMAIL · 企业采购 / 开票 / Spec 发送</span>
+            <span class="contact-val" id="cm-email-val"></span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-email">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="cm.copy">一键复制</span>
+            </button>
+            <a class="btn btn-secondary btn-sm" id="cm-mailto" href="mailto:1224846840@qq.com">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Xianyu Row -->
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.xianyuLbl">XIANYU · 闲鱼担保交易</span>
+            <span class="contact-hint" id="cm-xianyu-hint"></span>
+          </div>
+          <a class="btn btn-secondary btn-sm" id="cm-xianyu-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-i18n="cm.xianyuBtn">前往闲鱼</span>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+
+        <!-- GitHub Trial & Issues Row -->
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label">GITHUB · TRIAL &amp; ISSUES</span>
+            <span class="contact-hint" data-i18n="cm.ghHint">先下载 30 分钟免费评估版实测，或提交协议技术问题</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" data-cfg="trialLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cm.trialBtn">下载 Trial</a>
+            <a class="btn btn-secondary btn-sm" data-cfg="issuesLink" href="#" target="_blank" rel="noopener noreferrer">Issues</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="contact-note" data-i18n="cm.note">
+        合规声明：所有商业发行包均签署正式中英文《商业源码集成授权协议》，附专属 LicenseId 与 SHA-256 校验值；源码属可复制数字商品，请务必先跑通免费 Trial 评估版并确认需求。
+      </p>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
