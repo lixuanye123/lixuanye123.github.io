@@ -17,7 +17,7 @@ window.SECSGEMKIT_CONFIG = {
   wechatId: "ouoKami_Sama",
 
   // [3] 闲鱼直拍链接（填写后将在定价区与联系弹窗展示直达入口；留空时保持弹窗引导）
-  xianyuUrl: "",
+  xianyuUrl: "https://www.goofish.com/item?id=1101725495853",
 
   // [4] GitHub 公开仓库 / Issues 技术答疑入口
   githubIssuesUrl: "https://github.com/lixuanye123/SecsGemKit/issues",
