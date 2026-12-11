@@ -1,0 +1,321 @@
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #030508;
+  --glass: rgba(6, 10, 17, 0.72);
+  --line: rgba(185, 212, 238, 0.14);
+  --line-2: rgba(185, 212, 238, 0.30);
+  --text: #eef4fa;
+  --text-2: #9ab0c4;
+  --text-3: #63788c;
+  --ice: #68d4f8;
+  --gold: #d4a25e;
+  --green: #3fd69a;
+  --red: #e54864;
+  --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+/* ── Fullscreen 100vw x 100vh 3D Stage ─────────────── */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  cursor: grab;
+}
+.stage:active { cursor: grabbing; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+
+/* ── Minimal Boot Curtain ──────────────────────────── */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  background: #020407;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+  animation: boot-out 0.45s ease 1.3s forwards;
+}
+.boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes boot-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+.boot-in {
+  width: min(360px, calc(100% - 40px));
+  font-family: var(--mono);
+}
+.boot-k {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+.boot-bar { height: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.boot-bar i {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, var(--ice), var(--gold));
+  transform-origin: left;
+  animation: prog 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes prog { from { transform: scaleX(0.08); } to { transform: scaleX(1); } }
+
+/* ── Alarm Interlock Pill ──────────────────────────── */
+
+.alarm-pill {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 5px 15px;
+  border: 1px solid rgba(229, 72, 100, 0.72);
+  background: rgba(34, 7, 13, 0.88);
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.14em;
+  color: #ff98aa;
+  white-space: nowrap;
+}
+
+/* ── Whisper-Thin Top Bar ──────────────────────────── */
+
+.hud-top {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 30;
+  padding: 16px 26px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(to bottom, rgba(4, 7, 13, 0.86) 0%, rgba(4, 7, 13, 0.52) 55%, transparent 100%);
+  pointer-events: none;
+}
+.hud-top > * { pointer-events: auto; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 13px;
+  background: rgba(5, 9, 16, 0.72);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.brand-t { display: flex; flex-direction: column; line-height: 1.2; }
+.brand strong { font: 600 12.5px var(--mono); letter-spacing: 0.16em; color: var(--text); }
+.brand small { font: 400 10px var(--mono); letter-spacing: 0.12em; color: #9db4c8; }
+
+.tower { display: inline-grid; gap: 2.5px; }
+.tower i { display: block; width: 9px; height: 4.5px; background: #1c2633; transition: 0.2s; }
+.tower[data-mode="green"] i:nth-child(3) { background: var(--green); box-shadow: 0 0 8px rgba(63, 214, 154, 0.7); }
+.tower[data-mode="amber"] i:nth-child(2) { background: var(--gold); box-shadow: 0 0 8px rgba(212, 162, 94, 0.7); }
+.tower[data-mode="red"]   i:nth-child(1) { background: var(--red); box-shadow: 0 0 10px rgba(229, 72, 100, 0.8); }
+
+.hud-right { display: flex; align-items: center; gap: 8px; }
+.fps {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  font: 500 11px var(--mono);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.hbtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 29px; padding: 0 11px;
+  border: 1px solid var(--line-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font: 500 11px var(--mono);
+  color: var(--text-2);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: 0.18s;
+}
+.hbtn:hover { border-color: var(--ice); color: var(--text); }
+.hbtn .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
+.hbtn[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+.hbtn[aria-pressed="true"] .dot { background: var(--green); }
+.hbtn-home { border-color: rgba(212, 162, 94, 0.45); color: var(--gold); }
+.hbtn-home:hover { border-color: var(--gold); color: #fff; }
+
+/* ── Bottom-Left Minimal Exhibition Plaque ─────────── */
+
+.lab-caption {
+  position: fixed;
+  left: 20px;
+  bottom: 72px;
+  z-index: 25;
+  max-width: 470px;
+  padding: 13px 17px;
+  background: linear-gradient(130deg, rgba(5, 9, 16, 0.88), rgba(7, 12, 21, 0.72));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(185, 212, 238, 0.12);
+  border-left: 2px solid rgba(104, 212, 248, 0.65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.cap-code {
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.18em;
+  color: var(--ice);
+}
+
+.cap-title {
+  margin-top: 3px;
+  font-size: clamp(20px, 2.0vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cap-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.cap-hint {
+  margin-top: 8px;
+  font: 400 10.5px var(--mono);
+  color: #8ba2b8;
+}
+
+/* ── Bottom Hairline Floating Control Bar ──────────── */
+
+.lab-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 30;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+}
+
+.bar-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--line-2);
+}
+
+.vbtn, .abtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  background: rgba(10, 16, 26, 0.6);
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.16s;
+}
+
+.vbtn b {
+  font: 600 10px var(--mono);
+  color: var(--text-3);
+}
+
+.vbtn:hover, .abtn:hover {
+  border-color: var(--line-2);
+  color: var(--text);
+}
+
+.vbtn.active {
+  border-color: var(--ice);
+  background: rgba(104, 212, 248, 0.14);
+  color: #fff;
+}
+.vbtn.active b { color: var(--ice); }
+
+.abtn.on {
+  border-color: var(--gold);
+  background: rgba(212, 162, 94, 0.15);
+  color: var(--gold);
+}
+
+.abtn-red.on, .abtn-red:hover {
+  border-color: var(--red);
+  background: rgba(229, 72, 100, 0.16);
+  color: #ff98aa;
+}
+
+/* ── Responsive ────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  .brand small, .cap-hint, .fps { display: none; }
+  .lab-bar { flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px 8px; }
+  .bar-sep { display: none; }
+  .lab-caption { bottom: 106px; left: 16px; right: 16px; }
+}
+
+@media (max-width: 600px) {
+  .hud-top { padding: 12px 14px; }
+  .vbtn, .abtn { padding: 0 7px; font-size: 11px; height: 27px; }
+  .cap-desc { display: none; }
+}

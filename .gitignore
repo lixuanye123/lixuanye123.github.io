@@ -1,3 +1,7 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Intermediate Blender GLB (already embedded in lab/bundle.js)
+lab/models/
+

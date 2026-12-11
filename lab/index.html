@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAB 01 · 300MM SEMICONDUCTOR CLUSTER TOOL // LI XUANYE</title>
+  <meta name="description" content="300mm 半导体多腔体真空集群机台 3D 交互实验室：Blender 工业级建模、SCARA 机械臂实时传片、OHT 天车巡航与 16,384 GPGPU 层流粒子。">
+  <meta name="theme-color" content="#030508">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="normal">
+  <!-- 100vw x 100vh UNOBSTRUCTED 3D CLEANROOM STAGE -->
+  <div id="stage" class="stage" aria-label="300mm 半导体多腔体真空集群机台实时 3D 场景"></div>
+
+  <!-- Minimal Boot Curtain (pure-CSS failsafe clears automatically) -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-in">
+      <span class="boot-k">LAB 01 // 300MM VACUUM CLUSTER TOOL</span>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <!-- Restrained Alarm Interlock Pill -->
+  <div class="alarm-pill" id="alarm-pill" hidden>
+    INTERLOCK ACTIVE · ALID 2104 · CHAMBER PRESSURE HIGH
+  </div>
+
+  <!-- Whisper-Thin Gallery Top HUD -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="tower" id="top-tower" data-mode="green" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-t">
+        <strong>LI XUANYE // LAB 01</strong>
+        <small>300MM VACUUM CLUSTER TOOL · BLENDER CAD + GPGPU</small>
+      </span>
+    </div>
+
+    <div class="hud-right">
+      <span class="fps" id="fps-val">60 FPS</span>
+      <button class="hbtn" id="light-btn" type="button" aria-pressed="false" title="切换暗房影棚 / 洁净室白昼灯光 (快捷键 L)">
+        ☀ <b id="light-label">暗房影棚</b>
+      </button>
+      <button class="hbtn" id="audio-btn" type="button" aria-pressed="false">
+        <i class="dot"></i>氛围音 <b id="audio-state">OFF</b>
+      </button>
+      <a class="hbtn hbtn-home" href="../index.html" title="返回个人主页与简历">← 返回主页</a>
+    </div>
+  </header>
+
+  <!-- Minimal Exhibition Plaque (Bottom-Left, Open Canvas Above) -->
+  <aside class="lab-caption" aria-live="polite">
+    <p class="cap-code" id="cap-code">01 / MONOLITH OVERVIEW</p>
+    <h1 class="cap-title" id="cap-title">300mm 真空集群工艺机台</h1>
+    <p class="cap-desc" id="cap-desc">前端 EFEM 三联 FOUP 装载口 · 中央八角真空传输腔 · 四座径向等离子工艺腔 · 顶部 OHT 天车导轨</p>
+    <p class="cap-hint">拖拽 360° 环视 · 滚轮缩放 · 键位 1–5 切机位 · 空格爆炸拆解 · L 切换光效</p>
+  </aside>
+
+  <!-- Hairline Floating Camera & Machine Control Bar (Bottom-Right) -->
+  <nav class="lab-bar" aria-label="3D 机位与机台控制">
+    <div class="bar-group">
+      <button type="button" class="vbtn active" data-view="0"><b>01</b>全景机台</button>
+      <button type="button" class="vbtn" data-view="1"><b>02</b>传输机械臂</button>
+      <button type="button" class="vbtn" data-view="2"><b>03</b>工艺腔体</button>
+      <button type="button" class="vbtn" data-view="3"><b>04</b>爆炸拆解</button>
+      <button type="button" class="vbtn" data-view="4"><b>05</b>天车与FOUP</button>
+    </div>
+    <span class="bar-sep" aria-hidden="true"></span>
+    <div class="bar-group">
+      <button type="button" class="abtn" id="btn-explode">◇ 顶盖拆解</button>
+      <button type="button" class="abtn abtn-red" id="btn-alarm">⚡ 联锁警报</button>
+      <button type="button" class="abtn on" id="btn-cruise">◎ 自动巡航</button>
+    </div>
+  </nav>
+
+  <script src="bundle.js" defer></script>
+</body>
+</html>
