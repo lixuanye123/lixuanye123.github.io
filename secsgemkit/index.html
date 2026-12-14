@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 源码协议栈（.NET 4.8 ~ .NET 10）</title>
-  <meta name="description" content="SecsGemKit 2.0.0：面向半导体、光伏、面板与自动化设备上位机的 C# 设备端 SECS/GEM + GEM300 完整源码包。自研零依赖 Secs.Hsms 引擎原生覆盖 .NET Framework 4.8 至 .NET 10，200/200 双运行时单测全绿，Python secsgem v0.3.0 15/15 跨栈互通，支持免费 Trial 先测后买。">
-  <meta name="keywords" content="SECS/GEM,HSMS-SS,GEM300,SEMI E5,SEMI E30,SEMI E37,SEMI E41,E87,E40,E94,C# SECS/GEM SDK,.NET Framework 4.8 SECS/GEM,SecsGemKit,半导体设备上位机,西门子S7 PLC SECS桥接">
+  <meta name="description" content="SecsGemKit 2.0.0：面向半导体、光伏、面板与自动化设备上位机的 C# 设备端 SECS/GEM + GEM300 完整源码包。自研零依赖 Secs.Hsms 引擎原生覆盖 .NET Framework 4.8 至 .NET 10，内置 20/24 步标准 FAT + S1F3 EqpCheck + HTML 验收报告与 win-x64 免装即跑评估包，200/200 双运行时单测全绿，Python secsgem 15/15 互通。">
+  <meta name="keywords" content="SECS/GEM,HSMS-SS,GEM300,SEMI E5,SEMI E30,SEMI E37,SEMI E41,E87,E40,E94,S1F3 EqpCheck,FAT验收,C# SECS/GEM SDK,.NET Framework 4.8 SECS/GEM,SecsGemKit,半导体设备上位机,西门子S7 PLC SECS桥接">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://lixuanye123.github.io/secsgemkit/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,11 +13,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lixuanye123.github.io/secsgemkit/">
   <meta property="og:title" content="SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 协议栈源码">
-  <meta property="og:description" content="一套 C# 源码覆盖 .NET Framework 4.8 至 .NET 10，0 第三方 SECS DLL，200 项双运行时单测通过，Python secsgem 15/15 互通，支持 30 分钟免费评估版实测。">
+  <meta property="og:description" content="一套 C# 源码覆盖 .NET Framework 4.8 至 .NET 10，0 第三方 SECS DLL，20/24 步标准 FAT + S1F3 EqpCheck + HTML 报告，提供免装环境 win-x64 免费评估包，200 项单测 + Python secsgem 15/15 互通。">
   <meta property="og:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-overview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SecsGemKit 2.0 · Zero-Dependency C# SECS/GEM &amp; GEM300 Equipment SDK">
-  <meta name="twitter:description" content="Pure C# SEMI E5/E30/E37/E41 &amp; GEM300 (E87/E40/E94) source stack for .NET Framework 4.8 through .NET 10. 200/200 tests passing, 15/15 secsgem interop.">
+  <meta name="twitter:description" content="Pure C# SEMI E5/E30/E37/E41 &amp; GEM300 (E87/E40/E94) source stack for .NET Framework 4.8 through .NET 10. 20/24-step FAT + S1F3 EqpCheck + HTML report, 200/200 tests, 15/15 secsgem interop.">
   <meta name="twitter:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-overview.png">
   <link rel="stylesheet" href="styles.css">
 
@@ -43,6 +43,7 @@
           "GEM E30/E41 + GEM300 table-driven E87/E40/E94 state machines",
           "Memory and fsync FileSpoolStore offline spooling (S2F43/S6F23)",
           "Siemens S7 (DB100/101) and Beckhoff TwinCAT ADS (Pack=1) 3-channel PLC bridge sample",
+          "20/24-step standard GEM/GEM300 FAT verifier with S1F3 EqpCheck and standalone HTML report export",
           "200/200 automated tests across net48 and net10 plus Python secsgem v0.3.0 15/15 cross-stack interop"
         ],
         "author": {
@@ -57,7 +58,7 @@
             "price": "0",
             "priceCurrency": "CNY",
             "availability": "https://schema.org/InStock",
-            "description": "Full-featured 30-minute session evaluation build with EquipmentDemo, HostSimulator 8-step verification, and secsgem interop scripts."
+            "description": "Self-contained win-x64 (zero runtime install) and lightweight 30-minute evaluation builds with EquipmentDemo, HostSimulator 20/24-step FAT + S1F3 EqpCheck + HTML report export, and secsgem interop scripts."
           },
           {
             "@type": "Offer",
@@ -122,7 +123,7 @@
             "name": "企业采购能否配合报销开票和签署规范商业授权协议？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "支持。可配合提供企业研发报销所需票据与规范的中英文《商业源码集成授权协议》（含专属 LicenseId 与 SHA-256 发行包校验文件），且建议先下载免费 Trial 评估版实机跑通 8 步验收闭环后再立项采购。"
+              "text": "支持。可配合提供企业研发报销所需票据与规范的中英文《商业源码集成授权协议》（含专属 LicenseId 与 SHA-256 发行包校验文件），且建议先下载免装版免费 Trial 评估包在团队本机跑通 20/24 步标准 FAT 与 HTML 报告导出后再立项采购。"
             }
           },
           {
@@ -194,18 +195,28 @@
           </h1>
 
           <p class="hero-sub" data-i18n="hero.sub">
-            专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；解压 3 步本机跑通 8 步验收闭环，支持先下免费 Trial 实测验证再决策采购。
+            专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；提供免装环境 win-x64 自包含评估包，解压双击即跑 20/24 步标准 FAT + S1F3 EqpCheck 并一键导出分章节 HTML 验收报告，先实测再决策。
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="#pricing" data-cfg="trialLink" data-track-mirror="primary" target="_blank" rel="noopener noreferrer">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero.ctaPrimary">下载 30 分钟免费评估版（Trial）</span>
+              <span data-i18n="hero.ctaPrimary">下载免装免费评估版（Trial）</span>
             </a>
             <a class="btn btn-secondary" href="#pricing">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
               <span data-i18n="hero.ctaSecondary">查看版本与企业采购</span>
             </a>
+          </div>
+
+          <div class="hero-mirrors">
+            <span data-i18n="hero.mirrorLbl">双包可选（win-x64 免装 95MB / 轻量 4MB）：</span>
+            <a href="https://pan.quark.cn/s/153d0fb62575" data-cfg="quarkLink" data-track-mirror="quark" target="_blank" rel="noopener noreferrer" data-i18n="hero.mQuark">夸克网盘（免提取码）</a>
+            <span class="mirror-sep" aria-hidden="true">·</span>
+            <a href="https://pan.baidu.com/s/1Zm4nR782iGLvQEMwBJl1rQ" data-cfg="baiduLink" data-track-mirror="baidu" target="_blank" rel="noopener noreferrer" data-i18n="hero.mBaidu">百度网盘</a>
+            <span class="mirror-code" data-i18n="hero.mBaiduCode">提取码 drxc</span>
+            <span class="mirror-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial" data-cfg="githubTrialLink" data-track-mirror="github" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
           </div>
 
           <div class="hero-trust">
@@ -329,15 +340,15 @@
             <span data-i18n="demo.kicker">LIVE VERIFICATION &amp; INTEGRATION</span>
           </p>
           <h2 data-i18n="demo.title">真实运行截图与 15 行 C# 极简三层接入</h2>
-          <p data-i18n="demo.sub">解压运行 start-demo.bat 即可在无工厂 EAP、无收费测试工具的本机上跑通 8 步验收闭环；业务侧仅需订阅状态与远程命令，零协议握手样板代码。</p>
+          <p data-i18n="demo.sub">免装版解压双击 start-demo.bat，即可在无工厂 EAP、无收费测试工具的本机上跑通 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 机台预检并导出分章节 HTML 报告；业务侧零协议握手样板代码。</p>
         </div>
 
         <div class="showcase-grid">
           <!-- Left: Interactive Screenshot Tabs + Lightbox Trigger -->
           <div class="panel">
             <div class="tabs-bar" role="tablist" aria-label="Product Screenshots">
-              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-shot="0" data-i18n="shot.t0">双端 8 步总览</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="1" data-i18n="shot.t1">主机一键验收</button>
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-shot="0" data-i18n="shot.t0">双端 FAT 总览</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="1" data-i18n="shot.t1">主机自动验收</button>
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="2" data-i18n="shot.t2">三态独立监控</button>
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="3" data-i18n="shot.t3">状态门控拒令</button>
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="4" data-i18n="shot.t4">S7 / ADS 桥接</button>
@@ -353,10 +364,10 @@
 
             <div class="demo-caption">
               <div class="demo-caption-head">
-                <h3 id="demo-cap-title">双端 WinForms 实拍与 8/8 自动验收闭环</h3>
-                <span class="demo-badge" id="demo-cap-badge">8/8 PASS</span>
+                <h3 id="demo-cap-title">双端 WinForms 实拍（现已升级 20/24 步标准 FAT + HTML 报告）</h3>
+                <span class="demo-badge" id="demo-cap-badge">20/24-STEP FAT</span>
               </div>
-              <p id="demo-cap-desc">双击 start-demo.bat 并排拉起设备模拟端与主机测试端，自动验证 HSMS 建链、S1F13、Offline/Local 拒令、Remote 接令、S6F11 收回及断线重连恢复。</p>
+              <p id="demo-cap-desc">双击 start-demo.bat 并排拉起设备模拟端与主机测试端，支持 8 步快速冒烟与 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 预检，并一键导出分章节合规 HTML 报告。</p>
             </div>
           </div>
 
@@ -431,13 +442,13 @@
                 <td class="cmp-dim" data-i18n="cmp.r4d">状态机与 FAT 验收风险</td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4a">协议成熟，但入门学习曲线陡峭，配套文档多为英文且集成周期长</span></div></td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r4b">无单测、无状态门控、断线丢事件、S9 错误响应缺失，到厂 FAT 频频被打回</span></div></td>
-                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4c">三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附一键 8 步自测与 S/F 覆盖矩阵</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4c">三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附 20/24 步标准 FAT、S1F3 EqpCheck 与 HTML 报告导出</span></div></td>
               </tr>
               <tr>
                 <td class="cmp-dim" data-i18n="cmp.r5d">实测证据与验证门槛</td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-i18n="cmp.r5a">申请评估版需走销售审批周期，测试工具往往需另行付费购买</span></div></td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r5b">拍前不可测，零自动化测试与第三方主机互通证据，买完发现跑不通</span></div></td>
-                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r5c">公开 30 分钟免费 Trial 先测后买；附 200 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r5c">公开免装 win-x64 免费 Trial 即下即跑；附 200 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner</span></div></td>
               </tr>
             </tbody>
           </table>
@@ -482,7 +493,7 @@
               </li>
               <li>
                 <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n-html="scope.in5"><strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（含一键 8 步闭环）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、200 项自动化单测、secsgem 互通脚本与 SoakRunner 压测工具。</span>
+                <span data-i18n-html="scope.in5"><strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（含 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 预检、8 步冒烟与 HTML 验收报告导出）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、200 项单测、secsgem 互通与 SoakRunner。</span>
               </li>
               <li>
                 <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -544,22 +555,27 @@
           <article class="plan-card">
             <span class="plan-tier">EDITION 00 · TRIAL</span>
             <h3 class="plan-name" data-i18n="p0.name">Trial 免费评估版</h3>
-            <p class="plan-fit" data-i18n="p0.fit">选型验证、演示汇报与本机 8 步闭环实测</p>
+            <p class="plan-fit" data-i18n="p0.fit">选型验证、免装演示与本机 20/24 步标准 FAT 实测</p>
             <div class="plan-price-row">
               <span class="plan-price">¥0</span>
               <span class="plan-note" data-i18n="p0.note">免费下载</span>
             </div>
             <ul class="plan-list">
-              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f1">完整 SECS/GEM + GEM300 协议功能</span></li>
-              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f2">单次运行 30 分钟自动断链（可重启复测）</span></li>
-              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f3">附双端 WinForms 演示与一键 8 步验收</span></li>
-              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f4">附 Python secsgem v0.3.0 互通验证脚本</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f1">提供 win-x64 免装自包含版（95MB）+ 轻量版（4MB）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f2">单次运行 30 分钟有序断链（重启可无限次复测）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f3">含 20/24 步标准 FAT + S1F3 EqpCheck + HTML 报告</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f4">附 Net48QuickStart 与 Python secsgem 15 项互通脚本</span></li>
               <li class="muted"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n="p0.f5">不含完整 C# 源码与商业生产授权</span></li>
             </ul>
-            <a class="btn btn-secondary btn-block" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-secondary btn-block" href="#pricing" data-cfg="trialLink" data-track-mirror="pricing" target="_blank" rel="noopener noreferrer">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="p0.cta">下载免费评估版</span>
             </a>
+            <div class="plan-mirrors">
+              <a href="https://pan.baidu.com/s/1Zm4nR782iGLvQEMwBJl1rQ" data-cfg="baiduLink" data-track-mirror="baidu" target="_blank" rel="noopener noreferrer" data-i18n="p0.mBaidu">百度网盘(drxc)</a>
+              <span>·</span>
+              <a href="https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial" data-cfg="githubTrialLink" data-track-mirror="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
           </article>
 
           <!-- Tier 2: Standard Secs4Net -->
@@ -767,11 +783,11 @@
     <section class="cta-band">
       <div class="wrap cta-box">
         <div>
-          <h2 data-i18n="cta.title">3 分钟跑通本机 8 步闭环，用实测结果说话</h2>
-          <p data-i18n="cta.sub">无需注册、无需销售审批——立即下载 30 分钟免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。</p>
+          <h2 data-i18n="cta.title">15 秒跑通本机 20/24 步标准 FAT，用 HTML 报告说话</h2>
+          <p data-i18n="cta.sub">无需注册、免装 .NET 10——立即通过夸克/百度/GitHub 下载免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。</p>
         </div>
         <div class="cta-btns">
-          <a class="btn btn-primary" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" href="#pricing" data-cfg="trialLink" data-track-mirror="cta" target="_blank" rel="noopener noreferrer">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="cta.btn1">下载免费 Trial 评估版</span>
           </a>
@@ -876,14 +892,16 @@
           </a>
         </div>
 
-        <!-- GitHub Trial & Issues Row -->
+        <!-- Trial Mirrors & GitHub Issues Row -->
         <div class="contact-row">
           <div class="contact-meta">
-            <span class="contact-label">GITHUB · TRIAL &amp; ISSUES</span>
-            <span class="contact-hint" data-i18n="cm.ghHint">先下载 30 分钟免费评估版实测，或提交协议技术问题</span>
+            <span class="contact-label">TRIAL DOWNLOAD &amp; GITHUB ISSUES</span>
+            <span class="contact-hint" data-i18n="cm.ghHint">免装 win-x64 评估包（夸克免码 / 百度 drxc / GitHub），或提交协议技术问题</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" data-cfg="trialLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cm.trialBtn">下载 Trial</a>
+            <a class="btn btn-primary btn-sm" data-cfg="trialLink" data-track-mirror="modal" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cm.trialBtn">夸克直下</a>
+            <a class="btn btn-secondary btn-sm" data-cfg="baiduLink" data-track-mirror="baidu" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cm.baiduBtn">百度(drxc)</a>
+            <a class="btn btn-secondary btn-sm" data-cfg="githubTrialLink" data-track-mirror="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn btn-secondary btn-sm" data-cfg="issuesLink" href="#" target="_blank" rel="noopener noreferrer">Issues</a>
           </div>
         </div>

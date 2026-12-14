@@ -25,9 +25,13 @@
       "nav.cta": "免费下载评估版",
 
       "hero.title": "零第三方依赖的 C# 设备端 <span class=\"hl\">SECS/GEM</span> 协议栈，<br>一套源码覆盖 .NET&nbsp;Framework&nbsp;4.8 至 .NET&nbsp;10",
-      "hero.sub": "专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；解压 3 步本机跑通 8 步验收闭环，支持先下免费 Trial 实测验证再决策采购。",
-      "hero.ctaPrimary": "下载 30 分钟免费评估版（Trial）",
+      "hero.sub": "专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；提供免装环境 win-x64 自包含评估包，解压双击即跑 20/24 步标准 FAT + S1F3 EqpCheck 并一键导出分章节 HTML 验收报告，先实测再决策。",
+      "hero.ctaPrimary": "下载免装免费评估版（Trial）",
       "hero.ctaSecondary": "查看版本与企业采购",
+      "hero.mirrorLbl": "双包可选（win-x64 免装 95MB / 轻量 4MB）：",
+      "hero.mQuark": "夸克网盘（免提取码）",
+      "hero.mBaidu": "百度网盘",
+      "hero.mBaiduCode": "提取码 drxc",
       "hero.trust1": "全源码明文交付 · 零混淆无加密狗",
       "hero.trust2": "无单机台 Runtime 抽成 · 支持多机型复用",
       "hero.trust3": "可配合企业报销开票与商业授权协议",
@@ -56,9 +60,9 @@
 
       "demo.kicker": "LIVE VERIFICATION & INTEGRATION",
       "demo.title": "真实运行截图与 15 行 C# 极简三层接入",
-      "demo.sub": "解压运行 start-demo.bat 即可在无工厂 EAP、无收费测试工具的本机上跑通 8 步验收闭环；业务侧仅需订阅状态与远程命令，零协议握手样板代码。",
-      "shot.t0": "双端 8 步总览",
-      "shot.t1": "主机一键验收",
+      "demo.sub": "免装版解压双击 start-demo.bat，即可在无工厂 EAP、无收费测试工具的本机上跑通 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 机台预检并导出分章节 HTML 报告；业务侧零协议握手样板代码。",
+      "shot.t0": "双端 FAT 总览",
+      "shot.t1": "主机自动验收",
       "shot.t2": "三态独立监控",
       "shot.t3": "状态门控拒令",
       "shot.t4": "S7 / ADS 桥接",
@@ -89,11 +93,11 @@
       "cmp.r4d": "状态机与 FAT 验收风险",
       "cmp.r4a": "协议成熟，但入门学习曲线陡峭，配套文档多为英文且集成周期长",
       "cmp.r4b": "无单测、无状态门控、断线丢事件、S9 错误响应缺失，到厂 FAT 频频被打回",
-      "cmp.r4c": "三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附一键 8 步自测与 S/F 覆盖矩阵",
+      "cmp.r4c": "三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附 20/24 步标准 FAT、S1F3 EqpCheck 与 HTML 报告导出",
       "cmp.r5d": "实测证据与验证门槛",
       "cmp.r5a": "申请评估版需走销售审批周期，测试工具往往需另行付费购买",
       "cmp.r5b": "拍前不可测，零自动化测试与第三方主机互通证据，买完发现跑不通",
-      "cmp.r5c": "公开 30 分钟免费 Trial 先测后买；附 200 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner",
+      "cmp.r5c": "公开免装 win-x64 免费 Trial 即下即跑；附 200 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner",
 
       "scope.kicker": "TRANSPARENT DELIVERY BOUNDARY",
       "scope.title": "把交付边界写在前面，拒绝夸大宣传",
@@ -104,7 +108,7 @@
       "scope.in2": "<strong>全系 GEM + E41 + GEM300 报文：</strong>S1/S2/S3/S5（含完整 E41 异常恢复）/S6（含内存+落盘 FileSpoolStore）/S7（含 ZIP 与 S7F27）/S9（F1–F13 全系）/S10/S14/S16。",
       "scope.in3": "<strong>GEM300 表驱动状态机：</strong>E87（Carrier ID / SlotMap / Accessing / LoadPort Transfer &amp; AccessMode）、E40 Process Job、E94 Control Job 及标准回调桩。",
       "scope.in4": "<strong>5 大核心库全源码与中文 XML 注释：</strong>统一覆盖 net48 / netstandard2.0 / net8.0 / net10.0（按所选版本物理隔离打包），附 Generic Host DI 扩展。",
-      "scope.in5": "<strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（含一键 8 步闭环）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、200 项自动化单测、secsgem 互通脚本与 SoakRunner 压测工具。",
+      "scope.in5": "<strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（含 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 预检、8 步冒烟与 HTML 验收报告导出）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、200 项单测、secsgem 互通与 SoakRunner。",
       "scope.in6": "<strong>完备工程文档：</strong>开发手册（含 E30 状态图与 8.17 PLC 对接专章）、演示与验收手册、GEM 能力声明表、SF 覆盖矩阵与中英文商业授权协议。",
       "scope.outPill": "OUT OF SCOPE",
       "scope.outTitle": "明确不包含项",
@@ -119,14 +123,15 @@
       "price.title": "按目标运行时物理隔离分版，先测后买零踩坑",
       "price.sub": "所有源码版均按单生成含专属 LicenseId 与 SHA-256 校验的商业发行包，支持自有设备多机型复用，后续可随时补差价跨版升级。",
       "p0.name": "Trial 免费评估版",
-      "p0.fit": "选型验证、演示汇报与本机 8 步闭环实测",
+      "p0.fit": "选型验证、免装演示与本机 20/24 步标准 FAT 实测",
       "p0.note": "免费下载",
-      "p0.f1": "完整 SECS/GEM + GEM300 协议功能",
-      "p0.f2": "单次运行 30 分钟自动断链（可重启复测）",
-      "p0.f3": "附双端 WinForms 演示与一键 8 步验收",
-      "p0.f4": "附 Python secsgem v0.3.0 互通验证脚本",
+      "p0.f1": "提供 win-x64 免装自包含版（95MB）+ 轻量版（4MB）",
+      "p0.f2": "单次运行 30 分钟有序断链（重启可无限次复测）",
+      "p0.f3": "含 20/24 步标准 FAT + S1F3 EqpCheck + HTML 报告",
+      "p0.f4": "附 Net48QuickStart 与 Python secsgem 15 项互通脚本",
       "p0.f5": "不含完整 C# 源码与商业生产授权",
       "p0.cta": "下载免费评估版",
+      "p0.mBaidu": "百度网盘(drxc)",
 
       "p1.name": "标准源码版 · Secs4Net",
       "p1.fit": "适合新建 .NET 8 / .NET 10 现代上位机项目",
@@ -190,8 +195,8 @@
       "faq.q6": "购买后怎么发货？包含哪些售后服务与版本更新权益？",
       "faq.a6": "确认版本与授权抬头后，当天打包交付专属加密校验压缩包（含全量源码、Demo、200 项测试、互通与压测工具及中文开发/验收手册）。售后包含发货后 7 天内文字答疑（协助跑通 Demo 与三层架构接入）及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。",
 
-      "cta.title": "3 分钟跑通本机 8 步闭环，用实测结果说话",
-      "cta.sub": "无需注册、无需销售审批——立即下载 30 分钟免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。",
+      "cta.title": "15 秒跑通本机 20/24 步标准 FAT，用 HTML 报告说话",
+      "cta.sub": "无需注册、免装 .NET 10——立即通过夸克/百度/GitHub 下载免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。",
       "cta.btn1": "下载免费 Trial 评估版",
       "cta.btn2": "联系购买 / 咨询联调",
       "foot.home": "作者主页与简历",
@@ -207,8 +212,9 @@
       "cm.xianyuLbl": "XIANYU · 闲鱼担保交易",
       "cm.copy": "一键复制",
       "cm.xianyuBtn": "前往闲鱼",
-      "cm.ghHint": "先下载 30 分钟免费评估版实测，或提交协议技术问题",
-      "cm.trialBtn": "下载 Trial",
+      "cm.ghHint": "免装 win-x64 评估包（夸克免码 / 百度 drxc / GitHub），或提交协议技术问题",
+      "cm.trialBtn": "夸克直下",
+      "cm.baiduBtn": "百度(drxc)",
       "cm.note": "合规声明：所有商业发行包均签署正式中英文《商业源码集成授权协议》，附专属 LicenseId 与 SHA-256 校验值；源码属可复制数字商品，请务必先跑通免费 Trial 评估版并确认需求。",
       "cm.wechatEmptyVal": "暂请优先通过下方邮箱联系",
       "cm.wechatEmptyHint": "也可在邮件中留下微信号，作者将在工作日内主动添加对接",
@@ -235,9 +241,13 @@
       "nav.cta": "Free Trial",
 
       "hero.title": "Zero-Dependency C# Equipment <span class=\"hl\">SECS/GEM</span> Stack,<br>One Source Codebase from .NET&nbsp;Framework&nbsp;4.8 to .NET&nbsp;10",
-      "hero.sub": "Built for semiconductor, PV, FPD, and factory automation equipment controllers. Embed directly into legacy WinForms/WPF IPCs without runtime upgrades; verify the 8-step closed loop locally in 3 steps via our free Trial before purchasing.",
-      "hero.ctaPrimary": "Download 30-Min Free Trial",
+      "hero.sub": "Built for semiconductor, PV, FPD, and factory automation equipment controllers. Embed directly into legacy WinForms/WPF IPCs without runtime upgrades; run the zero-install win-x64 Trial locally to pass 20/24-step GEM/GEM300 FAT + S1F3 EqpCheck and export sectioned HTML acceptance reports.",
+      "hero.ctaPrimary": "Download Self-Contained Trial",
       "hero.ctaSecondary": "View Editions & Licensing",
+      "hero.mirrorLbl": "Packages (win-x64 self-contained 95MB / light 4MB):",
+      "hero.mQuark": "Quark Drive (CN)",
+      "hero.mBaidu": "Baidu Pan (CN)",
+      "hero.mBaiduCode": "code: drxc",
       "hero.trust1": "Full Readable C# Source · Zero Obfuscation or Dongles",
       "hero.trust2": "Zero Per-Tool Runtime Royalties · Multi-Model Reuse",
       "hero.trust3": "Commercial License Agreement & Corporate Invoice Support",
@@ -266,9 +276,9 @@
 
       "demo.kicker": "LIVE VERIFICATION & INTEGRATION",
       "demo.title": "Real Runtime Captures & 15-Line C# 3-Layer Integration",
-      "demo.sub": "Run start-demo.bat locally to pass the full 8-step closed loop with zero external Fab EAP or paid simulators. Equipment code subscribes only to state & remote commands—zero HSMS boilerplate.",
-      "shot.t0": "Dual-App 8-Step",
-      "shot.t1": "Host 8-Step Pass",
+      "demo.sub": "Double-click start-demo.bat in the self-contained win-x64 bundle to pass 20/24-step GEM/GEM300 FAT, S1F3 EqpCheck, and export HTML acceptance reports locally—zero external Fab EAP or paid simulators needed.",
+      "shot.t0": "Dual-App FAT",
+      "shot.t1": "Host Auto-FAT",
       "shot.t2": "3-Layer Status",
       "shot.t3": "Command Gating",
       "shot.t4": "S7 / ADS Bridge",
@@ -299,11 +309,11 @@
       "cmp.r4d": "State Machine & FAT Risk",
       "cmp.r4a": "Mature protocol coverage, but steep learning curve and long integration lead times",
       "cmp.r4b": "No unit tests, missing Offline/Local gating, lost events on disconnect, frequent FAT rejection",
-      "cmp.r4c": "3-layer state readback, E30 5-state, S9F1–F13, disk Spool, 8-step verifier & S/F coverage matrix",
+      "cmp.r4c": "3-layer state readback, E30 5-state, S9F1–F13, disk Spool, 20/24-step FAT + S1F3 EqpCheck & HTML report",
       "cmp.r5d": "Pre-Purchase Verification",
       "cmp.r5a": "Trial access gated by sales approvals; host simulators frequently sold separately",
       "cmp.r5b": "No pre-purchase test build, zero automated tests or independent host interop proof",
-      "cmp.r5c": "Public 30-min Trial ready to test immediately; backed by 200 unit tests, secsgem 15/15 & SoakRunner",
+      "cmp.r5c": "Public self-contained win-x64 Trial ready to double-click; backed by 200 unit tests, secsgem 15/15 & SoakRunner",
 
       "scope.kicker": "TRANSPARENT DELIVERY BOUNDARY",
       "scope.title": "Clear Engineering Scope—Zero Overpromising",
@@ -314,7 +324,7 @@
       "scope.in2": "<strong>Full GEM + E41 + GEM300 Messages:</strong> S1/S2/S3/S5 (complete E41 exception recovery)/S6 (Memory + FileSpoolStore)/S7 (ZIP &amp; S7F27)/S9 (F1–F13)/S10/S14/S16.",
       "scope.in3": "<strong>Table-Driven GEM300 State Machines:</strong> E87 (Carrier ID / SlotMap / Accessing / LoadPort Transfer &amp; AccessMode), E40 Process Job, E94 Control Job + hardware hooks.",
       "scope.in4": "<strong>5 Core C# Libraries + XML Docs:</strong> Multi-targeted for net48 / netstandard2.0 / net8.0 / net10.0 (physically isolated by edition) plus Generic Host DI extensions.",
-      "scope.in5": "<strong>End-to-End Verification Suite:</strong> Dual WinForms demos (8-step verifier), Net48QuickStart, Siemens S7 &amp; Beckhoff ADS bridge templates, 200 unit tests, secsgem interop &amp; SoakRunner.",
+      "scope.in5": "<strong>End-to-End Verification Suite:</strong> Dual WinForms demos (20/24-step GEM/GEM300 FAT, S1F3 EqpCheck, 8-step smoke &amp; HTML report export), Net48QuickStart, S7 &amp; ADS bridge templates, 200 unit tests, secsgem interop &amp; SoakRunner.",
       "scope.in6": "<strong>Engineering Documentation:</strong> Integration &amp; acceptance manuals (with E30 diagrams &amp; PLC chapter), GEM compliance table, S/F matrix, and bilingual commercial license.",
       "scope.outPill": "OUT OF SCOPE",
       "scope.outTitle": "Explicitly Excluded",
@@ -329,14 +339,15 @@
       "price.title": "Physically Isolated Editions—Test Locally Before Buying",
       "price.sub": "Every commercial order ships as a dedicated LicenseId package with SHA-256 checksum, multi-model reuse rights, and upgrade-by-difference flexibility.",
       "p0.name": "Trial Evaluation",
-      "p0.fit": "Technical evaluation, internal demos & 8-step local verification",
+      "p0.fit": "Zero-install demos & local 20/24-step standard FAT verification",
       "p0.note": "Free Download",
-      "p0.f1": "Full SECS/GEM + GEM300 protocol feature set",
-      "p0.f2": "30-minute session limit (restartable for testing)",
-      "p0.f3": "Includes dual WinForms demos & 1-click 8-step verifier",
-      "p0.f4": "Includes Python secsgem v0.3.0 interop scripts",
+      "p0.f1": "Self-contained win-x64 (95MB) + lightweight (4MB) builds",
+      "p0.f2": "30-minute session limit (restartable unlimited times)",
+      "p0.f3": "Includes 20/24-step FAT + S1F3 EqpCheck + HTML report",
+      "p0.f4": "Includes Net48QuickStart & Python secsgem 15/15 interop",
       "p0.f5": "Excludes full C# source & production license",
       "p0.cta": "Download Free Trial",
+      "p0.mBaidu": "Baidu (drxc)",
 
       "p1.name": "Standard Source · Secs4Net",
       "p1.fit": "Modern greenfield .NET 8 / .NET 10 equipment apps",
@@ -400,8 +411,8 @@
       "faq.q6": "How is the package delivered and what post-purchase support is included?",
       "faq.a6": "Same-day delivery of your dedicated verified archive containing full source, dual WinForms demos, 200 unit tests, secsgem interop & SoakRunner tools, and manuals. Includes 7 days of written onboarding Q&A, reproducible protocol bug fixes within scope, lifetime free 2.0.x bug-fix releases, and 6 months of free 2.x feature updates.",
 
-      "cta.title": "Verify the 8-Step Closed Loop Locally in 3 Minutes",
-      "cta.sub": "No registration, no sales gate—download the 30-minute free Trial right now or reach out to review your target runtime & Fab spec.",
+      "cta.title": "Run 20/24-Step Fab FAT Locally in 15 Seconds",
+      "cta.sub": "Zero registration, zero .NET install needed—grab the self-contained win-x64 Trial now or contact the author to review your runtime & Fab spec.",
       "cta.btn1": "Download Free Trial",
       "cta.btn2": "Contact / Purchase",
       "foot.home": "Author Home & Resume",
@@ -417,8 +428,9 @@
       "cm.xianyuLbl": "XIANYU · ESCROW CHECKOUT (CN)",
       "cm.copy": "Copy",
       "cm.xianyuBtn": "Open Xianyu",
-      "cm.ghHint": "Download the 30-min Trial or open technical protocol questions on GitHub",
+      "cm.ghHint": "Download the self-contained win-x64 Trial (GitHub / CN mirrors) or open technical protocol issues",
       "cm.trialBtn": "Get Trial",
+      "cm.baiduBtn": "Baidu (drxc)",
       "cm.note": "License Notice: Every commercial archive includes a signed bilingual Commercial Source Integration License, unique LicenseId, and SHA-256 digest. Please validate your environment with the free Trial prior to purchase.",
       "cm.wechatEmptyVal": "Please reach out via Email below first",
       "cm.wechatEmptyHint": "Share your WeChat ID or tool requirements via email for fast direct follow-up",
@@ -439,19 +451,19 @@
   var SHOTS = [
     {
       src: "assets/demo-overview.png",
-      badge: "8/8 PASS",
-      zhTitle: "双端 WinForms 实拍与 8/8 自动验收闭环",
-      zhDesc: "双击 start-demo.bat 并排拉起设备模拟端与主机测试端，自动验证 HSMS 建链、S1F13、Offline/Local 拒令、Remote 接令、S6F11 收回及断线重连恢复。",
-      enTitle: "Side-by-Side Equipment & Host Demo — 8/8 Auto-Verification",
-      enDesc: "Launch start-demo.bat locally to validate HSMS Select, S1F13, Offline/Local gating, Remote START acceptance, S6F11 reporting, and clean disconnect recovery.",
+      badge: "20/24-STEP FAT",
+      zhTitle: "双端 WinForms 实拍（现已升级 20/24 步标准 FAT + HTML 报告）",
+      zhDesc: "免装 win-x64 包双击 start-demo.bat 并排拉起设备模拟端与主机测试端，支持 8 步快速冒烟与 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 预检，并一键导出分章节合规 HTML 报告。",
+      enTitle: "Side-by-Side Equipment & Host Demo (Upgraded to 20/24-Step FAT + HTML Report)",
+      enDesc: "Double-click start-demo.bat in the self-contained win-x64 bundle to run the 8-step smoke loop or full 20/24-step GEM/GEM300 FAT with S1F3 EqpCheck and standalone HTML report export.",
     },
     {
       src: "assets/host-8step.png",
-      badge: "S1–S7 · SML",
-      zhTitle: "主机测试端（HostSimulator）一键 8 步验收全部通过",
-      zhDesc: "顶部三态独立指示灯实时回读设备控制态（S1F3 VID 103），完整记录每一步 HCACK 应答与原始 SML 报文，无须依赖工厂 EAP 或付费模拟器。",
-      enTitle: "HostSimulator — 1-Click 8-Step Acceptance Pass with SML Trace",
-      enDesc: "Independent 3-layer status indicators read back equipment control state via S1F3 (VID 103) while logging every HCACK response and raw SML transaction.",
+      badge: "S1–S16 · SML",
+      zhTitle: "主机测试端（HostSimulator）自动验收与 SML 报文追踪",
+      zhDesc: "顶部三态独立指示灯实时回读设备控制态（S1F3），最新版已扩展为 20 步标准 GEM FAT（可选 +4 步 GEM300）+ S1F3 EqpCheck 预检 + 分章节 HTML 报告导出。",
+      enTitle: "HostSimulator — Automated FAT Verifier & Raw SML Trace",
+      enDesc: "Independent 3-layer indicators read back control state via S1F3 while logging HCACK responses and raw SML; latest build includes 20/24-step standard FAT, S1F3 EqpCheck, and HTML report export.",
     },
     {
       src: "assets/eqp-states.png",
@@ -683,9 +695,29 @@
   }
 
   /* ==================== Config Binding ==================== */
+  function getMirrors() {
+    var m = CFG.trialMirrors || {};
+    return {
+      quark: m.quarkUrl || CFG.trialDownloadUrl || "https://pan.quark.cn/s/153d0fb62575",
+      baidu: m.baiduUrl || "https://pan.baidu.com/s/1Zm4nR782iGLvQEMwBJl1rQ",
+      github: m.githubUrl || CFG.trialDownloadUrlEn || "https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial",
+    };
+  }
+
   function applyConfigLinks() {
+    var mirrors = getMirrors();
+    var primaryUrl = state.lang === "en" ? mirrors.github : mirrors.quark;
     document.querySelectorAll('[data-cfg="trialLink"]').forEach(function (el) {
-      el.setAttribute("href", CFG.trialDownloadUrl || "https://github.com/lixuanye123");
+      el.setAttribute("href", primaryUrl);
+    });
+    document.querySelectorAll('[data-cfg="quarkLink"]').forEach(function (el) {
+      el.setAttribute("href", mirrors.quark);
+    });
+    document.querySelectorAll('[data-cfg="baiduLink"]').forEach(function (el) {
+      el.setAttribute("href", mirrors.baidu);
+    });
+    document.querySelectorAll('[data-cfg="githubTrialLink"]').forEach(function (el) {
+      el.setAttribute("href", mirrors.github);
     });
     document.querySelectorAll('[data-cfg="issuesLink"]').forEach(function (el) {
       el.setAttribute("href", CFG.githubIssuesUrl || "https://github.com/lixuanye123/SecsGemKit/issues");
@@ -699,6 +731,129 @@
     if (cmEmailVal) cmEmailVal.textContent = CFG.contactEmail || "1224846840@qq.com";
     if (cmMailto) cmMailto.setAttribute("href", "mailto:" + (CFG.contactEmail || "1224846840@qq.com"));
   }
+
+  /* ==================== UTM Attribution & Lightweight Analytics ==================== */
+  var attribution = { source: "direct", medium: "", campaign: "", referrer: "" };
+
+  function detectAttribution() {
+    var stored = null;
+    try {
+      var raw = window.sessionStorage.getItem("secsgemkit_attr");
+      if (raw) stored = JSON.parse(raw);
+    } catch (_) {}
+
+    var fromParam = "";
+    var utmSource = "";
+    var utmMedium = "";
+    var utmCampaign = "";
+    try {
+      var p = new URLSearchParams(window.location.search);
+      fromParam = (p.get("from") || "").trim();
+      utmSource = (p.get("utm_source") || "").trim();
+      utmMedium = (p.get("utm_medium") || "").trim();
+      utmCampaign = (p.get("utm_campaign") || "").trim();
+    } catch (_) {}
+
+    var refHost = "";
+    try {
+      if (document.referrer) refHost = new URL(document.referrer).hostname;
+    } catch (_) {}
+
+    if (fromParam || utmSource) {
+      attribution = {
+        source: (fromParam || utmSource).toLowerCase(),
+        medium: utmMedium || (fromParam ? "content" : ""),
+        campaign: utmCampaign || "",
+        referrer: refHost,
+      };
+    } else if (stored && stored.source) {
+      attribution = stored;
+    } else if (refHost && refHost !== window.location.hostname) {
+      attribution = { source: refHost, medium: "referral", campaign: "", referrer: refHost };
+    }
+
+    try {
+      window.sessionStorage.setItem("secsgemkit_attr", JSON.stringify(attribution));
+    } catch (_) {}
+  }
+
+  function injectScript(src, attrs) {
+    var s = document.createElement("script");
+    s.defer = true;
+    s.src = src;
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+    }
+    document.head.appendChild(s);
+  }
+
+  function initAnalytics() {
+    detectAttribution();
+    var a = CFG.analytics || {};
+
+    if (a.cloudflareBeaconToken && a.cloudflareBeaconToken.trim()) {
+      injectScript("https://static.cloudflareinsights.com/beacon.min.js", {
+        "data-cf-beacon": JSON.stringify({ token: a.cloudflareBeaconToken.trim() }),
+      });
+    }
+
+    if (a.clarityProjectId && a.clarityProjectId.trim()) {
+      var cid = a.clarityProjectId.trim();
+      (function (c, l, a0, r, i, t0, y) {
+        c[a0] = c[a0] || function () { (c[a0].q = c[a0].q || []).push(arguments); };
+        t0 = l.createElement(r); t0.async = 1; t0.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t0, y);
+      })(window, document, "clarity", "script", cid);
+      try {
+        window.clarity("set", "source", attribution.source);
+        if (attribution.campaign) window.clarity("set", "campaign", attribution.campaign);
+      } catch (_) {}
+    }
+
+    if (a.umamiWebsiteId && a.umamiWebsiteId.trim()) {
+      injectScript(a.umamiScriptUrl || "https://cloud.umami.is/script.js", {
+        "data-website-id": a.umamiWebsiteId.trim(),
+      });
+    }
+
+    if (a.goatcounterCode && a.goatcounterCode.trim()) {
+      injectScript("https://gc.zgo.at/count.js", {
+        "data-goatcounter": "https://" + a.goatcounterCode.trim() + ".goatcounter.com/count",
+      });
+    }
+
+    if (a.baiduHmId && a.baiduHmId.trim()) {
+      window._hmt = window._hmt || [];
+      injectScript("https://hm.baidu.com/hm.js?" + a.baiduHmId.trim());
+    }
+  }
+
+  function trackEvent(eventName, props) {
+    var payload = Object.assign({ source: attribution.source, lang: state.lang }, props || {});
+    try {
+      if (typeof window.clarity === "function") {
+        window.clarity("event", eventName + ":" + (payload.detail || payload.source));
+      }
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName, payload);
+      }
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: "event/" + eventName + "/" + (payload.detail || payload.source), event: true });
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, payload);
+      }
+      if (Array.isArray(window._hmt)) {
+        window._hmt.push(["_trackEvent", "secsgemkit", eventName, payload.detail || payload.source]);
+      }
+      var debugOn = window.location.search.indexOf("debug_track=1") !== -1;
+      if (debugOn && window.console && console.info) {
+        console.info("[SecsGemKit Track]", eventName, payload);
+      }
+    } catch (_) {}
+  }
+
+  window.SECSGEMKIT_TRACK = trackEvent;
 
   function refreshContactDynamic() {
     var hasWechat = Boolean(CFG.wechatId && CFG.wechatId.trim());
@@ -790,6 +945,7 @@
     }
     renderShot(state.shotIdx);
     renderCode(state.codeTab);
+    applyConfigLinks();
     refreshContactDynamic();
 
     if (syncUrl) {
@@ -840,7 +996,22 @@
   /* ==================== Event Bindings ==================== */
   if (langBtn) {
     langBtn.addEventListener("click", function () {
-      setLanguage(state.lang === "zh" ? "en" : "zh", true);
+      var nextLang = state.lang === "zh" ? "en" : "zh";
+      setLanguage(nextLang, true);
+      trackEvent("lang_switch", { detail: nextLang });
+    });
+  }
+
+  document.querySelectorAll("[data-track-mirror]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var mirror = el.getAttribute("data-track-mirror") || "primary";
+      trackEvent("trial_download_click", { detail: mirror });
+    });
+  });
+
+  if (cmXianyuLink) {
+    cmXianyuLink.addEventListener("click", function () {
+      trackEvent("xianyu_click", { detail: state.contactContext || "general" });
     });
   }
 
@@ -880,6 +1051,7 @@
       var sample = CODE_SAMPLES[state.codeTab];
       var raw = state.lang === "en" ? sample.rawEn : sample.rawZh;
       copyText(raw, function () {
+        trackEvent("code_copy", { detail: state.codeTab });
         copyCodeBtn.classList.add("copied");
         var lbl = copyCodeBtn.querySelector("span");
         if (lbl) lbl.textContent = t("code.copied");
@@ -903,7 +1075,9 @@
 
   document.querySelectorAll("[data-open-contact]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      openContact(btn.getAttribute("data-open-contact"));
+      var ctx = btn.getAttribute("data-open-contact") || "general";
+      openContact(ctx);
+      trackEvent("contact_modal_open", { detail: ctx });
     });
   });
 
@@ -916,13 +1090,17 @@
 
   if (cmCopyWechat) {
     cmCopyWechat.addEventListener("click", function () {
-      if (CFG.wechatId) copyText(CFG.wechatId.trim());
+      if (CFG.wechatId) {
+        copyText(CFG.wechatId.trim());
+        trackEvent("wechat_copy", { detail: state.contactContext || "general" });
+      }
     });
   }
 
   if (cmCopyEmail) {
     cmCopyEmail.addEventListener("click", function () {
       copyText(CFG.contactEmail || "1224846840@qq.com");
+      trackEvent("email_copy", { detail: state.contactContext || "general" });
     });
   }
 
@@ -937,11 +1115,12 @@
   });
 
   /* ==================== Boot ==================== */
-  applyConfigLinks();
+  initAnalytics();
   var initLang = "zh";
   try {
     var params = new URLSearchParams(window.location.search);
     if ((params.get("lang") || "").toLowerCase() === "en") initLang = "en";
   } catch (_) {}
   setLanguage(initLang, false);
+  trackEvent("page_view", { detail: attribution.source });
 })();
