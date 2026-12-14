@@ -34,8 +34,8 @@ window.SECSGEMKIT_CONFIG = {
   // 页面已内置 ?from=csdn/cnblogs/zhihu/wechat/devto 归因与按钮点击埋点；
   // 在下方任意填入 1 个免费统计平台 ID 即可自动注入脚本并回传 Trial 下载 / 微信复制 / 闲鱼点击事件：
   analytics: {
-    clarityProjectId: "",       // 推荐：Microsoft Clarity（免费、国内直连、含热力图与事件）
-    cloudflareBeaconToken: "",  // 推荐：Cloudflare Web Analytics（免费、免 Cookie）
+    clarityProjectId: "zsqbba0ifo",  // Microsoft Clarity（已开通项目 SecsGemKit，国内直连、含热力图与点击埋点）
+    cloudflareBeaconToken: "",  // 可选：Cloudflare Web Analytics（免费、免 Cookie）
     umamiWebsiteId: "",         // 可选：Umami Cloud Website ID
     umamiScriptUrl: "https://cloud.umami.is/script.js",
     goatcounterCode: "",        // 可选：GoatCounter 子域名（不含 .goatcounter.com）
