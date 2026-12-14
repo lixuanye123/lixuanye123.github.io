@@ -10,8 +10,10 @@
 window.SECSGEMKIT_CONFIG = {
   /* ==================== 核心待填 4 项（1 分钟替换） ==================== */
 
-  // [1] 免费评估版 Trial（30 分钟完整体验包）GitHub Release 下载地址
-  trialDownloadUrl: "https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial",
+  // [1] 免费评估版 Trial（30 分钟完整体验包）下载地址
+  // 国内 GitHub 常被阻断，主按钮改为夸克网盘直链（无提取码）；
+  // 备用：百度 https://pan.baidu.com/s/1Zm4nR782iGLvQEMwBJl1rQ 提取码 drxc ｜ GitHub https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial
+  trialDownloadUrl: "https://pan.quark.cn/s/153d0fb62575",
 
   // [2] 商务与技术咨询微信号（留空时弹窗自动提示优先通过邮箱联系，严禁填手机号）
   wechatId: "ouoKami_Sama",
