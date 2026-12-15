@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 源码协议栈（.NET 4.8 ~ .NET 10）</title>
-  <meta name="description" content="SecsGemKit 2.0.0：面向半导体、光伏、面板与自动化设备上位机的 C# 设备端 SECS/GEM + GEM300 完整源码包。自研零依赖 Secs.Hsms 引擎原生覆盖 .NET Framework 4.8 至 .NET 10，内置 20/24 步标准 FAT + S1F3 EqpCheck + HTML 验收报告与 win-x64 免装即跑评估包，200/200 双运行时单测全绿，Python secsgem 15/15 互通。">
-  <meta name="keywords" content="SECS/GEM,HSMS-SS,GEM300,SEMI E5,SEMI E30,SEMI E37,SEMI E41,E87,E40,E94,S1F3 EqpCheck,FAT验收,C# SECS/GEM SDK,.NET Framework 4.8 SECS/GEM,SecsGemKit,半导体设备上位机,西门子S7 PLC SECS桥接">
+  <meta name="description" content="SecsGemKit 2.0.0：面向半导体、光伏、面板与自动化设备上位机的 C# 设备端 SECS/GEM + GEM300 完整源码包。自研零依赖 Secs.Hsms 引擎原生覆盖 .NET Framework 4.8 至 .NET 10，内置自动适配任意第三方 GEM 机台的 20/24 步标准 FAT + S1F3 EqpCheck + HTML &amp; 4 工作表 Excel (.xlsx) 验收报告与 win-x64 免装即跑评估包，201/201 双运行时单测全绿，Python secsgem 15/15 互通。">
+  <meta name="keywords" content="SECS/GEM,HSMS-SS,GEM300,SEMI E5,SEMI E30,SEMI E37,SEMI E41,E87,E40,E94,S1F3 EqpCheck,FAT验收,Excel报告,C# SECS/GEM SDK,.NET Framework 4.8 SECS/GEM,SecsGemKit,半导体设备上位机,西门子S7 PLC SECS桥接">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://lixuanye123.github.io/secsgemkit/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,12 +13,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lixuanye123.github.io/secsgemkit/">
   <meta property="og:title" content="SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 协议栈源码">
-  <meta property="og:description" content="一套 C# 源码覆盖 .NET Framework 4.8 至 .NET 10，0 第三方 SECS DLL，20/24 步标准 FAT + S1F3 EqpCheck + HTML 报告，提供免装环境 win-x64 免费评估包，200 项单测 + Python secsgem 15/15 互通。">
-  <meta property="og:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-overview.png">
+  <meta property="og:description" content="一套 C# 源码覆盖 .NET Framework 4.8 至 .NET 10，0 第三方 SECS DLL，自动适配任意第三方 GEM 机台的 20/24 步标准 FAT + S1F3 EqpCheck + HTML &amp; 4 表 Excel (.xlsx) 报告，提供免装 win-x64 免费评估包，201 项单测 + Python secsgem 15/15 互通。">
+  <meta property="og:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-fat24-excel.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SecsGemKit 2.0 · Zero-Dependency C# SECS/GEM &amp; GEM300 Equipment SDK">
-  <meta name="twitter:description" content="Pure C# SEMI E5/E30/E37/E41 &amp; GEM300 (E87/E40/E94) source stack for .NET Framework 4.8 through .NET 10. 20/24-step FAT + S1F3 EqpCheck + HTML report, 200/200 tests, 15/15 secsgem interop.">
-  <meta name="twitter:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-overview.png">
+  <meta name="twitter:description" content="Pure C# SEMI E5/E30/E37/E41 &amp; GEM300 (E87/E40/E94) source stack for .NET Framework 4.8 through .NET 10. Auto-adapting 20/24-step FAT for any 3rd-party GEM tool + HTML &amp; 4-sheet Excel (.xlsx) report, 201/201 tests, 15/15 secsgem interop.">
+  <meta name="twitter:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-fat24-excel.png">
   <link rel="stylesheet" href="styles.css">
 
   <!-- SEO & 2026 GEO Structured Data (SoftwareApplication + FAQPage) -->
@@ -35,7 +35,7 @@
         "operatingSystem": "Windows 7, Windows 10, Windows 11, Linux",
         "programmingLanguage": "C#",
         "softwareRequirements": ".NET Framework 4.8, .NET Standard 2.0, .NET 8, or .NET 10",
-        "description": "Zero-third-party-SECS-dependency C# equipment-side SECS/GEM (SEMI E5, E30, E37, E41) and GEM300 (E87, E40, E94) source-code protocol stack supporting .NET Framework 4.8 through .NET 10 LTS, verified with 200 dual-runtime unit tests, 15/15 Python secsgem v0.3.0 interop, and 0.31ms P50 loopback latency with 100% Spool recovery.",
+        "description": "Zero-third-party-SECS-dependency C# equipment-side SECS/GEM (SEMI E5, E30, E37, E41) and GEM300 (E87, E40, E94) source-code protocol stack supporting .NET Framework 4.8 through .NET 10 LTS, verified with 201 dual-runtime unit tests, 15/15 Python secsgem v0.3.0 interop, universal 3rd-party GEM auto-adapting 20/24-step FAT, and zero-dependency 4-sheet Excel (.xlsx) & HTML report export.",
         "featureList": [
           "Zero external SECS DLLs via pure C# Secs.Hsms (SEMI E5 + E37) engine",
           "Multi-target net48, netstandard2.0, net8.0, net10.0 from a single codebase",
@@ -43,8 +43,8 @@
           "GEM E30/E41 + GEM300 table-driven E87/E40/E94 state machines",
           "Memory and fsync FileSpoolStore offline spooling (S2F43/S6F23)",
           "Siemens S7 (DB100/101) and Beckhoff TwinCAT ADS (Pack=1) 3-channel PLC bridge sample",
-          "20/24-step standard GEM/GEM300 FAT verifier with S1F3 EqpCheck and standalone HTML report export",
-          "200/200 automated tests across net48 and net10 plus Python secsgem v0.3.0 15/15 cross-stack interop"
+          "Universal 3rd-party GEM auto-adapting 20/24-step FAT verifier (positive + negative checks + lossless S2F33/35 restoration) with S1F3 EqpCheck, standalone HTML, and native 4-sheet Excel (.xlsx) export",
+          "201/201 automated tests across net48 and net10 plus Python secsgem v0.3.0 15/15 cross-stack interop"
         ],
         "author": {
           "@type": "Person",
@@ -58,7 +58,7 @@
             "price": "0",
             "priceCurrency": "CNY",
             "availability": "https://schema.org/InStock",
-            "description": "Self-contained win-x64 (zero runtime install) and lightweight 30-minute evaluation builds with EquipmentDemo, HostSimulator 20/24-step FAT + S1F3 EqpCheck + HTML report export, and secsgem interop scripts."
+            "description": "Self-contained win-x64 (zero runtime install) and lightweight 30-minute evaluation builds with EquipmentDemo, universal 3rd-party GEM auto-adapting HostSimulator 20/24-step FAT + S1F3 EqpCheck + HTML & 4-sheet Excel (.xlsx) report export, and secsgem interop scripts."
           },
           {
             "@type": "Offer",
@@ -123,7 +123,7 @@
             "name": "企业采购能否配合报销开票和签署规范商业授权协议？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "支持。可配合提供企业研发报销所需票据与规范的中英文《商业源码集成授权协议》（含专属 LicenseId 与 SHA-256 发行包校验文件），且建议先下载免装版免费 Trial 评估包在团队本机跑通 20/24 步标准 FAT 与 HTML 报告导出后再立项采购。"
+              "text": "支持。可配合提供企业研发报销所需票据与规范的中英文《商业源码集成授权协议》（含专属 LicenseId 与 SHA-256 发行包校验文件），且建议先下载免装版免费 Trial 评估包在团队本机跑通 20/24 步标准 FAT 与 HTML / 4 表 Excel (.xlsx) 报告导出后再立项采购。"
             }
           },
           {
@@ -131,7 +131,7 @@
             "name": "购买后的交付内容与售后服务范围是什么？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "交付含完整源码、双端 WinForms 演示程序、200 项自动化单测、secsgem 互通脚本、SoakRunner 稳定性压测工具与中文开发/验收手册的专属发行包。售后含发货后 7 天内文字答疑与固定范围内可复现协议缺陷修复，2.0.x 缺陷修复永久免费，2.x 功能更新 6 个月内免费。"
+              "text": "交付含完整源码、双端 WinForms 演示程序（含任意第三方 GEM 自动适配 FAT 与 HTML/Excel 导出）、201 项自动化单测、secsgem 互通脚本、SoakRunner 稳定性压测工具与中文开发/验收手册的专属发行包。售后含发货后 7 天内文字答疑与固定范围内可复现协议缺陷修复，2.0.x 缺陷修复永久免费，2.x 功能更新 6 个月内免费。"
             }
           }
         ]
@@ -195,7 +195,7 @@
           </h1>
 
           <p class="hero-sub" data-i18n="hero.sub">
-            专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；提供免装环境 win-x64 自包含评估包，解压双击即跑 20/24 步标准 FAT + S1F3 EqpCheck 并一键导出分章节 HTML 验收报告，先实测再决策。
+            专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；提供免装环境 win-x64 自包含评估包，连机自动适配任意第三方 GEM 机台跑通正/负向 20/24 步标准 FAT + S1F3 EqpCheck，并一键导出分章节 HTML 与零依赖 4 工作表 Excel (.xlsx) 验收报告。
           </p>
 
           <div class="hero-actions">
@@ -246,8 +246,8 @@
             <dd class="metric-lbl" data-i18n="m.m2">net48 · netstandard2.0 · net8 · net10</dd>
           </div>
           <div class="metric-item">
-            <dt class="metric-val">200/200</dt>
-            <dd class="metric-lbl" data-i18n="m.m3">双运行时单测（net48 94 + net10 106）</dd>
+            <dt class="metric-val">201/201</dt>
+            <dd class="metric-lbl" data-i18n="m.m3">双运行时单测（net48 94 + net10 107）</dd>
           </div>
           <div class="metric-item">
             <dt class="metric-val">15/15</dt>
@@ -340,7 +340,7 @@
             <span data-i18n="demo.kicker">LIVE VERIFICATION &amp; INTEGRATION</span>
           </p>
           <h2 data-i18n="demo.title">真实运行截图与 15 行 C# 极简三层接入</h2>
-          <p data-i18n="demo.sub">免装版解压双击 start-demo.bat，即可在无工厂 EAP、无收费测试工具的本机上跑通 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 机台预检并导出分章节 HTML 报告；业务侧零协议握手样板代码。</p>
+          <p data-i18n="demo.sub">免装版解压双击 start-demo.bat，不仅测自带 Demo，直连任意第三方 GEM 机台也能自动通过 S1F11/F21/F23/S2F29/S5F5 发现字典跑通正/负向 20/24 步标准 FAT（测后无损还原原绑定），并一键导出分章节 HTML 与 4 工作表 Excel (.xlsx) 验收报告。</p>
         </div>
 
         <div class="showcase-grid">
@@ -355,7 +355,7 @@
             </div>
 
             <div class="demo-stage" id="demo-stage" role="button" tabindex="0" aria-label="点击放大查看高清截图">
-              <img id="demo-img" src="assets/demo-overview.png" alt="SecsGemKit 2.0 双端实拍与 8 步验收通过">
+              <img id="demo-img" src="assets/demo-fat24-excel.png" alt="SecsGemKit 2.0 任意第三方机台自动适配 24 步 FAT 与 HTML/Excel 导出实拍">
               <span class="zoom-chip">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                 <span data-i18n="demo.zoom">点击放大</span>
@@ -364,10 +364,10 @@
 
             <div class="demo-caption">
               <div class="demo-caption-head">
-                <h3 id="demo-cap-title">双端 WinForms 实拍（现已升级 20/24 步标准 FAT + HTML 报告）</h3>
-                <span class="demo-badge" id="demo-cap-badge">20/24-STEP FAT</span>
+                <h3 id="demo-cap-title">双端实拍：自动适配任意第三方 GEM 机台 + 24 步 FAT + 4 表 Excel 导出</h3>
+                <span class="demo-badge" id="demo-cap-badge">24-STEP + XLSX</span>
               </div>
-              <p id="demo-cap-desc">双击 start-demo.bat 并排拉起设备模拟端与主机测试端，支持 8 步快速冒烟与 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 预检，并一键导出分章节合规 HTML 报告。</p>
+              <p id="demo-cap-desc">免装 win-x64 解压双击 start-demo.bat 并排拉起双端，连机自动发现对端真实字典（兼容 ASCII/数值控制态与任意 VID/CEID），跑完 20/24 步正负向 FAT 一键导出 HTML 与零依赖 4 工作表 Excel (.xlsx) 报告。</p>
             </div>
           </div>
 
@@ -442,13 +442,13 @@
                 <td class="cmp-dim" data-i18n="cmp.r4d">状态机与 FAT 验收风险</td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4a">协议成熟，但入门学习曲线陡峭，配套文档多为英文且集成周期长</span></div></td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r4b">无单测、无状态门控、断线丢事件、S9 错误响应缺失，到厂 FAT 频频被打回</span></div></td>
-                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4c">三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附 20/24 步标准 FAT、S1F3 EqpCheck 与 HTML 报告导出</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4c">三态独立回读 + E30 五态 + S9F1–F13 + 落盘 Spool，附自动适配第三方机台的 20/24 步正负向 FAT 与 HTML / 4 表 Excel 导出</span></div></td>
               </tr>
               <tr>
                 <td class="cmp-dim" data-i18n="cmp.r5d">实测证据与验证门槛</td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-i18n="cmp.r5a">申请评估版需走销售审批周期，测试工具往往需另行付费购买</span></div></td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r5b">拍前不可测，零自动化测试与第三方主机互通证据，买完发现跑不通</span></div></td>
-                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r5c">公开免装 win-x64 免费 Trial 即下即跑；附 200 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r5c">公开免装 win-x64 免费 Trial 即下即跑；附 201 项双运行时单测、secsgem 15/15 互通脚本与 SoakRunner</span></div></td>
               </tr>
             </tbody>
           </table>
@@ -493,7 +493,7 @@
               </li>
               <li>
                 <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n-html="scope.in5"><strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（含 20/24 步标准 GEM/GEM300 FAT、S1F3 EqpCheck 预检、8 步冒烟与 HTML 验收报告导出）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、200 项单测、secsgem 互通与 SoakRunner。</span>
+                <span data-i18n-html="scope.in5"><strong>联调与验收全家桶：</strong>双端 WinForms 演示程序（自动适配任意第三方 GEM 机台跑正/负向 20/24 步 FAT、S1F3 EqpCheck、8 步冒烟与 HTML + 4 表 Excel .xlsx 导出）、Net48QuickStart、西门子 S7 / 倍福 ADS 桥接模板、201 项单测、secsgem 互通与 SoakRunner。</span>
               </li>
               <li>
                 <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -563,7 +563,7 @@
             <ul class="plan-list">
               <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f1">提供 win-x64 免装自包含版（95MB）+ 轻量版（4MB）</span></li>
               <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f2">单次运行 30 分钟有序断链（重启可无限次复测）</span></li>
-              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f3">含 20/24 步标准 FAT + S1F3 EqpCheck + HTML 报告</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f3">自动适配第三方机台 20/24 步 FAT + HTML / 4 表 Excel 导出</span></li>
               <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f4">附 Net48QuickStart 与 Python secsgem 15 项互通脚本</span></li>
               <li class="muted"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n="p0.f5">不含完整 C# 源码与商业生产授权</span></li>
             </ul>
@@ -615,7 +615,7 @@
               <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f1">100% 自研 Secs.Hsms，0 个第三方 SECS DLL</span></li>
               <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f2">四目标原生支持 .NET 4.8 ~ .NET 10 LTS</span></li>
               <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f3">附 Net48QuickStart + 全套 GEM300 / PLC 桥接</span></li>
-              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f4">200/200 双运行时单测 + SoakRunner 压测</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f4">201/201 双运行时单测 + SoakRunner 压测</span></li>
               <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f5">2.0.x 缺陷修复永久免费 + 6 个月功能更新</span></li>
             </ul>
             <button type="button" class="btn btn-primary btn-block" data-open-contact="p2">
@@ -773,7 +773,7 @@
               <span data-i18n="faq.q6">购买后怎么发货？包含哪些售后服务与版本更新权益？</span>
               <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a" data-i18n="faq.a6">确认版本与授权抬头后，当天打包交付专属加密校验压缩包（含全量源码、Demo、200 项测试、互通与压测工具及中文开发/验收手册）。售后包含发货后 7 天内文字答疑（协助跑通 Demo 与三层架构接入）及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。</div>
+            <div class="faq-a" data-i18n="faq.a6">确认版本与授权抬头后，当天打包交付专属加密校验压缩包（含全量源码、Demo、201 项测试、互通与压测工具及中文开发/验收手册）。售后包含发货后 7 天内文字答疑（协助跑通 Demo 与三层架构接入）及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。</div>
           </div>
         </div>
       </div>
@@ -783,7 +783,7 @@
     <section class="cta-band">
       <div class="wrap cta-box">
         <div>
-          <h2 data-i18n="cta.title">15 秒跑通本机 20/24 步标准 FAT，用 HTML 报告说话</h2>
+          <h2 data-i18n="cta.title">15 秒跑通本机 20/24 步标准 FAT，用 HTML + Excel 报告说话</h2>
           <p data-i18n="cta.sub">无需注册、免装 .NET 10——立即通过夸克/百度/GitHub 下载免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。</p>
         </div>
         <div class="cta-btns">
@@ -822,7 +822,7 @@
         </button>
       </div>
       <div class="lightbox-body">
-        <img id="lb-img" src="assets/demo-overview.png" alt="">
+        <img id="lb-img" src="assets/demo-fat24-excel.png" alt="">
       </div>
       <div class="lightbox-foot">
         <span id="lb-desc"></span>
