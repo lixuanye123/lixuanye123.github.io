@@ -10,7 +10,7 @@
 window.SECSGEMKIT_CONFIG = {
   /* ==================== 核心待填 4 项（1 分钟替换） ==================== */
 
-  // [1] 免费评估版 Trial（30 分钟完整体验包：免装 win-x64 95.62MB + 轻量 4.04MB，2026-12-15 第三方自动适配+4表Excel版）多镜像下载
+  // [1] 免费评估版 Trial（30 分钟完整体验包：免装 win-x64 95.77MB + 轻量 4.19MB，2026-12-16 全量GEM300 28步预检+真机安全只读+8表Spec比对Excel版）多镜像下载
   // 中文访客默认走国内夸克直链（避免 GitHub 在国内偶发 ERR_CONNECTION_CLOSED），英文访客自动走 GitHub Releases
   trialDownloadUrl: "https://pan.quark.cn/s/153d0fb62575",
   trialDownloadUrlEn: "https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial",
