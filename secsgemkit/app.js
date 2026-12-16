@@ -163,7 +163,15 @@
       "p3.f4": "全套 PLC 桥接、互通脚本、压测与中英文档",
       "p3.f5": "支持企业多机型复用与 7 天架构级启动答疑",
       "p3.cta": "采购双引擎旗舰版",
-      "price.policy": "升级政策：2.0.x 协议缺陷修复永久免费 · 2.x 功能更新 6 个月内免费 · 标准版后续支持按差价平滑升级专业版 / 旗舰版",
+      "pc.credit": "升级任意商业版全额抵扣 ¥249",
+      "pc.name": "个人工程师入门档 · 核心协议栈源码精讲版（.NET 4.8 ~ .NET 10）",
+      "pc.desc": "面向个人学习研究与架构参考：完整交付零依赖 Secs.Hsms + 核心 Secs.Gem（E30/E41/动态事件/文件 Spool）+ Secs.Equipment 纯 C# 明文源码（不含 GEM300、HostSimulator 28 步预检、PLC 桥接与商业出货授权）。",
+      "pc.f1": "156/156 双运行时核心单测（net48 + net10）零改动全绿",
+      "pc.f2": "附《核心源码精讲导读手册》+ Net48/Net10 快速示例",
+      "pc.f3": "含 1 次 30 分钟 1v1 源码架构答疑",
+      "pc.note": "个人学习版",
+      "pc.cta": "咨询 / 拍下 ¥249 源码精讲版",
+      "price.policy": "升级政策：2.0.x 协议缺陷修复永久免费 · 2.x 功能更新 6 个月内免费 · 个人源码精讲版 / 标准版后续均支持按差价平滑升级商业全量版",
 
       "svc.title": "企业级联调与交钥匙增值服务",
       "svc.sub": "除了标准化源码授权，如果你正面临紧迫的晶圆厂进厂验收（FAT）窗口或人手紧张，可直接委托工程师深度陪跑交付。",
@@ -223,6 +231,7 @@
       "toast.copied": "已复制到剪贴板",
       "toast.copyFail": "复制失败，请手动选中复制",
       "ctx.prefix": "当前咨询：",
+      "ctx.pcore": "个人核心源码精讲版 · CoreSource（¥249 早鸟价 / 可全额抵扣升商业版）",
       "ctx.p1": "标准源码版 · Secs4Net（¥599 试水价 / .NET 8~10）",
       "ctx.p2": "专业源码版 · Native 纯自研（¥999 早鸟价 / .NET 4.8~10）",
       "ctx.p3": "双引擎旗舰源码版 · Dual（¥1,499 / Native + Secs4Net）",
@@ -379,7 +388,15 @@
       "p3.f4": "Full PLC bridge, interop scripts, soak tool & bilingual docs",
       "p3.f5": "Multi-model corporate reuse & 7-day architecture onboarding",
       "p3.cta": "Acquire Dual Flagship",
-      "price.policy": "Update Policy: Lifetime free 2.0.x bug fixes · 6 months free 2.x updates · Upgrade from Standard to Pro/Dual anytime by paying the difference",
+      "pc.credit": "100% Credited Toward Commercial Upgrades",
+      "pc.name": "Individual Engineer Tier · Core Protocol Source Study Edition (.NET 4.8 – .NET 10)",
+      "pc.desc": "Built for personal study & architecture reference: ships pure zero-dependency Secs.Hsms + core Secs.Gem (E30/E41/Dynamic Events/File Spool) + Secs.Equipment C# source (excludes GEM300, 28-step HostSimulator, PLC bridge & commercial redistribution rights).",
+      "pc.f1": "156/156 dual-runtime core unit tests passing (net48 + net10)",
+      "pc.f2": "Includes Core Source Walkthrough Guide + Net48/Net10 samples",
+      "pc.f3": "Includes one 30-min 1-on-1 architecture Q&A session",
+      "pc.note": "Personal Study",
+      "pc.cta": "Inquire / Buy ¥249 Core Study",
+      "price.policy": "Update Policy: Lifetime free 2.0.x bug fixes · 6 months free 2.x updates · Core Study & Standard editions can upgrade to Pro/Dual anytime by paying the difference",
 
       "svc.title": "Enterprise FAT Coaching & Turnkey Integration",
       "svc.sub": "Facing a tight wafer-fab FAT window or short on SECS/GEM specialists? Engage the author directly for hands-on engineering delivery.",
@@ -439,6 +456,7 @@
       "toast.copied": "Copied to clipboard",
       "toast.copyFail": "Copy failed—please copy manually",
       "ctx.prefix": "Selected Inquiry: ",
+      "ctx.pcore": "Core Source Study Edition (¥249 Early Bird / Personal Study · Full Credit on Upgrade)",
       "ctx.p1": "Standard Source · Secs4Net (¥599 Intro / .NET 8–10)",
       "ctx.p2": "Pro Source · Pure Native (¥999 Early Bird / .NET 4.8–10)",
       "ctx.p3": "Dual-Engine Flagship · Dual (¥1,499 / Native + Secs4Net)",
@@ -867,13 +885,16 @@
     }
     if (cmCopyWechat) cmCopyWechat.hidden = !hasWechat;
 
-    var hasXianyu = Boolean(CFG.xianyuUrl && CFG.xianyuUrl.trim());
+    var activeXianyu = (state.contactContext === "pcore" && CFG.xianyuCoreUrl && CFG.xianyuCoreUrl.trim())
+      ? CFG.xianyuCoreUrl.trim()
+      : (CFG.xianyuUrl && CFG.xianyuUrl.trim() ? CFG.xianyuUrl.trim() : "");
+    var hasXianyu = Boolean(activeXianyu);
     if (cmXianyuHint) {
       cmXianyuHint.textContent = hasXianyu ? t("cm.xianyuReady") : t("cm.xianyuEmpty");
     }
     if (cmXianyuLink) {
       cmXianyuLink.hidden = !hasXianyu;
-      if (hasXianyu) cmXianyuLink.setAttribute("href", CFG.xianyuUrl.trim());
+      if (hasXianyu) cmXianyuLink.setAttribute("href", activeXianyu);
     }
 
     if (cmContext) {

@@ -24,8 +24,9 @@ window.SECSGEMKIT_CONFIG = {
   // [2] 商务与技术咨询微信号（留空时弹窗自动提示优先通过邮箱联系，严禁填手机号）
   wechatId: "ouoKami_Sama",
 
-  // [3] 闲鱼直拍链接（填写后将在定价区与联系弹窗展示直达入口；留空时保持弹窗引导）
+  // [3] 闲鱼直拍链接（商业全量版 + ¥249 核心源码精讲版）
   xianyuUrl: "https://www.goofish.com/item?id=1101725495853",
+  xianyuCoreUrl: "",
 
   // [4] GitHub 公开仓库 / Issues 技术答疑入口
   githubIssuesUrl: "https://github.com/lixuanye123/SecsGemKit/issues",
