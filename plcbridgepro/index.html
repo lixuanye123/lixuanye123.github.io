@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlcBridgePro v2.0 · 企业级五协议零依赖 PLC 通信套件与抗断网 MES 上位机平台（.NET 4.8 ~ .NET 10）</title>
+  <meta name="description" content="PlcBridgePro v2.0：面向非标设备厂与自动化研发团队的企业级 C# PLC 通信底座与抗断网 MES 上位机平台。西门子 S7 / 倍福 ADS / 三菱 MC / 欧姆龙 FINS / Modbus TCP&RTU 五大协议 100% 纯 C# 零第三方依赖（0 GPL 传染）+ 隔离 OPC UA 插件 + 零 Office Excel 换表 + SQLite WAL FIFO 补传 + 配方自动回滚 + 博途/倍福功能块源码。">
+  <meta name="keywords" content="PlcBridgePro,C# PLC通信库,西门子S7,倍福ADS,三菱MC,欧姆龙FINS,Modbus,抗断网MES上位机,SQLite断网补传,配方回滚,Excel点表上位机,.NET 4.8 WPF上位机">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://lixuanye123.github.io/plcbridgepro/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lixuanye123.github.io/plcbridgepro/">
+  <meta property="og:title" content="PlcBridgePro v2.0 · 企业级五协议零依赖 PLC 通信与抗断网 MES 平台">
+  <meta property="og:description" content="5 大核心协议 100% 纯 C# 零第三方（0 GPL）+ Excel 换表 + SQLite WAL 严格 FIFO 补传 + 配方失败自动回滚 + 博途/倍福功能块源码 + 54/54 双运行时测试全绿。">
+  <meta property="og:image" content="https://lixuanye123.github.io/plcbridgepro/assets/arch-blueprint.jpg">
+  <link rel="stylesheet" href="../assets/suite.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PlcBridgePro",
+        "softwareVersion": "2.0.0",
+        "url": "https://lixuanye123.github.io/plcbridgepro/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 7, Windows 10, Windows 11, Linux",
+        "programmingLanguage": "C#",
+        "softwareRequirements": ".NET Framework 4.8, .NET Standard 2.0, .NET 8, or .NET 10",
+        "description": "Enterprise 5-protocol pure C# zero-dependency PLC communication suite (Siemens S7, Beckhoff ADS, Mitsubishi MC, Omron FINS, Modbus TCP/RTU) plus isolated OPC UA plugin, zero-Office Excel tag workbook engine, SQLite WAL strict-FIFO outbox, atomic recipe rollback, dark WPF Studio, TIA Portal SCL / TwinCAT ST function blocks, and RSA-2048 offline licensing (54/54 dual-runtime tests).",
+        "offers": [
+          { "@type": "Offer", "name": "PlcBridgePro Personal Study Edition", "price": "399", "priceCurrency": "CNY" },
+          { "@type": "Offer", "name": "PlcBridgePro Single-Machine Runtime License", "price": "1800", "priceCurrency": "CNY" },
+          { "@type": "Offer", "name": "PlcBridgePro Enterprise R&D SDK Edition", "price": "9800", "priceCurrency": "CNY" },
+          { "@type": "Offer", "name": "PlcBridgePro Full Source Buyout Flagship", "price": "25800", "priceCurrency": "CNY" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-theme="sky">
+  <!-- Commercial Suite Switcher Bar -->
+  <div class="suite-bar">
+    <div class="wrap suite-bar-in">
+      <span class="suite-bar-label">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span data-i18n="sb.label">工业软件矩阵</span>
+      </span>
+      <nav class="suite-bar-links" aria-label="Product Suite Navigation">
+        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">全部产品</span></a>
+        <a class="suite-link" href="../secsgemkit/"><span class="suite-dot d-emerald"></span><span>SecsGemKit 2.0</span></a>
+        <a class="suite-link" href="../plc2gem/"><span class="suite-dot d-cyan"></span><span>Plc2Gem v1.0</span></a>
+        <a class="suite-link is-active" href="../plcbridgepro/"><span class="suite-dot d-sky"></span><span>PlcBridgePro v2.0</span></a>
+        <a class="suite-link" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit 免费工具</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="PlcBridgePro v2.0">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          <span>PlcBridgePro</span>
+          <span class="brand-ver">v2.0</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#protocols" data-i18n="nav.protocols">5+1 协议</a>
+        <a href="#capabilities" data-i18n="nav.cap">核心底座</a>
+        <a href="#demo" data-i18n="nav.demo">架构与代码</a>
+        <a href="#pricing" data-i18n="nav.pricing">四档定价</a>
+        <a href="#fulfillment" data-i18n="nav.fulfillment">交付清单</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="lang-toggle" id="lang-btn" data-lang="zh" aria-label="Switch language">
+          <span data-l="zh">CN</span>
+          <span data-l="en">EN</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-contact="p2" data-i18n="nav.cta">预约演示 / 获取报价</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-main">
+          <div class="spec-pill">
+            <span class="spec-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.pill">5 NATIVE PLC PROTOCOLS · ZERO GPL · SQLITE FIFO · EXCEL TAG SWAP · .NET 4.8–10</span>
+          </div>
+
+          <h1 data-i18n-html="hero.title">企业级五协议 PLC 通信底座与<br><span class="hl">抗断网 MES 上位机平台</span></h1>
+          <p class="hero-sub" data-i18n="hero.sub">“拿到手换张 Excel 点表、配个 MES 地址就能直接出厂联调，保证不卡死、不丢过账、不越界误动作。”五大主流协议 100% 纯 C# 自研零第三方依赖（0 GPL 传染），一套代码通吃 .NET Framework 4.8 至 .NET 10，随包附赠博途 SCL / 倍福 ST 标准功能块源码。</p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-contact="p2">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span data-i18n="hero.cta1">咨询版本报价 / 预约架构演示</span>
+            </button>
+            <a class="btn btn-secondary" href="../plcbridgekit/">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero.cta2">先试免费绿色仿真工具（41.75MB）</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust1">5 大核心协议 100% 纯 C# 原生 · 0 GPL 传染</em></span>
+            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust2">SQLite WAL 严格 FIFO 补传 · 配方失败自动回滚</em></span>
+            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust3">附博途 SCL &amp; 倍福 TwinCAT 3 ST 握手功能块源码</em></span>
+          </div>
+        </div>
+
+        <dl class="metrics-strip" aria-label="PlcBridgePro Metrics">
+          <div class="metric-item"><dt class="metric-val">5+1</dt><dd class="metric-lbl" data-i18n="m.m1">S7 / ADS / MC / FINS / Modbus 纯 C# 原生</dd></div>
+          <div class="metric-item"><dt class="metric-val">4 <span class="unit">TFM</span></dt><dd class="metric-lbl" data-i18n="m.m2">net48 · netstandard2.0 · net8 · net10</dd></div>
+          <div class="metric-item"><dt class="metric-val">54/54</dt><dd class="metric-lbl" data-i18n="m.m3">双运行时回归测试（net48 27 + net10 27）</dd></div>
+          <div class="metric-item"><dt class="metric-val">7 <span class="unit">XLSX</span></dt><dd class="metric-lbl" data-i18n="m.m4">预置标准 5 页 Excel 19 点模板零 Office</dd></div>
+          <div class="metric-item"><dt class="metric-val">RSA <span class="unit">2048</span></dt><dd class="metric-lbl" data-i18n="m.m5">MachineGuid 纯内网离线商业授权</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 5+1 Protocol Matrix -->
+    <section class="section" id="protocols">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="pro.kicker">5 NATIVE DRIVERS + 1 ISOLATED PLUGIN</span></p>
+          <h2 data-i18n="pro.title">五大核心协议 100% 纯 C# 自研，OPC UA 物理隔离零传染</h2>
+          <p data-i18n="pro.sub">每一个协议驱动均内置真实 TCP 回环仿真从站，无需依赖商业加密狗或带 GPL/双许可风险的第三方通信库。</p>
+        </div>
+
+        <div class="proto-grid">
+          <article class="proto-card reveal">
+            <div class="proto-head"><span class="proto-name" data-i18n="pr1.name">西门子 S7 ISO-on-TCP</span><span class="proto-pill" data-i18n="pr1.pill">PURE C# · ZERO DEP</span></div>
+            <p class="proto-desc" data-i18n="pr1.desc">TPKT + COTP + S7comm 原生实现，支持 PDU 自动分片、原子单比特写、合包越界单点自愈定位及 S7 STRING/WSTRING 脏尾字节清洗。</p>
+            <div class="proto-tags"><span>TPKT/COTP</span><span>PDU Split</span><span>Single-Bit</span><span>Loopback</span></div>
+          </article>
+          <article class="proto-card reveal">
+            <div class="proto-head"><span class="proto-name" data-i18n="pr2.name">倍福 TwinCAT 3 ADS</span><span class="proto-pill" data-i18n="pr2.pill">PURE C# · ZERO DEP</span></div>
+            <p class="proto-desc" data-i18n="pr2.desc">原生 AMS/TCP + ADS 协议，内置 0xF003/0xF005 符号句柄高速缓存、Online Change 句柄失效 0x0711 自动自愈与 0x4020 %MB 批量读写。</p>
+            <div class="proto-tags"><span>AMS/TCP</span><span>0xF003/05</span><span>0x0711 Heal</span><span>%MB Batch</span></div>
+          </article>
+          <article class="proto-card reveal">
+            <div class="proto-head"><span class="proto-name" data-i18n="pr3.name">三菱 QnA 3E Binary (MC/SLMP)</span><span class="proto-pill" data-i18n="pr3.pill">PURE C# · ZERO DEP</span></div>
+            <p class="proto-desc" data-i18n="pr3.desc">原生二进制 3E 帧高速通信，同时支持 Q/iQ-R 十六进制 X/Y 与 FX5U 八进制 X/Y 自动切换及非法地址启动前强校验。</p>
+            <div class="proto-tags"><span>3E Binary</span><span>Q/iQ-R Hex</span><span>FX5U Octal</span><span>Loopback</span></div>
+          </article>
+          <article class="proto-card reveal">
+            <div class="proto-head"><span class="proto-name" data-i18n="pr4.name">欧姆龙 FINS TCP &amp; UDP</span><span class="proto-pill" data-i18n="pr4.pill">PURE C# · ZERO DEP</span></div>
+            <p class="proto-desc" data-i18n="pr4.desc">完整支持 FINS/TCP 自动 20 字节节点握手与 FINS/UDP 高频通信，全面覆盖 DM / CIO / WR / HR / EM0 常用工业存储区。</p>
+            <div class="proto-tags"><span>FINS/TCP 20B</span><span>FINS/UDP</span><span>DM/CIO/WR/EM0</span></div>
+          </article>
+          <article class="proto-card reveal">
+            <div class="proto-head"><span class="proto-name" data-i18n="pr5.name">Modbus TCP &amp; RTU (RS485)</span><span class="proto-pill" data-i18n="pr5.pill">PURE C# · ZERO DEP</span></div>
+            <p class="proto-desc" data-i18n="pr5.desc">全功能码 FC01–FC16，串口 RTU 内置严格 CRC-16 校验，TCP 支持交换机/从站空闲踢线无感自动重连与四字节序解码。</p>
+            <div class="proto-tags"><span>FC01–FC16</span><span>RTU CRC-16</span><span>Auto-Heal</span><span>4-Endian</span></div>
+          </article>
+          <article class="proto-card is-isolated reveal">
+            <div class="proto-head"><span class="proto-name" data-i18n="pr6.name">OPC UA 可选动态插件</span><span class="proto-pill" data-i18n="pr6.pill">ISOLATED PLUGIN</span></div>
+            <p class="proto-desc" data-i18n="pr6.desc">物理隔离至 plugins/PlcBridgePro.Drivers.OpcUa.dll 动态反射加载，彻底阻断 Opc.Ua.Core 双许可对商业主包的传染，按需拔插。</p>
+            <div class="proto-tags"><span>plugins/</span><span>Reflection Load</span><span>0 Core Contagion</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Capabilities -->
+    <section class="section section-alt" id="capabilities">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="cap.kicker">PRODUCTION-GRADE SAFEGUARDS</span></p>
+          <h2 data-i18n="cap.title">别人只给读写字节，我们交付整套抗断网出厂底座</h2>
+          <p data-i18n="cap.sub">现场把上位机工程师折磨到通宵的从来不是读一个 DB1.DBW0，而是以下 6 个架构级大坑——PlcBridgePro v2.0 全部开箱即用。</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card reveal">
+            <div class="cap-top"><span class="cap-icon"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="cap-tag">3-CHANNEL · MULTI-PLC</span></div>
+            <h3 data-i18n="cap.c1t">三通道非阻塞引擎 + 一机多 PLC 协调</h3><p data-i18n="cap.c1d">采集/上报/写入三通道严格隔离，慢 MES 绝不拖死 UI 与轮询；MultiPlcCoordinator 支持单机同时并发挂载多台异构品牌 PLC。</p>
+          </article>
+          <article class="cap-card reveal">
+            <div class="cap-top"><span class="cap-icon"><svg class="ico ico-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span class="cap-tag">SQLITE WAL FIFO</span></div>
+            <h3 data-i18n="cap.c2t">SQLite WAL 严格 FIFO 断网补传与死信防堵</h3><p data-i18n="cap.c2d">MES 断网期间过账数据本地 WAL 持久化落盘，恢复后严格按 FIFO 顺序补传防串批；4xx 业务错自动转死信队列防堵死，超期自动归档瘦身。</p>
+          </article>
+          <article class="cap-card reveal">
+            <div class="cap-top"><span class="cap-icon"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><span class="cap-tag">RECIPE ROLLBACK</span></div>
+            <h3 data-i18n="cap.c3t">配方上下限防呆 + 写后回读失败自动回滚</h3><p data-i18n="cap.c3d">下发工艺配方前先校上下限与安全互锁（Fail-Closed），写前自动备份原值，写后逐点回读——中途断链或回读不符立即自动回滚不脏参数。</p>
+          </article>
+          <article class="cap-card reveal">
+            <div class="cap-top"><span class="cap-icon"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span><span class="cap-tag">7-PROTOCOL EXCEL</span></div>
+            <h3 data-i18n="cap.c4t">零 Office OpenXML Excel 点表热换表</h3><p data-i18n="cap.c4d">工控机无需装 Office；换新项目只需改一张 5 页 Excel 点表（预置 7 大协议 19 点模板），启动前逐行体检报错，免重编译发版。</p>
+          </article>
+          <article class="cap-card reveal">
+            <div class="cap-top"><span class="cap-icon"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="cap-tag">WPF STUDIO + SCL/ST</span></div>
+            <h3 data-i18n="cap.c5t">工业深色 WPF Studio + 博途/倍福 PLC 源码</h3><p data-i18n="cap.c5d">自带暗色工业 WPF 上位机壳（点表在线改表保存、60s 实时工艺曲线、工程师口令防误触锁），附带可直接导入的博途 SCL 与 TwinCAT ST 握手块。</p>
+          </article>
+          <article class="cap-card reveal">
+            <div class="cap-top"><span class="cap-icon"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="cap-tag">RSA-2048 LICENSE</span></div>
+            <h3 data-i18n="cap.c6t">RSA-2048 离线商业授权与自主密钥轮换</h3><p data-i18n="cap.c6d">绑定工控机不可变 MachineGuid 生成离线 .lic，附赠 tools/Issue-License.ps1 签发工具；全源码买断客户可一键轮换自有公私钥保护自家出货。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Showcase + Code Panel -->
+    <section class="section" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="demo.kicker">ARCHITECTURE &amp; INTEGRATION CODE</span></p>
+          <h2 data-i18n="demo.title">架构蓝图、极简 C# 接入与博途 SCL 握手块预览</h2>
+          <p data-i18n="demo.sub">点击切换下方架构蓝图与配套实拍（支持高清放大），右侧直接预览 Excel 加载、配方原子回滚与 PLC 功能块代码。</p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="panel">
+            <div class="tabs-bar" role="tablist">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-shot="0" data-i18n="shot.t0">v2.0 架构蓝图</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="1" data-i18n="shot.t1">三通道解耦原理</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="2" data-i18n="shot.t2">全框架总览</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="3" data-i18n="shot.t3">免费配套工具</button>
+            </div>
+            <div class="demo-stage" id="demo-stage" role="button" tabindex="0" aria-label="点击放大">
+              <img id="demo-img" src="assets/arch-blueprint.jpg" alt="PlcBridgePro v2.0 架构蓝图">
+              <span class="zoom-chip"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="demo.zoom">点击放大</span></span>
+            </div>
+            <div class="demo-caption">
+              <div class="demo-caption-head"><h3 id="demo-cap-title"></h3><span class="demo-badge" id="demo-cap-badge"></span></div>
+              <p id="demo-cap-desc"></p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-code="excel" data-i18n="code.t0">Excel 换表 &amp; 多 PLC</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-code="recipe" data-i18n="code.t1">配方防呆自动回滚</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-code="plc" data-i18n="code.t2">博途 SCL 握手块</button>
+              </div>
+              <button type="button" class="copy-btn" id="copy-code-btn">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="code.copy">复制代码</span>
+              </button>
+            </div>
+            <div class="code-wrap"><pre><code id="code-display"></code></pre></div>
+            <div class="code-foot"><span data-i18n="code.note">全 9 工程 Release 编译 0 Warning / 0 Error · 54/54 双运行时回归全绿</span><code id="code-tfm"></code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selection Matrix -->
+    <section class="section section-alt" id="compare">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="cmp.kicker">TECHNICAL SELECTION MATRIX</span></p>
+          <h2 data-i18n="cmp.title">为什么非标设备厂宁愿直接买底座，也不从零拼凑通信库？</h2>
+          <p data-i18n="cmp.sub">合规客观对比纯通信 DLL 商业库、零散开源拼凑与 PlcBridgePro v2.0 的真实交付账本。</p>
+        </div>
+
+        <div class="table-card">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th class="col-dim" data-i18n="cmp.hDim">对比维度</th>
+                <th data-i18n="cmp.hDll">单一商业通信 DLL</th>
+                <th data-i18n="cmp.hOss">团队自拼开源通信库</th>
+                <th class="col-win" data-i18n="cmp.hOurs">PlcBridgePro v2.0 商用底座</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r1d">交付完整度</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><span data-i18n="cmp.r1a">仅提供基础读写字节 API，抗断网/配方/换表/PLC 块全部得自己从头写</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r1b">协议覆盖不全、API 风格迥异，缺统一三通道与并发保护，现场偶发假死</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r1c">五大原生驱动 + 三通道引擎 + Excel 换表 + SQLite FIFO + 配方回滚 + 博途/倍福 PLC 源码</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r2d">许可安全与老机兼容</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><span data-i18n="cmp.r2a">闭源 DLL 或硬件加密狗，排查底层粘包黑盒受限</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r2b">部分开源库带 GPL/LGPL 传染风险，且常不支持 .NET Framework 4.8</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r2c">5 大核心协议 100% 纯 C# 零第三方（0 GPL），OPC UA 物理隔离，.NET 4.8~10 全通吃</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r3d">研发人月成本算账</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><span data-i18n="cmp.r3a">买完库仍需 1~2 个月搭上位机骨架与现场踩坑</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r3b">中级工程师写稳定多协议+抗断网架构耗资 3~5 万人力，离职即断档</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r3c">单机 ¥1,800 起 / 企业不限台数 ¥9,800 起 / 全源码买断仅约 1.5 个月人头费</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Boundary -->
+    <section class="section" id="scope">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="scope.kicker">TRANSPARENT DELIVERY BOUNDARY</span></p>
+          <h2 data-i18n="scope.title">透明交付边界：按所选档位清晰交付</h2>
+          <p data-i18n="scope.sub">从个人学习版到全源码买断旗舰版，每一档包含项与边界写清楚。</p>
+        </div>
+        <div class="scope-grid">
+          <div class="scope-card is-in">
+            <div class="scope-head"><span class="scope-pill" data-i18n="scope.inPill">INCLUDED</span><h3 data-i18n="scope.inTitle">平台核心交付能力</h3></div>
+            <ul class="scope-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in1"><strong>5+1 工业协议栈：</strong>S7 / ADS / 三菱 MC / 欧姆龙 FINS / Modbus TCP&RTU 原生零依赖驱动 + 物理隔离 OPC UA 插件与全套真 TCP 回环从站。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in2"><strong>抗断网与安全防呆引擎：</strong>三通道非阻塞骨架、SQLite WAL FIFO 补传与 4xx 死信、Fail-Closed 互锁、配方写前备份自动回滚、多 PLC 并发协调。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in3"><strong>上位机与 PLC 双侧资产：</strong>工业深色 WPF Studio、7 套 19 点标准 Excel 模板、西门子博途 SCL & 倍福 TwinCAT 3 ST 握手功能块源码。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in4"><strong>商业离线授权体系：</strong>MachineGuid RSA-2048 验签器与 Issue-License.ps1 签发/密钥轮换脚本，54/54 双运行时回归测试全绿。</span></li>
+            </ul>
+          </div>
+          <div class="scope-card is-out">
+            <div class="scope-head"><span class="scope-pill" data-i18n="scope.outPill">OUT OF SCOPE</span><h3 data-i18n="scope.outTitle">明确不包含项</h3></div>
+            <ul class="scope-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out1"><strong>特定产线私有 MES 接口开发：</strong>底座提供标准出站管线与断网队列，具体客户 MES 的私有 HTTP/WebService JSON 字段适配需按需二开或选 B2 定制。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out2"><strong>SECS/GEM 半导体协议：</strong>如需对接晶圆厂 EAP / SECS/GEM，请选用同源 SecsGemKit 2.0 或 Plc2Gem v1.0 软网关。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out3"><strong>运动控制卡 / 视觉算法：</strong>聚焦 PLC 通信、数据采集、配方管理与 MES 抗断网防丢账，不含第三方运动板卡或机器视觉标定。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out4"><strong>驻场电气施工调试：</strong>默认提供远程架构辅导、代码答疑与远程 FAT 护航，不含长期跨省驻场。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Tier Commercial Pricing -->
+    <section class="section section-alt" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="price.kicker">4-TIER COMMERCIAL LICENSING</span></p>
+          <h2 data-i18n="price.title">四档商业授权定价：从个人进阶到设备厂全源码买断</h2>
+          <p data-i18n="price.sub">全线支持先试用同源免费工具或预约远程实机演示，支持税务局自然人代开电子普票与后续补差价平滑升级。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card reveal">
+            <span class="plan-tier">TIER 01 · PERSONAL</span>
+            <h3 class="plan-name" data-i18n="p0.name">个人开发者 / 学习实战版</h3>
+            <p class="plan-fit" data-i18n="p0.fit">C# 上位机程序员、电气转软件工程师进阶参考</p>
+            <div class="plan-price-row"><span class="plan-price">¥399</span><span class="plan-note" data-i18n="p0.note">个人学习</span></div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f1">编译好的工业深色 WPF Studio 调试平台</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f2">单协议完整 C# 源码模板（自选 1 款主协议）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f3">西门子博途 SCL / 倍福 TwinCAT ST 功能块源码</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f4">7 套标准 5 页 Excel 点表模板与体检手册</span></li>
+              <li class="muted"><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n="p0.f5">无商业项目分发权、不含人工长期答疑</span></li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-block" data-open-contact="p0" data-i18n="p0.cta">咨询个人实战版</button>
+          </article>
+
+          <article class="plan-card reveal">
+            <span class="plan-tier">TIER 02 · RUNTIME</span>
+            <h3 class="plan-name" data-i18n="p1.name">单机部署授权版 (Runtime)</h3>
+            <p class="plan-fit" data-i18n="p1.fit">单台设备改造、小型自动化工作室（10 台起 ¥1,200/台）</p>
+            <div class="plan-price-row"><span class="plan-price">¥1,800</span><span class="plan-note" data-i18n="p1.note">省去万元外包</span></div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f1">完整可执行程序 + 工业深色 WPF Studio</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f2">开放全 7 大协议 Excel 点表配置与自由换表权</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f3">附博途 SCL / 倍福 ST 功能块源码</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f4">RSA-2048 绑定 1 台工控机 MachineGuid 离线 .lic</span></li>
+              <li class="muted"><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n="p1.f5">不含 C# 核心框架源码（支持补差价升级）</span></li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-block" data-open-contact="p1" data-i18n="p1.cta">咨询单机 / 批量报价</button>
+          </article>
+
+          <article class="plan-card recommended reveal">
+            <span class="plan-rec-tag" data-i18n="p2.badge">RECOMMENDED · 主力走量款</span>
+            <span class="plan-tier">TIER 03 · ENTERPRISE SDK</span>
+            <h3 class="plan-name" data-i18n="p2.name">企业研发 SDK 二开版</h3>
+            <p class="plan-fit" data-i18n="p2.fit">中小非标设备厂（锂电 / 光伏 / 3C / 焊装 / 测试台）</p>
+            <div class="plan-price-row"><span class="plan-price">¥9,800</span><span class="plan-note" data-i18n="p2.note">企业内部不限台数</span></div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f1">全 5+1 协议受保护 DLL + Runtime 商业授权</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f2">WPF 上位机壳层 100% 完整源码（自由换肤/加画面）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f3">企业内部不限机台数出货装机（零单台 Runtime 抽成）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f4">含博途 SCL &amp; TwinCAT ST 源码 + 7 套 Excel 模板</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f5">含 3 个月技术支持与企业正式授权协议</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-open-contact="p2" data-i18n="p2.cta">预约企业 SDK 演示与采购</button>
+          </article>
+
+          <article class="plan-card reveal">
+            <span class="plan-tier">TIER 04 · FULL SOURCE</span>
+            <h3 class="plan-name" data-i18n="p3.name">全源码买断旗舰版</h3>
+            <p class="plan-fit" data-i18n="p3.fit">年出货数十台设备的自动化公司研发部</p>
+            <div class="plan-price-row"><span class="plan-price">¥25,800</span><span class="plan-note" data-i18n="p3.note">约 1.5 月人头费</span></div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f1">100% 全部 5 大零依赖协议栈 + 核心引擎明文源码</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f2">WPF 壳层 + 隔离 OPC UA 插件 + 全部 PLC 功能块源码</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f3">含专属 RSA-2048 密钥一键轮换与离线签发工具</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f4">含 1~2 次远程进厂 FAT 联调护航</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f5">含 1 年维保升级，彻底消除团队离职技术债</span></li>
+            </ul>
+            <button type="button" class="btn btn-amber btn-block" data-open-contact="p3" data-i18n="p3.cta">咨询全源码买断方案</button>
+          </article>
+        </div>
+
+        <div class="policy-bar">
+          <span data-i18n="price.policy">升级政策：个人学习版、单机授权版与企业 SDK 版均支持后续补差价平滑升级至全源码买断旗舰版；支持税务代开电子普票。</span>
+          <span class="mono" style="color:var(--text-3);font-size:12px;">27.82 MB ZIP · 54/54 TESTS · RSA-2048</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Package Tree & Verification -->
+    <section class="section" id="fulfillment">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="ful.kicker">DELIVERY &amp; VERIFICATION</span></p>
+          <h2 data-i18n="ful.title">标准交付结构与 3 步收货验包</h2>
+          <p data-i18n="ful.sub">一键打包脚本 publish.ps1 产出防篡改商业交付包，附带双运行时 54/54 全量回归测试脚本。</p>
+        </div>
+
+        <div class="pkg-grid">
+          <div class="panel">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-pkg="commercial" data-i18n="pkg.t1">商业交付总包结构（27.82 MB）</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-pkg="tests" data-i18n="pkg.t2">54/54 双运行时测试证据</button>
+              </div>
+              <span class="demo-badge" id="pkg-badge"></span>
+            </div>
+            <div class="code-wrap pkg-tree-wrap"><pre><code id="pkg-tree"></code></pre></div>
+            <div class="code-foot"><span data-i18n="pkg.footNote">9 工程 0 Warning / 0 Error · 物理隔离 OPC UA · 无加密狗</span><code id="pkg-verify-cmd"></code></div>
+          </div>
+
+          <div class="verify-card">
+            <div class="verify-head"><span class="scope-pill verify-pill" data-i18n="ver.pill">ACCEPTANCE CHECKLIST</span><h3 data-i18n="ver.title">收货 3 步验包清单</h3></div>
+            <ol class="verify-list">
+              <li><span class="ver-idx">1</span><div><strong data-i18n="ver.v1t">核验 SHA-256 与授权书</strong><p data-i18n-html="ver.v1d">核对专属交付 ZIP 的 <code>SHA-256</code> 摘要与根目录商业授权协议抬头。</p></div></li>
+              <li><span class="ver-idx">2</span><div><strong data-i18n="ver.v2t">双运行时一键回归全绿</strong><p data-i18n-html="ver.v2d">源码/SDK 档运行 <code>dotnet test PlcBridgePro.sln -c Release</code>，实测 54/54（net48 + net10）全绿；运行档直接执行 7 套 Excel 体检。</p></div></li>
+              <li><span class="ver-idx">3</span><div><strong data-i18n="ver.v3t">启动深色 WPF Studio 与本地回环</strong><p data-i18n-html="ver.v3d">启动 <code>PlcBridgePro.Studio.Wpf</code> 验证 60s 实时工艺曲线、SQLite 断网补传与配方回滚演示。</p></div></li>
+            </ol>
+            <div class="verify-actions" style="margin-top:18px;">
+              <button type="button" class="btn btn-primary btn-sm" data-open-contact="p2" data-i18n="ver.cta1">预约演示 / 获取报价</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="faq.kicker">FREQUENTLY ASKED QUESTIONS</span></p>
+          <h2 data-i18n="faq.title">企业选型与架构常见问题</h2>
+          <p data-i18n="faq.sub">设备厂研发总监与上位机负责人最关心的 6 个实务问题。</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open"><button type="button" class="faq-q" aria-expanded="true"><span data-i18n="faq.q1">和市面上常见的商业通信 DLL 相比，PlcBridgePro 贵在哪、值在哪？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a1">普通商业 DLL 只解决“读/写几个字节”，拿到后团队仍需花 1~2 个月解决慢 MES 卡死轮询、断网丢过账甚至后发先到串批、配方写一半失败把机台参数写脏、换机型改点表要重编译等产线难题。PlcBridgePro v2.0 直接交付包含五大零依赖原生驱动在内的整套抗断网出厂骨架，且连西门子博途 SCL / 倍福 ST 功能块都写好了，直接省下数万元研发时间成本。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">为什么把 OPC UA 做成物理隔离插件？五大协议真的 0 GPL 传染吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a2">OPC Foundation 官方库带有双许可条款，直接静态耦合进商业上位机会引发企业法务审计顾虑。因此我们将 S7 / ADS / MC / FINS / Modbus 五大核心协议做到 100% 纯 C# 零第三方依赖（0 GPL 传染），仅将 OPC UA 隔离在独立 plugins 目录动态按需加载，法务合规极度清爽。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">MES 断网一整晚甚至工控机突然断电，SQLite 补传会丢数据或串批吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a3">不会。底层采用 SQLite WAL 日志持久化 + 严格 FIFO 顺序出队 + StrictOnline 幂等防重；遇到 4xx 格式/业务错误自动隔离进死信队列避免阻塞后续正常批次，并支持按天数自动归档瘦身防磁盘爆满。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">老产线工控机是 Windows 7 / 10 且只有 .NET Framework 4.8，WPF 界面能跑吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a4">完全可以。全部核心驱动、Runtime 以及 PlcBridgePro.Studio.Wpf 均原生编译支持 net48、net8.0-windows 与 net10.0-windows，在真实 .NET Framework 4.8 下通过 27/27 回归测试（双运行时 54/54 全绿）。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">购买企业版或全源码买断版，公司内部几十台设备出货要按台再交钱吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a5">不需要。企业研发 SDK 版与全源码买断旗舰版均授权在被授权企业内部不限机台数随自有设备出货，零单台 Runtime 抽成；全源码买断版还附带 RSA-2048 密钥轮换脚本，方便你给自家终端客户签发自有授权。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">如果我们的设备同时还要接半导体晶圆厂的 SECS/GEM，能配合用吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a6">无缝配合。PlcBridgePro 与 SecsGemKit 2.0、Plc2Gem v1.0 共享同一套接口与多目标框架体系，既可把 SecsGemKit 嵌入你的上位机，也可直接外挂 Plc2Gem 软网关，组合采购支持打包优惠。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-band">
+      <div class="wrap cta-box">
+        <div><h2 data-i18n="cta.title">把你的 PLC 品牌、机型数量与架构痛点发我，10 分钟评估最省钱的交付档位</h2><p data-i18n="cta.sub">可先试用 41.75 MB 同源免费绿色工具，或直接预约远程演示深色 WPF Studio 与 54 项双运行时测试。</p></div>
+        <div class="cta-btns">
+          <button type="button" class="btn btn-primary" data-open-contact="p2" data-i18n="cta.btn1">预约演示 / 获取报价单</button>
+          <a class="btn btn-secondary" href="../plcbridgekit/" data-i18n="cta.btn2">先看免费绿色工具 PlcBridgeKit</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span class="mono">© 2026 PlcBridgePro v2.0 · Pure C# 5-Protocol Industrial Platform</span>
+      <div class="footer-links">
+        <span class="footer-oa" data-i18n="foot.oa">公众号：半导体自动化笔记</span>
+        <a href="../products/">产品矩阵</a>
+        <a href="../secsgemkit/">SecsGemKit</a>
+        <a href="../plc2gem/">Plc2Gem</a>
+        <a href="../plcbridgekit/">PlcBridgeKit</a>
+        <button type="button" data-open-contact="general" style="color:inherit;font-size:inherit" data-i18n="foot.contact">商务与技术联系</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <span class="lightbox-title" id="lb-title"></span>
+        <button type="button" class="close-btn" id="lb-close" aria-label="关闭大图预览"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="lightbox-body"><img id="lb-img" src="assets/arch-blueprint.jpg" alt=""></div>
+      <div class="lightbox-foot">
+        <span id="lb-desc"></span>
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-prev">Prev</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="contact-box">
+      <div class="contact-top">
+        <div><h3 id="cm-title" data-i18n="cm.title">PlcBridgePro v2.0 · 预约演示与企业报价</h3><p class="contact-sub" data-i18n="cm.sub">复制下方标准需求模板发微信或邮件，获取对应档位详细交付清单与架构演示。</p></div>
+        <button type="button" class="close-btn" id="cm-close" aria-label="关闭联系弹窗"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="plan-context" id="cm-context" hidden></div>
+      <div class="order-tpl-box">
+        <div class="order-tpl-head">
+          <span class="contact-label" data-i18n="cm.tplLbl">ORDER &amp; DEMO TEMPLATE · 选型 / 采购信息模板</span>
+          <button type="button" class="copy-btn" id="cm-copy-tpl"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="cm.copyTpl">一键复制模板</span></button>
+        </div>
+        <pre class="order-tpl-pre" id="cm-tpl-text"></pre>
+      </div>
+      <div class="contact-list">
+        <div class="contact-row">
+          <div class="contact-meta"><span class="contact-label" data-i18n="cm.wechatLbl">WECHAT · 微信直连（首选）</span><span class="contact-val" id="cm-wechat-val"></span><span class="contact-hint" id="cm-wechat-hint"></span></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-wechat" hidden data-i18n="cm.copy">一键复制</button>
+        </div>
+        <div class="contact-row">
+          <div class="contact-meta"><span class="contact-label" data-i18n="cm.xianyuLbl">XIANYU · 闲鱼平台担保交易</span><span class="contact-hint" id="cm-xianyu-hint"></span></div>
+          <a class="btn btn-primary btn-sm" id="cm-xianyu-link" href="#" target="_blank" rel="noopener noreferrer" hidden><span id="cm-xianyu-btn-txt"></span></a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-meta"><span class="contact-label" data-i18n="cm.emailLbl">EMAIL · 接收架构资料 / 交付包 / 开票</span><span class="contact-val" id="cm-email-val"></span><span class="contact-hint" id="cm-email-hint"></span></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-email" data-i18n="cm.copy">一键复制</button>
+            <a class="btn btn-secondary btn-sm" id="cm-mailto" href="mailto:1224846840@qq.com" aria-label="Send email"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+          </div>
+        </div>
+        <div class="contact-row" id="cm-oa-row">
+          <div class="contact-meta"><span class="contact-label" data-i18n="cm.oaLbl">WECHAT OFFICIAL ACCOUNT · 微信公众号</span><span class="contact-val" id="cm-oa-val">半导体自动化笔记</span><span class="contact-hint" data-i18n="cm.oaHint">微信搜索关注，查看五协议与抗断网 MES 实战技术专栏</span></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-oa" data-i18n="cm.copy">一键复制</button>
+        </div>
+      </div>
+      <p class="contact-note" data-i18n="cm.note">发货承诺：确认授权档位、授权主体抬头并付款后 2 小时内按单交付专属压缩包、SHA-256 摘要与正式授权协议（24h 内必达），支持税务局自然人代开电子普票。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="../assets/suite-core.js" defer></script>
+</body>
+</html>

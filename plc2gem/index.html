@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plc2Gem v1.0 · 老旧 PLC 免改代码外挂式 SECS/GEM 软网关（西门子/三菱/欧姆龙/倍福/Modbus）</title>
+  <meta name="description" content="Plc2Gem v1.0：面向半导体、光伏、面板老旧设备联网改造的外挂式 SECS/GEM 软网关。免改老 PLC 一行代码，一张 7 页零 Office Excel 映射表支持西门子 S7 / 三菱 MC / 欧姆龙 FINS / 倍福 ADS / Modbus 五大原生驱动，独创 Mode A 物理 0 字节写锁与 Mode B 双向控制，S7 28/28 FAT 全绿，RSA-2048 纯内网离线授权。">
+  <meta name="keywords" content="Plc2Gem,老旧PLC改SECS/GEM,PLC转SECS网关,免改PLC代码,SECS/GEM软网关,西门子S7转SECS,三菱MC转SECS,Modbus转SECS,EAP联网改造,Excel配置SECS">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://lixuanye123.github.io/plc2gem/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lixuanye123.github.io/plc2gem/">
+  <meta property="og:title" content="Plc2Gem v1.0 · 老旧 PLC 免改代码外挂式 SECS/GEM 软网关">
+  <meta property="og:description" content="一台 Windows 工控机 + 一张 7 页免 Office Excel 映射表 = 让五大老旧 PLC 零改代码直出 SEMI E30/E37 合规 SECS/GEM（Mode A 物理 0 字节写锁 · Mode B S7 28/28 FAT）。">
+  <meta property="og:image" content="https://lixuanye123.github.io/plc2gem/assets/hero-16x9.jpg">
+  <link rel="stylesheet" href="../assets/suite.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Plc2Gem",
+        "softwareVersion": "1.0.0",
+        "url": "https://lixuanye123.github.io/plc2gem/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows 7, Windows 10, Windows 11",
+        "softwareRequirements": "Self-contained win-x64 (zero .NET / zero Office) or .NET Framework 4.8 – .NET 10",
+        "description": "Zero-PLC-code out-of-band SECS/GEM soft gateway composing 5 native C# PLC drivers (Siemens S7, Beckhoff ADS, Mitsubishi MC, Omron FINS, Modbus TCP/RTU) and zero-dependency Native HSMS-SS/E30 stack, configured via a 7-sheet zero-Office Excel workbook with Mode A physical 0-byte write lock and Mode B bidirectional control (S7 28/28 FAT PASS, Modbus 20/20 FAT PASS, 50/50 unit tests).",
+        "offers": [
+          { "@type": "Offer", "name": "Plc2Gem Free Evaluation", "price": "0", "priceCurrency": "CNY" },
+          { "@type": "Offer", "name": "Plc2Gem Single-Machine Offline License", "price": "3800", "priceCurrency": "CNY" },
+          { "@type": "Offer", "name": "Plc2Gem Integrator Unlimited License", "price": "12800", "priceCurrency": "CNY" },
+          { "@type": "Offer", "name": "Plc2Gem Pre-Installed Fanless Box", "price": "6800", "priceCurrency": "CNY" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "老旧 PLC 没有源码也不让改程序，能用 Plc2Gem 接 SECS/GEM 吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "可以。启用 Mode A 只读旁挂安全锁，0 行 PLC 改动且通道 3 物理写阻断确保 0 字节写入老 PLC，通过 7 页 Excel 映射现有寄存器地址即可直出 S1F3/S6F11/S5F1。" }
+          },
+          {
+            "@type": "Question",
+            "name": "洁净室工控机断网且没有装 Office 和 .NET，能运行吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "可以。Plc2Gem 提供 77.41 MB 免装自包含 win-x64 运行包，原生 OpenXML 读取 .xlsx 免装 Office，商业授权基于 RSA-2048 绑定本机 MachineGuid 纯内网离线验签。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-theme="cyan">
+  <!-- Commercial Suite Switcher Bar -->
+  <div class="suite-bar">
+    <div class="wrap suite-bar-in">
+      <span class="suite-bar-label">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span data-i18n="sb.label">工业软件矩阵</span>
+      </span>
+      <nav class="suite-bar-links" aria-label="Product Suite Navigation">
+        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">全部产品</span></a>
+        <a class="suite-link" href="../secsgemkit/"><span class="suite-dot d-emerald"></span><span>SecsGemKit 2.0</span></a>
+        <a class="suite-link is-active" href="../plc2gem/"><span class="suite-dot d-cyan"></span><span>Plc2Gem v1.0</span></a>
+        <a class="suite-link" href="../plcbridgepro/"><span class="suite-dot d-sky"></span><span>PlcBridgePro v2.0</span></a>
+        <a class="suite-link" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit 免费工具</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="Plc2Gem v1.0">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 9h4M10 15h4"/></svg>
+          </span>
+          <span>Plc2Gem</span>
+          <span class="brand-ver">v1.0</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#modes" data-i18n="nav.modes">双安全模式</a>
+        <a href="#capabilities" data-i18n="nav.cap">核心能力</a>
+        <a href="#demo" data-i18n="nav.demo">实拍与验收</a>
+        <a href="#excel-spec" data-i18n="nav.excel">7 页 Excel</a>
+        <a href="#pricing" data-i18n="nav.pricing">授权定价</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="lang-toggle" id="lang-btn" data-lang="zh" aria-label="Switch language">
+          <span data-l="zh">CN</span>
+          <span data-l="en">EN</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-contact="trial" data-i18n="nav.cta">获取免费仿真评估包</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-main">
+          <div class="spec-pill">
+            <span class="spec-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.pill">ZERO PLC CODE RETROFIT · 5 NATIVE PLC DRIVERS · NATIVE HSMS-SS · .NET 4.8–10</span>
+          </div>
+
+          <h1 data-i18n-html="hero.title">
+            老旧 PLC 免改一行代码，<br>一张 Excel 外挂直出合规 <span class="hl">SECS/GEM</span>
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero.sub">
+            专治洁净室老旧清洗机、烤炉、烘箱、测试台“没 PLC 源码、原厂 SECS 选件报价 15–30 万”痛点。一台普通 Windows 工控机 + 一张 7 页免 Office Excel 映射表，独创 Mode A 物理 0 字节写锁与 Mode B 双向闭环，真实 TCP 回环通过 S7 28/28 全量 FAT。
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-contact="trial">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero.cta1">获取 77MB 免费仿真体验包 + 模板</span>
+            </button>
+            <a class="btn btn-secondary" href="#pricing">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span data-i18n="hero.cta2">查看四档授权与集成商报价</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust1">Mode A 物理写阻断 · 0 字节写入老 PLC</em></span>
+            <span><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust2">五大协议 + HSMS 全纯 C# 零第三方依赖</em></span>
+            <span><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust3">RSA-2048 纯内网离线授权 · 支持报销开票</em></span>
+          </div>
+        </div>
+
+        <dl class="metrics-strip" aria-label="Plc2Gem Verified Metrics">
+          <div class="metric-item">
+            <dt class="metric-val">0 <span class="unit">BYTE</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m1">Mode A 物理写锁向老 PLC 写入字节</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">5 <span class="unit">PLC</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m2">西门子 / 三菱 / 欧姆龙 / 倍福 / Modbus</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">28/28</dt>
+            <dd class="metric-lbl" data-i18n="m.m3">西门子 S7 真实 TCP 端到端全量 FAT</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">20/20</dt>
+            <dd class="metric-lbl" data-i18n="m.m4">Modbus TCP 200mm 标准 GEM FAT</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">50/50</dt>
+            <dd class="metric-lbl" data-i18n="m.m5">双运行时单测（net48 25 + net10 25）</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Dual Safety Modes (Mode A vs Mode B) -->
+    <section class="section" id="modes">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="mode.kicker">DUAL-MODE INDUSTRIAL SAFETY</span>
+          </p>
+          <h2 data-i18n="mode.title">一套软网关，两种工业安全模式按需切换</h2>
+          <p data-i18n="mode.sub">先保产线绝对安全，再谈远程闭环控制——在 Excel 第 1 页一行配置切换，物理层写锁由引擎底层强制执行。</p>
+        </div>
+
+        <div class="mode-grid">
+          <article class="mode-card is-safe reveal">
+            <div class="mode-head">
+              <span class="mode-badge" data-i18n="mode.aBadge">MODE A · 只读旁挂安全锁（免改老 PLC 首选）</span>
+            </div>
+            <h3 data-i18n="mode.aTitle">ReadOnlyRetrofit · 物理 0 字节写阻断</h3>
+            <p class="mode-lead" data-i18n="mode.aLead">面向没源码、过保或严禁动原程序的存量老机台。只需读取现有寄存器/状态位/温度/报警字，即刻接入厂端 EAP 监控与追溯。</p>
+            <ul class="mode-points">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.a1">南向通道 3 写入入口强制 Fail-Closed 阻断，实测全过程向 PLC 写入 0 字节；</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.a2">北向收到任何 S2F41 / S2F49 远程指令统一合规返回 HCACK=2，绝不误触机台动作；</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.a3">靠声明式边沿/防抖/32 位报警位图拆解，自动输出 S1F3 / S6F11 / S5F1 与断线 Spool 补发；</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.a4">已通过 S7 Mode A 安全验收：5/5 核心只读项全绿 + 15 项控制类诚实标 N/A（0 失败）。</span></li>
+            </ul>
+          </article>
+
+          <article class="mode-card is-ctrl reveal">
+            <div class="mode-head">
+              <span class="mode-badge" data-i18n="mode.bBadge">MODE B · 双向闭环控制（深度改造 / 新旧机型通吃）</span>
+            </div>
+            <h3 data-i18n="mode.bTitle">BidirectionalControl · 全量 28 步 GEM / GEM300</h3>
+            <p class="mode-lead" data-i18n="mode.bLead">面向需要厂端 EAP 远程启停（S2F41）、切配方（Stream 7）与全自动握手（四步电平握手）的生产机台改造。</p>
+            <ul class="mode-points">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.b1">下发远程命令前执行安全互锁点位（ReadyForRemoteCmd）O(1) 实时校验，不满足直接拒令；</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.b2">通道 3 单写者队列串联写入 + 四步电平握手 + SeqAck / ExecuteDone 闭环回执；</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.b3">完整支持 Stream 7 配方下发/上传与内置 GEM300 对象/作业建模；</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="mode.b4">端到端实测通过：西门子 S7 28/28 (100%)、Modbus TCP 20/20 (100%)，0 Failed。</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="section section-alt" id="capabilities">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span data-i18n="cap.kicker">CORE CAPABILITIES</span>
+          </p>
+          <h2 data-i18n="cap.title">双自研底座合体：每一环都为洁净室现场打磨</h2>
+          <p data-i18n="cap.sub">零侵入组合 PlcBridgePro 五大原生驱动与 SecsGemKit Native SECS 引擎，彻底告别商业闭源黑盒与加密狗冲突。</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card reveal">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg></span>
+              <span class="cap-tag">S7 · MC · FINS · ADS · MODBUS</span>
+            </div>
+            <h3 data-i18n="cap.c1t">五大主流 PLC 100% 原生纯 C# 驱动</h3>
+            <p data-i18n="cap.c1d">内置西门子 S7、三菱 MC（原生支持 Q/iQ-R 十六进制与 FX5U 八进制 X/Y 校验）、欧姆龙 FINS (TCP/UDP)、倍福 ADS 与 Modbus TCP/RTU，零第三方库零 GPL 传染。</p>
+          </article>
+
+          <article class="cap-card reveal">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <span class="cap-tag">SEMI E5 · E30 · E37 · GEM300</span>
+            </div>
+            <h3 data-i18n="cap.c2t">零第三方 Native HSMS-SS + E30 五态</h3>
+            <p data-i18n="cap.c2d">直出 SEMI E5/E30/E37/E41 与 GEM300 合规报文，自带 E30 五态控制模型、S9F1–F13 异常防护与 JSON Lines + fsync 文件级断线 Spooling。</p>
+          </article>
+
+          <article class="cap-card reveal">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+              <span class="cap-tag">ZERO-OFFICE OPENXML</span>
+            </div>
+            <h3 data-i18n="cap.c3t">7 页免 Office Excel 映射与行号体检</h3>
+            <p data-i18n="cap.c3d">工控机无需安装 Microsoft Office；启动前逐页逐行强校验并输出精确 Sheet + Excel 行号报错；支持一键导出标准 7 份 CSV 字典提交厂方 EAP。</p>
+          </article>
+
+          <article class="cap-card reveal">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <span class="cap-tag">DECLARATIVE ENGINE</span>
+            </div>
+            <h3 data-i18n="cap.c4t">声明式事件触发 + 报警位图防风暴</h3>
+            <p data-i18n="cap.c4d">免写代码配置上升沿、下降沿、值变更、阈值穿越、防抖（DebounceMs）与 32 位报警位图拆解；首帧自动建基线，重启网关绝不发假报警风暴。</p>
+          </article>
+
+          <article class="cap-card reveal">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+              <span class="cap-tag">WATCHDOG &amp; DIAG ZIP</span>
+            </div>
+            <h3 data-i18n="cap.c5t">心跳冻结自动切 Offline + 诊断一键打包</h3>
+            <p data-i18n="cap.c5d">双向心跳看门狗精准识别“网线没断但 PLC 已切 STOP”假在线，立即上报北向切 EquipmentOffline；一键导出脱敏诊断包（Excel + CSV + 体检报告）。</p>
+          </article>
+
+          <article class="cap-card reveal">
+            <div class="cap-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <span class="cap-tag">RSA-2048 AIR-GAP</span>
+            </div>
+            <h3 data-i18n="cap.c6t">纯内网 RSA-2048 离线授权与监控台</h3>
+            <p data-i18n="cap.c6d">绑定工控机不可变 Windows MachineGuid 离线验签，完美适配断网洁净室；附 150% DPI 零裁切 WinForms 监控壳与 SML 实时抓包窗。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Proof & FAT Scorecard -->
+    <section class="section" id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span data-i18n="demo.kicker">LIVE PROOF &amp; VERIFIED FAT SCORECARD</span>
+          </p>
+          <h2 data-i18n="demo.title">150% 高分屏监控台实拍、5 分钟无真机跑通与 3 组 FAT 成绩</h2>
+          <p data-i18n="demo.sub">内置 5 大协议真实 TCP 仿真从站——你不需要连接任何真机 PLC，双击即可在本机把「虚拟 PLC ⇄ Plc2Gem ⇄ 28 步 HostSimulator」全链路跑绿。</p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="panel">
+            <div class="tabs-bar" role="tablist" aria-label="Product Visuals">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-shot="0" data-i18n="shot.t0">监控台 150% DPI 实拍</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="1" data-i18n="shot.t1">双底座外挂架构图</button>
+            </div>
+            <div class="demo-stage" id="demo-stage" role="button" tabindex="0" aria-label="点击放大查看高清图">
+              <img id="demo-img" src="assets/monitor-150dpi.png" alt="Plc2Gem.Monitor 150% DPI 实拍">
+              <span class="zoom-chip">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span data-i18n="demo.zoom">点击放大</span>
+              </span>
+            </div>
+            <div class="demo-caption">
+              <div class="demo-caption-head">
+                <h3 id="demo-cap-title"></h3>
+                <span class="demo-badge" id="demo-cap-badge"></span>
+              </div>
+              <p id="demo-cap-desc"></p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist" aria-label="CLI Usage">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-code="sim" data-i18n="code.t0">5 分钟无真机仿真</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-code="validate" data-i18n="code.t1">点表体检与导 Spec</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-code="license" data-i18n="code.t2">纯内网离线授权</button>
+              </div>
+              <button type="button" class="copy-btn" id="copy-code-btn">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="code.copy">复制命令</span>
+              </button>
+            </div>
+            <div class="code-wrap"><pre><code id="code-display"></code></pre></div>
+            <div class="code-foot">
+              <span data-i18n="code.note">所有命令均已在干净 Windows 10/11 环境实测通过（零 .NET / 零 Office 依赖）</span>
+              <code id="code-tfm"></code>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Verified FAT Scorecards -->
+        <div class="fat-score-grid">
+          <div class="fat-card reveal">
+            <div class="fat-top">
+              <span class="fat-title" data-i18n="fat.f1t">西门子 S7 · Mode B 全量 FAT</span>
+              <span class="fat-val">28 / 28</span>
+            </div>
+            <div class="fat-track"><div class="fat-fill" style="width:100%"></div></div>
+            <p class="fat-sub" data-i18n="fat.f1s">真实 S7 TCP 回环 ⇄ Plc2Gem ⇄ HostSimulator --headless-fat，100.0% 覆盖、0 Failed，导出 8 表原生 Excel。</p>
+          </div>
+          <div class="fat-card reveal">
+            <div class="fat-top">
+              <span class="fat-title" data-i18n="fat.f2t">Modbus TCP · Mode B 标准 GEM</span>
+              <span class="fat-val is-cyan">20 / 20</span>
+            </div>
+            <div class="fat-track"><div class="fat-fill" style="width:100%"></div></div>
+            <p class="fat-sub" data-i18n="fat.f2s">真实 Modbus TCP 从站闭环跑满 20 步标准 GEM 验收，100.0% 覆盖、0 Failed。</p>
+          </div>
+          <div class="fat-card reveal">
+            <div class="fat-top">
+              <span class="fat-title" data-i18n="fat.f3t">西门子 S7 · Mode A 只读安全锁</span>
+              <span class="fat-val">0 B WRITE</span>
+            </div>
+            <div class="fat-track"><div class="fat-fill" style="width:100%"></div></div>
+            <p class="fat-sub" data-i18n="fat.f3s">5/5 只读核心项全绿 + 15 项控制类诚实标 N/A（0 失败），全过程向 PLC 物理写入 0 字节。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 7-Sheet Excel Inspector -->
+    <section class="section section-alt" id="excel-spec">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <span data-i18n="ex.kicker">INTERACTIVE 7-SHEET EXCEL WORKBOOK</span>
+          </p>
+          <h2 data-i18n="ex.title">免写代码核心：在线预览 7 页标准 Excel 映射规范</h2>
+          <p data-i18n="ex.sub">现场换一台老机台，不用重新打开 Visual Studio——切换下方工作表标签，直接查看每页核心列与真实示例行。</p>
+        </div>
+
+        <div class="sheet-panel reveal">
+          <div class="sheet-tabs" role="tablist" aria-label="7 Excel Sheets">
+            <button type="button" class="sheet-btn active" role="tab" aria-selected="true" data-sheet="gateway">1. Gateway</button>
+            <button type="button" class="sheet-btn" role="tab" aria-selected="false" data-sheet="plc">2. PlcConnection</button>
+            <button type="button" class="sheet-btn" role="tab" aria-selected="false" data-sheet="tags">3. PlcTags</button>
+            <button type="button" class="sheet-btn" role="tab" aria-selected="false" data-sheet="vars">4. GemVariables</button>
+            <button type="button" class="sheet-btn" role="tab" aria-selected="false" data-sheet="events">5. GemEvents</button>
+            <button type="button" class="sheet-btn" role="tab" aria-selected="false" data-sheet="alarms">6. GemAlarms</button>
+            <button type="button" class="sheet-btn" role="tab" aria-selected="false" data-sheet="commands">7. GemCommands</button>
+          </div>
+          <div class="sheet-meta">
+            <span id="sheet-desc"></span>
+            <span class="demo-badge" id="sheet-badge"></span>
+          </div>
+          <div class="sheet-table-wrap">
+            <table class="sheet-table">
+              <thead id="sheet-head"></thead>
+              <tbody id="sheet-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROI Comparison Table -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-i18n="cmp.kicker">ROI &amp; SELECTION MATRIX</span>
+          </p>
+          <h2 data-i18n="cmp.title">给厂务主管与系统集成商的改造算账表</h2>
+          <p data-i18n="cmp.sub">对比原厂高价 SECS 选件、找人反编译/重写老 PLC 与 Plc2Gem 外挂软网关的真实周期、风险与单台成本。</p>
+        </div>
+
+        <div class="table-card">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th class="col-dim" data-i18n="cmp.hDim">对比维度</th>
+                <th data-i18n="cmp.hOem">设备原厂加装 SECS 选件</th>
+                <th data-i18n="cmp.hRewrite">找外包重写老 PLC + 上位机</th>
+                <th class="col-win" data-i18n="cmp.hOurs">Plc2Gem v1.0 外挂软网关</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r1d">单台综合采购成本</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r1a">¥150,000 ~ ¥300,000 / 台，部分进口设备还需按年续保</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg><span data-i18n="cmp.r1b">¥30,000 ~ ¥80,000 / 台，且后续换机型难以复用</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r1c">¥3,800 ~ ¥6,800 / 台（集成商 5 台起 ¥2,800/台，企业包 ¥12,800 不限台数）</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r2d">对老旧 PLC 的侵入风险</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><span data-i18n="cmp.r2a">需原厂工程师停机进厂升级固件或换控制板，排期动辄 2~3 个月</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r2b">老机台常无 PLC 源码或加密，强行停机改程序极易引发工艺异常</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r2c">Mode A 只读旁挂锁 0 行 PLC 改动、0 字节写入，不停机先试运行再上线</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r3d">部署与换型交付周期</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r3a">商务审批 + 备件进口 + 驻场调试，周期 8 ~ 16 周</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><span data-i18n="cmp.r3b">需求沟通 + 写代码 + 现场联调踩坑，周期 4 ~ 8 周</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r3c">填 7 页 Excel 表 + 启动前体检 + 仿真预演，最快 1 ~ 3 天即可进场联调</span></div></td>
+              </tr>
+              <tr>
+                <td class="cmp-dim" data-i18n="cmp.r4d">多品牌 PLC 通用性</td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r4a">绑定单一品牌与特定机型，跨设备完全不可复用</span></div></td>
+                <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><span data-i18n="cmp.r4b">换个 PLC 品牌往往要换通信库重写整套逻辑</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r4c">一套网关原生内置 S7 / 三菱 MC / 欧姆龙 FINS / 倍福 ADS / Modbus 五大协议</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Scope -->
+    <section class="section section-alt" id="scope">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="scope.kicker">TRANSPARENT DELIVERY BOUNDARY</span></p>
+          <h2 data-i18n="scope.title">交付边界透明前置：能做什么、不含什么写清楚</h2>
+          <p data-i18n="scope.sub">改造项目最怕边界扯皮——下单前先核对清晰边界与现成能力。</p>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-card is-in">
+            <div class="scope-head">
+              <span class="scope-pill" data-i18n="scope.inPill">INCLUDED</span>
+              <h3 data-i18n="scope.inTitle">完整包含项</h3>
+            </div>
+            <ul class="scope-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in1"><strong>免装双端程序：</strong>Plc2Gem.Service（后台服务 + CLI + 5 协议真 TCP 仿真器）与 Plc2Gem.Monitor（150% DPI 状态监控与 SML 抓包）。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in2"><strong>双安全模式与 5 大原生驱动：</strong>Mode A 物理 0 字节写锁 + Mode B 双向控制；S7 / ADS / MC / FINS / Modbus 100% 零第三方依赖。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in3"><strong>7 页免 Office Excel 引擎与工具链：</strong>4 套开箱模板、精确行号启动前体检、一键导出 7 份 CSV Spec 与脱敏现场诊断包。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n-html="scope.in4"><strong>纯内网离线授权与验收背书：</strong>RSA-2048 绑定单机 MachineGuid 永久有效（企业版不限台数），附 28 步实测样例 Excel 报告。</span></li>
+            </ul>
+          </div>
+          <div class="scope-card is-out">
+            <div class="scope-head">
+              <span class="scope-pill" data-i18n="scope.outPill">OUT OF SCOPE</span>
+              <h3 data-i18n="scope.outTitle">明确不包含项</h3>
+            </div>
+            <ul class="scope-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out1"><strong>老旧 PLC 密码破解与反编译：</strong>本方案通过标准工业网口/串口读取公开地址或只读映射，不提供 PLC 程序解密/破解服务。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out2"><strong>SECS-I 串口与 E84 光电硬线：</strong>北向采用工业主流 TCP/IP HSMS-SS，不含老式 RS232 SECS-I 与天车 E84 8 针并行硬线控制。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out3"><strong>不含明文核心源码（默认运行态授权）：</strong>Plc2Gem 默认以可执行运行包 + 离线 .lic 交付；如需自研协议源码二开，请搭配 SecsGemKit / PlcBridgePro。</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n-html="scope.out4"><strong>不含跨省驻场电气布线：</strong>默认提供远程技术支持与远程 FAT 联调护航，现场网线接入与 PLC 地址确认由设备方/集成商配合完成。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Tier Pricing -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="price.kicker">COMMERCIAL LICENSING &amp; INTEGRATOR TIERS</span></p>
+          <h2 data-i18n="price.title">四档透明授权：单台低至数千，集成商两台回本</h2>
+          <p data-i18n="price.sub">全部支持先拿 77.41 MB 免费仿真体验包与 7 页 Excel 模板在本地测通再下单，支持自然人税务代开增值税电子普票。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card reveal">
+            <span class="plan-tier">TIER 01 · EVALUATION</span>
+            <h3 class="plan-name" data-i18n="p0.name">免费仿真评估版</h3>
+            <p class="plan-fit" data-i18n="p0.fit">集成商选型评估、无真机 5 分钟实测与 7 页 Excel 模板体验</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥0</span>
+              <span class="plan-note" data-i18n="p0.note">先测后买</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f1">77.41 MB 免装 win-x64 运行包（含 Service + Monitor）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f2">内置 5 大协议真实 TCP 仿真器，零真机跑通链路</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f3">附 4 套标准 7 页 Excel 模板与 28 步样例 Excel 报告</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p0.f4">评估演示限流 120 分钟（重启可无限复测）</span></li>
+              <li class="muted"><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-i18n="p0.f5">不含正式离线 .lic 商业生产授权</span></li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-block" data-open-contact="trial" data-i18n="p0.cta">获取免费评估包 + 模板</button>
+          </article>
+
+          <article class="plan-card recommended reveal">
+            <span class="plan-rec-tag" data-i18n="p1.badge">RECOMMENDED · 单台改造首选</span>
+            <span class="plan-tier">TIER 02 · SINGLE RUNTIME</span>
+            <h3 class="plan-name" data-i18n="p1.name">单机永久离线授权版</h3>
+            <p class="plan-fit" data-i18n="p1.fit">单台老机台进厂联网改造（5 台起批 ¥2,800/台）</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥3,800</span>
+              <span class="plan-note" data-i18n="p1.note">起 · 最高 ¥6,800</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f1">正式版 Runtime + Monitor，纯内网断网永久有效</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f2">RSA-2048 绑定 1 台工控机 MachineGuid 离线 .lic</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f3">完整开启 Mode A 只读锁或 Mode B 双向控制全能力</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f4">含 7 页 Excel 点表初审与远程启动指导</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p1.f5">支持税务代开电子普票 + 正式商业授权书</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-open-contact="p1" data-i18n="p1.cta">咨询单台报价 / 拍单</button>
+          </article>
+
+          <article class="plan-card reveal">
+            <span class="plan-tier">TIER 03 · INTEGRATOR</span>
+            <h3 class="plan-name" data-i18n="p2.name">集成商多台不限装机版</h3>
+            <p class="plan-fit" data-i18n="p2.fit">承接多台老设备联网改造的系统集成商 / 厂务团队</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥12,800</span>
+              <span class="plan-note" data-i18n="p2.note">2 台即回本</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f1">企业内部多台设备不限装机数授权（免逐台购码）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f2">支持自定义设备铭牌 MDLN / SOFTREV 品牌标识</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f3">含 2 次远程进厂 FAT 联调护航与 Spec 差异梳理</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f4">1 年版本更新与优先远程排障响应</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p2.f5">可协商对公渠道与正式项目交付凭据</span></li>
+            </ul>
+            <button type="button" class="btn btn-amber btn-block" data-open-contact="p2" data-i18n="p2.cta">咨询集成商企业方案</button>
+          </article>
+
+          <article class="plan-card reveal">
+            <span class="plan-tier">TIER 04 · TURNKEY BOX</span>
+            <h3 class="plan-name" data-i18n="p3.name">软硬一体预装工业盒</h3>
+            <p class="plan-fit" data-i18n="p3.fit">现场不想自备工控机，插上网线直接跑的交钥匙形态</p>
+            <div class="plan-price-row">
+              <span class="plan-price">¥6,800</span>
+              <span class="plan-note" data-i18n="p3.note">插线即跑</span>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f1">无风扇双网口工业迷你主机（已预装调试就绪）</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f2">内置正式单机离线授权，南向接 PLC / 北向接 EAP</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f3">出厂前按你提供的 Excel 点表预演跑通再顺丰发出</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f4">断电自启 + 断网 Spool 落盘，真正免维护运行</span></li>
+              <li><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="p3.f5">适合单台急单与洁净室空间受限机台</span></li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-block" data-open-contact="p3" data-i18n="p3.cta">咨询软硬一体交钥匙</button>
+          </article>
+        </div>
+
+        <div class="policy-bar">
+          <span data-i18n="price.policy">升级政策：单机授权版后续批量改造可直接补差价升级至集成商不限台数版；全线 1.0.x 缺陷修复永久免费。</span>
+          <span class="mono" style="color:var(--text-3);font-size:12px;">RSA-2048 .lic · SHA-256 · 7-Sheet .xlsx</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery & Package Verification -->
+    <section class="section section-alt" id="fulfillment">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="ful.kicker">DELIVERY &amp; ACCEPTANCE</span></p>
+          <h2 data-i18n="ful.title">4 步标准交付流程与验包清单</h2>
+          <p data-i18n="ful.sub">先在你的电脑上把虚拟 PLC 和 7 页 Excel 跑绿，再报机器码签发正式离线授权，零盲买风险。</p>
+        </div>
+
+        <div class="flow-block">
+          <ol class="flow-grid">
+            <li class="flow-step"><span class="flow-num">01</span><h4 data-i18n="flow.s1t">发我 3 项现场信息</h4><p data-i18n="flow.s1d">告知 PLC 品牌型号、要只读采集还是双向控制、能否提供现有地址表，5 分钟给可行性结论。</p></li>
+            <li class="flow-step"><span class="flow-num">02</span><h4 data-i18n="flow.s2t">免费跑通本机仿真</h4><p data-i18n="flow.s2d">领取 77.41 MB 评估包 + 7 页模板，双击把内置 S7/Modbus 仿真 + 监控台全链路跑绿。</p></li>
+            <li class="flow-step"><span class="flow-num">03</span><h4 data-i18n="flow.s3t">提交机器码签发 .lic</h4><p data-i18n="flow.s3d">在现场工控机运行 --machine-code，付款后 2 小时内签发专属 RSA-2048 离线授权与正式包。</p></li>
+            <li class="flow-step"><span class="flow-num">04</span><h4 data-i18n="flow.s4t">验包上线 + 远程护航</h4><p data-i18n="flow.s4d">核验 SHA-256 与启动前点表体检全绿，上线对接厂端 EAP，需要时提供远程 SML 抓包排障。</p></li>
+          </ol>
+        </div>
+
+        <div class="pkg-grid" style="margin-top:24px;">
+          <div class="panel">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-pkg="runtime" data-i18n="pkg.t1">免装 win-x64 运行包（77.41 MB）</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-pkg="verify" data-i18n="pkg.t2">实测验收证据矩阵（50 单测 + 3 组 FAT）</button>
+              </div>
+              <span class="demo-badge" id="pkg-badge"></span>
+            </div>
+            <div class="code-wrap pkg-tree-wrap"><pre><code id="pkg-tree"></code></pre></div>
+            <div class="code-foot">
+              <span data-i18n="pkg.footNote">零加密狗 · 零联网激活 · 纯内网断网洁净室直接运行</span>
+              <code id="pkg-verify-cmd"></code>
+            </div>
+          </div>
+
+          <div class="verify-card">
+            <div class="verify-head">
+              <span class="scope-pill verify-pill" data-i18n="ver.pill">ACCEPTANCE CHECKLIST</span>
+              <h3 data-i18n="ver.title">收货 3 步现场验包清单</h3>
+            </div>
+            <ol class="verify-list">
+              <li><span class="ver-idx">1</span><div><strong data-i18n="ver.v1t">核验 SHA-256 校验值</strong><p data-i18n-html="ver.v1d">在工控机运行 <code>Get-FileHash Plc2Gem-*.zip -Algorithm SHA256</code>，确认与随附摘要一致。</p></div></li>
+              <li><span class="ver-idx">2</span><div><strong data-i18n="ver.v2t">运行 --validate 点表零报错</strong><p data-i18n-html="ver.v2d">执行 <code>Plc2Gem.Service.exe --config site.xlsx --validate</code>，确认 7 页映射零行号报错并导出 CSV Spec。</p></div></li>
+              <li><span class="ver-idx">3</span><div><strong data-i18n="ver.v3t">核对 Mode A 写锁与离线授权</strong><p data-i18n-html="ver.v3d">打开 <code>Plc2Gem.Monitor.exe</code> 确认顶部授权生效与 Mode A 写锁状态，先接入仿真或只读旁挂验证无误后上线。</p></div></li>
+            </ol>
+            <div class="verify-actions" style="margin-top:18px;">
+              <button type="button" class="btn btn-primary btn-sm" data-open-contact="trial" data-i18n="ver.cta1">获取模板 / 联系评估</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-i18n="faq.kicker">FREQUENTLY ASKED QUESTIONS</span></p>
+          <h2 data-i18n="faq.title">老机台外挂改造常见问题</h2>
+          <p data-i18n="faq.sub">整理了设备主管与系统集成商在改造立项前最常问的 6 个核心问题。</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open"><button type="button" class="faq-q" aria-expanded="true"><span data-i18n="faq.q1">老旧 PLC 完全没有源码，也不敢停机改 PLC 程序，真的能用吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a1">只要你的老 PLC 开放了标准以太网口或串口（如 S7-1200/1500/300、三菱 FX5U/Q、欧姆龙 CP/NJ、倍福或任意 Modbus 设备），且能查到关键状态/温度/报警寄存器地址（从触摸屏 HMI 工程或电气图纸通常都能找到），就可以启用 Mode A 只读旁挂锁——不改老 PLC 一行代码、物理阻断 0 字节写入，直接把数据转换成合规 SECS/GEM 上报厂端 EAP。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">如何保证 Mode A 绝对不会误写老机台寄存器引发撞机或工艺事故？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a2">Plc2Gem 采用双层 Fail-Closed 安全锁：第一层北向收到 S2F41/S2F49 远程指令直接合规拒回 HCACK=2；第二层南向通道 3 写入口在代码底层直接强制阻断写操作。在真实 S7 TCP 回环 20 步安全验收中，全程写入字节数严格经自动化断言验证为 0 字节。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">洁净室工控机完全断网，而且没有安装 Office Excel 和 .NET 运行时，能跑吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a3">完全可以。发行包为 77.41 MB 免装自包含 win-x64 单文件包，自带运行时且底层采用纯开源 OpenXML 读写 .xlsx，工控机既不需要装 .NET 也不需要装 Microsoft Office；同时商业授权采用 RSA-2048 绑定本地 MachineGuid 离线验签，100% 适配纯内网断网环境。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">三菱 FX5U 的八进制 X/Y 软元件地址和西门子字符串脏尾字节会踩坑吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a4">已经全部在底层驱动和启动前体检里做死了。Plc2Gem 复用 PlcBridgePro 五大原生驱动，自动识别三菱 Q/iQ-R 十六进制与 FX5U 八进制 X/Y（非法 8/9 位数在 --validate 启动前直接精确定位到 Excel 行号报错），同时支持西门子 S7 STRING/WSTRING 严格截断与脏尾字节清洗。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">厂端 EAP 要我们提前交 SECS/GEM Spec 字典，Plc2Gem 能帮忙出吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a5">支持。填完 7 页 Excel 映射表后，运行一句 --export-csv 命令即可一键生成标准 7 份 CSV 规格表（SV/EC/Event/Alarm/Report），同时可用内置仿真配合 HostSimulator 直接跑出一份 8 工作表原生 Excel 预验收报告交给厂方审核。</div></div>
+          <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">如果老机台以后要加双向远程启停或配方管理，需要重新买软件吗？</span><svg class="ico chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a" data-i18n="faq.a6">不需要重买。架构原生同时内置 Mode A 与 Mode B，未来只要 PLC 侧开放了对应命令寄存器和互锁位，在 Excel 第 1 页切换模式并补填第 7 页 GemCommands（如从只读版升级双向版仅补差价即可）。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-band">
+      <div class="wrap cta-box">
+        <div>
+          <h2 data-i18n="cta.title">把你的 PLC 品牌和改造目标发我，5 分钟确认能否 0 代码旁挂上线</h2>
+          <p data-i18n="cta.sub">先拿免费仿真体验包 + 4 套标准 7 页 Excel 模板在自己电脑跑绿，确认好用再立项。</p>
+        </div>
+        <div class="cta-btns">
+          <button type="button" class="btn btn-primary" data-open-contact="trial" data-i18n="cta.btn1">领取模板 / 微信咨询评估</button>
+          <a class="btn btn-secondary" href="../secsgemkit/" data-i18n="cta.btn2">需要嵌入源码？查看 SecsGemKit 2.0</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span class="mono">© 2026 Plc2Gem v1.0 · Zero-PLC-Code SECS/GEM Soft Gateway</span>
+      <div class="footer-links">
+        <span class="footer-oa" data-i18n="foot.oa">公众号：半导体自动化笔记</span>
+        <a href="../products/">产品矩阵</a>
+        <a href="../secsgemkit/">SecsGemKit</a>
+        <a href="../plcbridgepro/">PlcBridgePro</a>
+        <a href="../plcbridgekit/">PlcBridgeKit</a>
+        <button type="button" data-open-contact="general" style="color:inherit;font-size:inherit" data-i18n="foot.contact">商务与技术联系</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <span class="lightbox-title" id="lb-title"></span>
+        <button type="button" class="close-btn" id="lb-close" aria-label="关闭大图预览">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-body"><img id="lb-img" src="assets/monitor-150dpi.png" alt=""></div>
+      <div class="lightbox-foot">
+        <span id="lb-desc"></span>
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-prev">Prev</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lb-next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="contact-box">
+      <div class="contact-top">
+        <div>
+          <h3 id="cm-title" data-i18n="cm.title">Plc2Gem v1.0 · 获取评估包与改造报价</h3>
+          <p class="contact-sub" data-i18n="cm.sub">复制下方标准评估模板发微信或邮件，5 分钟判断你的老机台是否可 0 代码 Mode A 旁挂。</p>
+        </div>
+        <button type="button" class="close-btn" id="cm-close" aria-label="关闭联系弹窗">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="plan-context" id="cm-context" hidden></div>
+      <div class="order-tpl-box">
+        <div class="order-tpl-head">
+          <span class="contact-label" data-i18n="cm.tplLbl">RETROFIT BRIEF · 老机台改造评估 / 下单模板</span>
+          <button type="button" class="copy-btn" id="cm-copy-tpl">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="cm.copyTpl">一键复制模板</span>
+          </button>
+        </div>
+        <pre class="order-tpl-pre" id="cm-tpl-text"></pre>
+      </div>
+      <div class="contact-list">
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.wechatLbl">WECHAT · 微信直连（发点表/评估最快）</span>
+            <span class="contact-val" id="cm-wechat-val"></span>
+            <span class="contact-hint" id="cm-wechat-hint"></span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-wechat" hidden data-i18n="cm.copy">一键复制</button>
+        </div>
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.xianyuLbl">XIANYU · 闲鱼平台担保交易</span>
+            <span class="contact-hint" id="cm-xianyu-hint"></span>
+          </div>
+          <a class="btn btn-primary btn-sm" id="cm-xianyu-link" href="#" target="_blank" rel="noopener noreferrer" hidden><span id="cm-xianyu-btn-txt"></span></a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.emailLbl">EMAIL · 接收评估包 / 授权书 / 厂方 Spec</span>
+            <span class="contact-val" id="cm-email-val"></span>
+            <span class="contact-hint" id="cm-email-hint"></span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-email" data-i18n="cm.copy">一键复制</button>
+            <a class="btn btn-secondary btn-sm" id="cm-mailto" href="mailto:1224846840@qq.com" aria-label="Send email">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="contact-row" id="cm-oa-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.oaLbl">WECHAT OFFICIAL ACCOUNT · 微信公众号</span>
+            <span class="contact-val" id="cm-oa-val">半导体自动化笔记</span>
+            <span class="contact-hint" data-i18n="cm.oaHint">微信搜索关注，获取老设备联网改造实战案例与模板更新</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-oa" data-i18n="cm.copy">一键复制</button>
+        </div>
+      </div>
+      <p class="contact-note" data-i18n="cm.note">发货承诺：确认授权抬头与工控机机器码并付款后 2 小时内签发 RSA-2048 离线 .lic 与专属压缩包（24h 内必达），支持税务局自然人代开电子普票。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="../assets/suite-core.js" defer></script>
+</body>
+</html>

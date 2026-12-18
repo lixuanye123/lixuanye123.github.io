@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工业与半导体 C# 自研软件矩阵 · SecsGemKit / Plc2Gem / PlcBridgePro / PlcBridgeKit</title>
+  <meta name="description" content="面向半导体与工业自动化的纯 C# 零依赖软件矩阵（.NET 4.8 ~ .NET 10）：SecsGemKit 2.0（SECS/GEM + Full GEM300 协议栈）、Plc2Gem v1.0（老旧 PLC 免改代码外挂 SECS 软网关）、PlcBridgePro v2.0（五协议抗断网 MES 上位机平台）与 PlcBridgeKit v1.0（免费绿色 PLC 调试助手）。">
+  <meta name="keywords" content="SecsGemKit,Plc2Gem,PlcBridgePro,PlcBridgeKit,SECS/GEM,GEM300,西门子S7,倍福ADS,三菱MC,欧姆龙FINS,Modbus,C#上位机,.NET 4.8,工业软件矩阵">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://lixuanye123.github.io/products/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lixuanye123.github.io/products/">
+  <meta property="og:title" content="工业与半导体 C# 自研软件矩阵 · SecsGemKit / Plc2Gem / PlcBridgePro / PlcBridgeKit">
+  <meta property="og:description" content="4 款 .NET 4.8 ~ .NET 10 纯 C# 零第三方核心工业软件：SECS/GEM 协议栈、老旧 PLC 外挂网关、五协议抗断网 MES 平台与免费绿色仿真助手。">
+  <meta property="og:image" content="https://lixuanye123.github.io/plc2gem/assets/hero-16x9.jpg">
+  <link rel="stylesheet" href="../assets/suite.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "半导体自动化笔记 · 工业与半导体 C# 自研软件矩阵",
+    "url": "https://lixuanye123.github.io/products/",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "SecsGemKit 2.0", "url": "https://lixuanye123.github.io/secsgemkit/" },
+      { "@type": "ListItem", "position": 2, "name": "Plc2Gem v1.0", "url": "https://lixuanye123.github.io/plc2gem/" },
+      { "@type": "ListItem", "position": 3, "name": "PlcBridgePro v2.0", "url": "https://lixuanye123.github.io/plcbridgepro/" },
+      { "@type": "ListItem", "position": 4, "name": "PlcBridgeKit v1.0", "url": "https://lixuanye123.github.io/plcbridgekit/" }
+    ]
+  }
+  </script>
+</head>
+<body data-theme="hub">
+  <!-- Commercial Suite Switcher Bar -->
+  <div class="suite-bar">
+    <div class="wrap suite-bar-in">
+      <span class="suite-bar-label">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span data-i18n="sb.label">工业软件矩阵</span>
+      </span>
+      <nav class="suite-bar-links" aria-label="Product Suite Navigation">
+        <a class="suite-link is-active" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">全部产品</span></a>
+        <a class="suite-link" href="../secsgemkit/"><span class="suite-dot d-emerald"></span><span>SecsGemKit 2.0</span></a>
+        <a class="suite-link" href="../plc2gem/"><span class="suite-dot d-cyan"></span><span>Plc2Gem v1.0</span></a>
+        <a class="suite-link" href="../plcbridgepro/"><span class="suite-dot d-sky"></span><span>PlcBridgePro v2.0</span></a>
+        <a class="suite-link" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit 免费工具</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="半导体自动化笔记 软件矩阵">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          <span>半导体自动化笔记</span>
+          <span class="brand-ver">SUITE 2026</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#matrix" data-i18n="nav.matrix">产品矩阵</a>
+        <a href="#synergy" data-i18n="nav.synergy">架构协同</a>
+        <a href="#services" data-i18n="nav.services">技术服务</a>
+        <a href="#faq" data-i18n="nav.faq">选型问答</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="lang-toggle" id="lang-btn" data-lang="zh" aria-label="Switch language">
+          <span data-l="zh">CN</span>
+          <span data-l="en">EN</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-contact="general" data-i18n="nav.cta">联系选型咨询</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-main">
+          <div class="spec-pill">
+            <span class="spec-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.pill">PURE C# · .NET FRAMEWORK 4.8 – .NET 10 · ZERO 3RD-PARTY CORE</span>
+          </div>
+
+          <h1 data-i18n-html="hero.title">
+            面向半导体与工业自动化的<br><span class="hl">纯 C# 零依赖软件矩阵</span>
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero.sub">
+            从老工控机 .NET 4.8 到现代 .NET 10，从 5 大原生 PLC 协议与抗断网 MES 底座，到合规 SECS/GEM + Full GEM300 协议栈与老旧 PLC 免改代码外挂软网关——全部 100% 自主研发、双运行时单测验证、先测后买。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#matrix">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span data-i18n="hero.cta1">浏览 4 款自研软件</span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-contact="general">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="hero.cta2">1v1 选型咨询 / 采购</span>
+            </button>
+          </div>
+
+          <div class="scenario-bar" role="group" aria-label="Quick Scenario Filter">
+            <span class="scenario-label" data-i18n="hero.scLabel">按你的现场痛点快速匹配：</span>
+            <button type="button" class="scenario-btn active" data-scenario="all" data-i18n="sc.all">全部 4 款</button>
+            <button type="button" class="scenario-btn" data-scenario="secsgemkit" data-i18n="sc.secs">新机台过 28 步 SECS/GEM FAT</button>
+            <button type="button" class="scenario-btn" data-scenario="plc2gem" data-i18n="sc.p2g">老旧 PLC 没源码接 SECS/GEM</button>
+            <button type="button" class="scenario-btn" data-scenario="plcbridgepro" data-i18n="sc.pro">非标设备五协议抗断网 MES</button>
+            <button type="button" class="scenario-btn" data-scenario="plcbridgekit" data-i18n="sc.kit">零硬件免费 PLC 仿真与解码</button>
+          </div>
+        </div>
+
+        <dl class="metrics-strip" aria-label="Portfolio Verified Metrics">
+          <div class="metric-item">
+            <dt class="metric-val">4 <span class="unit">APPS</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m1">工业与半导体自研软件</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">6 <span class="unit">PROTO</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m2">纯 C# 原生协议（5 PLC + HSMS）</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">405+</dt>
+            <dd class="metric-lbl" data-i18n="m.m3">双运行时自动化回归单测全绿</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">4 <span class="unit">TFM</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m4">net48 · netstandard2.0 · net8 · net10</dd>
+          </div>
+          <div class="metric-item">
+            <dt class="metric-val">0 <span class="unit">GPL</span></dt>
+            <dd class="metric-lbl" data-i18n="m.m5">核心协议第三方 DLL · 零 GPL 传染</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 4-Product Commercial Matrix -->
+    <section class="section" id="matrix">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span data-i18n="mat.kicker">COMMERCIAL &amp; FREE SOFTWARE PORTFOLIO</span>
+          </p>
+          <h2 data-i18n="mat.title">四级产品梯队：按需独立采购，也可无缝拼装</h2>
+          <p data-i18n="mat.sub">点击上方场景标签可一键高亮匹配产品；进入任一产品专属官网查看高清实拍、交互代码、透明边界与完整分档报价。</p>
+        </div>
+
+        <div class="suite-grid">
+          <!-- 01 SecsGemKit 2.0 -->
+          <article class="suite-card reveal" data-product-id="secsgemkit" data-card-theme="emerald">
+            <a class="suite-card-thumb" href="../secsgemkit/">
+              <img src="../secsgemkit/assets/demo-fat28-spec.png" alt="SecsGemKit 2.0 28 步预检与 8 表 Spec Excel 实拍" loading="lazy">
+            </a>
+            <div class="suite-card-top">
+              <span class="suite-card-kicker" data-i18n="c1.kicker">SECS/GEM · FULL GEM300</span>
+              <span class="suite-card-price" data-i18n="c1.price">¥0 Trial · ¥249 ~ ¥1,499</span>
+            </div>
+            <h3 data-i18n="c1.title">SecsGemKit 2.0</h3>
+            <p data-i18n="c1.desc">设备端纯 C# 零依赖 SECS/GEM + Full GEM300 (E39/E87/E40/E94/E90) 双引擎全明文源码协议栈，附免装 28 步协议预检、真机安全只读与 8 表厂方 Spec 比对 Excel 导出。</p>
+            <div class="suite-stats">
+              <span>207/207 Tests</span>
+              <span>28-Step Pre-FAT</span>
+              <span>8-Sheet Excel</span>
+              <span>.NET 4.8~10</span>
+            </div>
+            <div class="suite-card-actions">
+              <a class="btn btn-primary btn-sm" href="../secsgemkit/">
+                <span data-i18n="c1.btn1">进入 SecsGemKit 官网</span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="secsgemkit" data-i18n="c1.btn2">咨询 / 采购</button>
+            </div>
+          </article>
+
+          <!-- 02 Plc2Gem v1.0 -->
+          <article class="suite-card reveal" data-product-id="plc2gem" data-card-theme="cyan">
+            <a class="suite-card-thumb" href="../plc2gem/">
+              <img src="../plc2gem/assets/hero-16x9.jpg" alt="Plc2Gem v1.0 老旧 PLC 免改代码外挂 SECS/GEM 软网关" loading="lazy">
+            </a>
+            <div class="suite-card-top">
+              <span class="suite-card-kicker" data-i18n="c2.kicker">ZERO PLC CODE RETROFIT</span>
+              <span class="suite-card-price" data-i18n="c2.price">¥0 体验 · ¥3,800 ~ ¥19,800</span>
+            </div>
+            <h3 data-i18n="c2.title">Plc2Gem v1.0</h3>
+            <p data-i18n="c2.desc">老旧 PLC 免改代码外挂式 SECS/GEM 软网关：一台 Windows 工控机 + 一张 7 页零 Office Excel 映射表，独创 Mode A 物理 0 字节写锁与 Mode B 双向控制（S7 28/28 FAT 全绿）。</p>
+            <div class="suite-stats">
+              <span>Mode A 0B Write</span>
+              <span>S7 28/28 FAT</span>
+              <span>7-Sheet Excel</span>
+              <span>RSA-2048 Offline</span>
+            </div>
+            <div class="suite-card-actions">
+              <a class="btn btn-primary btn-sm" href="../plc2gem/">
+                <span data-i18n="c2.btn1">进入 Plc2Gem 官网</span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="plc2gem" data-i18n="c2.btn2">咨询老机台改造</button>
+            </div>
+          </article>
+
+          <!-- 03 PlcBridgePro v2.0 -->
+          <article class="suite-card reveal" data-product-id="plcbridgepro" data-card-theme="sky">
+            <a class="suite-card-thumb" href="../plcbridgepro/">
+              <img src="../plcbridgepro/assets/arch-blueprint.jpg" alt="PlcBridgePro v2.0 五协议抗断网 MES 架构蓝图" loading="lazy">
+            </a>
+            <div class="suite-card-top">
+              <span class="suite-card-kicker" data-i18n="c3.kicker">ENTERPRISE 5-PLC + MES</span>
+              <span class="suite-card-price" data-i18n="c3.price">¥399 ~ ¥39,800</span>
+            </div>
+            <h3 data-i18n="c3.title">PlcBridgePro v2.0</h3>
+            <p data-i18n="c3.desc">企业级五协议 PLC 真机通信底座与抗断网 MES 上位机平台：原生 S7 / 倍福 ADS / 三菱 MC / 欧姆龙 FINS / Modbus + 隔离 OPC UA 插件 + Excel 换表 + SQLite FIFO 补传 + 配方回滚 + 博途/倍福功能块源码。</p>
+            <div class="suite-stats">
+              <span>5 Native Drivers</span>
+              <span>SQLite WAL FIFO</span>
+              <span>Recipe Rollback</span>
+              <span>54/54 Tests</span>
+            </div>
+            <div class="suite-card-actions">
+              <a class="btn btn-primary btn-sm" href="../plcbridgepro/">
+                <span data-i18n="c3.btn1">进入 PlcBridgePro 官网</span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="plcbridgepro" data-i18n="c3.btn2">咨询企业授权</button>
+            </div>
+          </article>
+
+          <!-- 04 PlcBridgeKit v1.0 -->
+          <article class="suite-card reveal" data-product-id="plcbridgekit" data-card-theme="amber">
+            <a class="suite-card-thumb" href="../plcbridgekit/">
+              <img src="../plcbridgekit/assets/tool-tab1-sim.png" alt="PlcBridgeKit v1.0 免费绿色 PLC 调试与仿真助手实拍" loading="lazy">
+            </a>
+            <div class="suite-card-top">
+              <span class="suite-card-kicker" data-i18n="c4.kicker">FREE MAGNET TOOL · .NET 4.8~10</span>
+              <span class="suite-card-price" data-i18n="c4.price">¥0 免费绿色免装包</span>
+            </div>
+            <h3 data-i18n="c4.title">PlcBridgeKit v1.0</h3>
+            <p data-i18n="c4.desc">三通道防阻塞 PLC 通信骨架与 41.75 MB 免装免费绿色调试助手：内置零硬件虚拟 Modbus TCP 从站（延迟/半包/闪断故障注入）+ 四字节序 5 秒并排解码 + 西门子 String 脏尾字节告警。</p>
+            <div class="suite-stats">
+              <span>41.75 MB Portable</span>
+              <span>Fault Injection</span>
+              <span>4-ByteOrder Codec</span>
+              <span>94/94 Tests</span>
+            </div>
+            <div class="suite-card-actions">
+              <a class="btn btn-primary btn-sm" href="../plcbridgekit/">
+                <span data-i18n="c4.btn1">进入 PlcBridgeKit 官网</span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="plcbridgekit" data-i18n="c4.btn2">免费获取工具</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Synergy Band -->
+    <section class="section section-alt" id="synergy">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span data-i18n="syn.kicker">UNIFIED ENGINEERING ARCHITECTURE</span>
+          </p>
+          <h2 data-i18n="syn.title">同一套工业级 C# 底座，1 + 1 = 10 积木式协同</h2>
+          <p data-i18n="syn.sub">不是东拼西凑的外包脚本——四大产品共享统一的多目标编译体系（net48 / netstandard2.0 / net8 / net10）、零第三方核心协议栈与离线验签体系。</p>
+        </div>
+
+        <div class="synergy-box reveal">
+          <a class="synergy-node" href="../plcbridgepro/">
+            <small data-i18n="syn.n1k">SOUTHBOUND · 南向五协议底座</small>
+            <strong data-i18n="syn.n1t">PlcBridgeKit / PlcBridgePro</strong>
+            <span data-i18n="syn.n1d">S7 · ADS · MC · FINS · Modbus 原生直连 + 三通道解耦 + SQLite FIFO + 配方防呆</span>
+          </a>
+          <span class="synergy-op" aria-hidden="true">+</span>
+          <a class="synergy-node" href="../secsgemkit/">
+            <small data-i18n="syn.n2k">NORTHBOUND · 北向 SECS 协议栈</small>
+            <strong data-i18n="syn.n2t">SecsGemKit 2.0 Native</strong>
+            <span data-i18n="syn.n2d">零第三方 HSMS-SS + SEMI E30 五态 + FileSpoolStore + Full GEM300 + 28 步 FAT</span>
+          </a>
+          <span class="synergy-op" aria-hidden="true">=</span>
+          <a class="synergy-node is-fusion" href="../plc2gem/">
+            <small data-i18n="syn.n3k">FUSION · 免改 PLC 外挂软网关</small>
+            <strong data-i18n="syn.n3t">Plc2Gem v1.0 软网关</strong>
+            <span data-i18n="syn.n3d">7 页免 Office Excel 声明式映射 + Mode A 物理 0 写锁 + 替代 15~30 万原厂 SECS 选件</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Services -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span data-i18n="svc.kicker">TECHNICAL SERVICES &amp; CONSULTING</span>
+          </p>
+          <h2 data-i18n="svc.title">配套工程增值服务：排障救火、定制交付与技术辅导</h2>
+          <p data-i18n="svc.sub">除了标准化软件包，也面向设备厂、自动化集成商与一线工程师提供透明报价的远程技术支持。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <h4 data-i18n="svc.s1t">B1 · 工业通信 / SECS 单点远程排障</h4>
+                <span class="svc-price" data-i18n="svc.s1p">¥99 / ¥299</span>
+              </div>
+              <p style="margin-top:10px" data-i18n="svc.s1d">针对 S7/ADS/Modbus 粘包字节序、WinForm/WPF 轮询卡死、HSMS T3 超时、S9F1/F7 与 S2F33/35 拒码快速定位并给出修复代码。</p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags"><span>45m / 2h</span><span>S7/ADS/SECS</span></div>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc_b1" data-i18n="svc.cta">预约沟通</button>
+            </div>
+          </article>
+
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <h4 data-i18n="svc.s2t">B2 · C# 上位机 / PLC / MES 远程定制</h4>
+                <span class="svc-price" data-i18n="svc.s2p">¥2,000 ~ ¥12,000</span>
+              </div>
+              <p style="margin-top:10px" data-i18n="svc.s2d">复用现有成熟底座快速交付 C# WinForm/WPF 上位机、PLC 采集入库、MES 接口或非标测试台，严格 30%/40%/30% 里程碑分期。</p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags"><span>3-4-3 Stage</span><span>Remote</span></div>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc_b2" data-i18n="svc.cta">预约沟通</button>
+            </div>
+          </article>
+
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <h4 data-i18n="svc.s3t">FAT · 远程验收陪跑 / Spec 评审</h4>
+                <span class="svc-price" data-i18n="svc.s3p">¥1,500 起</span>
+              </div>
+              <p style="margin-top:10px" data-i18n="svc.s3d">逐项评审晶圆厂 Spec 差异、梳理 VID/CEID/ALID 字典、解析 SML 抓包并远程跟进至协议层 FAT 顺利签核。</p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags"><span>Spec Gap</span><span>FAT</span></div>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc_fat" data-i18n="svc.cta">预约沟通</button>
+            </div>
+          </article>
+
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <h4 data-i18n="svc.s4t">C1/C2 · EAP / 上位机简历与实战陪跑</h4>
+                <span class="svc-price" data-i18n="svc.s4p">¥199 ~ ¥1,499</span>
+              </div>
+              <p style="margin-top:10px" data-i18n="svc.s4d">面向想进阶半导体 EAP 与高薪 C# 上位机的工程师：1v1 简历精修、全真模拟面试或 4 周项目实战陪跑。</p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags"><span>1v1</span><span>4-Week</span></div>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc_c" data-i18n="svc.cta">预约沟通</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i18n="faq.kicker">SELECTION GUIDE</span>
+          </p>
+          <h2 data-i18n="faq.title">多产品选型与企业采购常见问题</h2>
+          <p data-i18n="faq.sub">帮你 1 分钟判断该选哪一款，以及如何走企业报销与先测后买流程。</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="faq.q1">SecsGemKit 和 Plc2Gem 有什么区别？我的设备该选哪一个？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a1">如果你正在用 C# 开发全新设备上位机软件，需要把 SECS/GEM 协议栈直接编译嵌入自己的程序里做深度定制，选 SecsGemKit 2.0（源码套件）；如果你的现场是已经定型的老旧清洗机、烘箱或测试台，原 PLC 没源码或不让改代码，只想外挂一台工控机配一张 Excel 表快速过厂端 SECS/GEM 验收，选 Plc2Gem v1.0（软网关）。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q2">PlcBridgeKit 免费工具和 PlcBridgePro 企业平台是什么关系？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a2">PlcBridgeKit 绿色包（41.75 MB）是永久免费、免装即跑的本地 Modbus 仿真/故障注入与多字节序/西门子字符串解码神器，适合日常联调排障；PlcBridgePro v2.0 则是完整商用级平台，包含 5 大原生零依赖 PLC 驱动（S7/ADS/MC/FINS/Modbus）、零 Office Excel 换表、SQLite WAL 抗断网补传、配方失败回滚、WPF 深色上位机及博途/倍福功能块源码。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q3">所有软件都支持老产线 Windows 7 / 10 的 .NET Framework 4.8 吗？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a3">全部支持。4 款核心产品统一多目标编译输出 netstandard2.0 / net48 / net8.0 / net10.0，并在真实 .NET Framework 4.8 与 .NET 10 双运行时上通过全量自动化回归测试（累计 405+ 项单测全绿），老工控机免升级系统即可部署。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q4">企业立项采购支持先测后买、签授权协议和报销开票吗？</span>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" data-i18n="faq.a4">全部支持。SecsGemKit、PlcBridgeKit 与 Plc2Gem 均提供免费评估/绿色包，先在本机跑通仿真与报告再付款；所有商业交付均提供专属 LicenseId / RSA-2048 离线授权、SHA-256 校验、正式授权协议，并支持税务局自然人代开增值税电子普通发票（大额企业项目可协商对公渠道）。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-band">
+      <div class="wrap cta-box">
+        <div>
+          <h2 data-i18n="cta.title">不确定该选哪一款？发我你的 PLC 型号和现场目标</h2>
+          <p data-i18n="cta.sub">5 分钟帮你评估最省钱、最稳妥的落地路径——先跑通免费演示包再决定，不浪费一分钱试错成本。</p>
+        </div>
+        <div class="cta-btns">
+          <button type="button" class="btn btn-primary" data-open-contact="general" data-i18n="cta.btn1">复制选型模板 / 联系作者</button>
+          <a class="btn btn-secondary" href="../secsgemkit/" data-i18n="cta.btn2">查看 SecsGemKit 免费评估版</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span class="mono">© 2026 Industrial Automation Suite · Pure C# .NET 4.8–10</span>
+      <div class="footer-links">
+        <span class="footer-oa" data-i18n="foot.oa">公众号：半导体自动化笔记</span>
+        <a href="../secsgemkit/">SecsGemKit</a>
+        <a href="../plc2gem/">Plc2Gem</a>
+        <a href="../plcbridgepro/">PlcBridgePro</a>
+        <a href="../plcbridgekit/">PlcBridgeKit</a>
+        <button type="button" data-open-contact="general" style="color:inherit;font-size:inherit" data-i18n="foot.contact">商务与技术联系</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="contact-box">
+      <div class="contact-top">
+        <div>
+          <h3 id="cm-title" data-i18n="cm.title">工业软件矩阵 · 选型咨询与采购对接</h3>
+          <p class="contact-sub" data-i18n="cm.sub">复制下方标准模板发微信或邮件，5 分钟确认最匹配的产品、档位与先测后买评估包。</p>
+        </div>
+        <button type="button" class="close-btn" id="cm-close" aria-label="关闭联系弹窗">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="plan-context" id="cm-context" hidden></div>
+      <div class="order-tpl-box">
+        <div class="order-tpl-head">
+          <span class="contact-label" data-i18n="cm.tplLbl">INQUIRY TEMPLATE · 标准选型 / 下单模板</span>
+          <button type="button" class="copy-btn" id="cm-copy-tpl">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="cm.copyTpl">一键复制模板</span>
+          </button>
+        </div>
+        <pre class="order-tpl-pre" id="cm-tpl-text"></pre>
+      </div>
+      <div class="contact-list">
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.wechatLbl">WECHAT · 微信直连（首选）</span>
+            <span class="contact-val" id="cm-wechat-val"></span>
+            <span class="contact-hint" id="cm-wechat-hint"></span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-wechat" hidden data-i18n="cm.copy">一键复制</button>
+        </div>
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.xianyuLbl">XIANYU · 闲鱼平台担保交易</span>
+            <span class="contact-hint" id="cm-xianyu-hint"></span>
+          </div>
+          <a class="btn btn-primary btn-sm" id="cm-xianyu-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span id="cm-xianyu-btn-txt">闲鱼担保拍单</span>
+          </a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.emailLbl">EMAIL · 收货邮箱 / 开票 / Spec 评估</span>
+            <span class="contact-val" id="cm-email-val"></span>
+            <span class="contact-hint" id="cm-email-hint"></span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-email" data-i18n="cm.copy">一键复制</button>
+            <a class="btn btn-secondary btn-sm" id="cm-mailto" href="mailto:1224846840@qq.com" aria-label="Send email">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="contact-row" id="cm-oa-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.oaLbl">WECHAT OFFICIAL ACCOUNT · 微信公众号</span>
+            <span class="contact-val" id="cm-oa-val">半导体自动化笔记</span>
+            <span class="contact-hint" data-i18n="cm.oaHint">微信搜索关注，获取免费测试工具与工业通信排障实战文章</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-oa" data-i18n="cm.copy">一键复制</button>
+        </div>
+      </div>
+      <p class="contact-note" data-i18n="cm.note">合规与交付承诺：确认抬头并付款后 2 小时内发货（24h 内必达），支持收货邮箱 + 微信限时网盘双通道交付及自然人税务代开电子普票；全部商业软件支持先测免费评估包再采购。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="../assets/suite-core.js" defer></script>
+</body>
+</html>

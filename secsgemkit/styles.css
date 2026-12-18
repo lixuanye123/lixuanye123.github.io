@@ -2164,3 +2164,97 @@ img {
     width: 100%;
   }
 }
+
+
+/* ── Commercial Suite Switcher Bar & Micro Polish ─────────── */
+.suite-bar {
+  background: #06080c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+}
+
+.suite-bar-in {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.suite-bar-in::-webkit-scrollbar { display: none; }
+
+.suite-bar-label {
+  font: 500 11px/1 var(--mono);
+  color: var(--text-3);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.suite-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.suite-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  color: var(--text-2);
+  font: 500 11.5px/1.2 var(--sans);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.suite-link:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.suite-link.is-active {
+  color: var(--emerald-2);
+  background: var(--emerald-soft);
+  border-color: rgba(16, 185, 129, 0.36);
+}
+
+.suite-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.suite-dot.d-emerald { background: #34d399; }
+.suite-dot.d-cyan    { background: #22d3ee; }
+.suite-dot.d-sky     { background: #38bdf8; }
+.suite-dot.d-amber   { background: #fbbf24; }
+
+.spec-dot {
+  animation: secsPulseDot 2.4s ease-out infinite;
+}
+
+@keyframes secsPulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  70%  { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.cap-card, .plan-card, .pay-card, .svc-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cap-card:hover, .plan-card:hover, .pay-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(148, 163, 184, 0.34);
+}

@@ -21,6 +21,9 @@
   var I18N = {
     zh: {
       metaTitle: "SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 源码协议栈（.NET 4.8 ~ .NET 10）",
+      "sb.label": "工业软件矩阵",
+      "sb.all": "全部产品",
+      "sb.kit": "PlcBridgeKit 免费工具",
       "nav.cap": "核心能力",
       "nav.demo": "实测验证",
       "nav.pricing": "版本定价",
@@ -311,6 +314,9 @@
 
     en: {
       metaTitle: "SecsGemKit 2.0 · Zero-Dependency C# SECS/GEM & GEM300 Equipment Protocol Stack (.NET 4.8 – .NET 10)",
+      "sb.label": "INDUSTRIAL SUITE",
+      "sb.all": "All Products",
+      "sb.kit": "PlcBridgeKit Free Tool",
       "nav.cap": "Capabilities",
       "nav.demo": "Live Proof",
       "nav.pricing": "Pricing",
