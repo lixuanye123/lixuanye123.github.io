@@ -51,7 +51,6 @@ window.SECSGEMKIT_CONFIG = {
   contactEmail: "1224846840@qq.com",          // 中文访客默认商务 / 收货 / 开票邮箱
   contactEmailEn: "lixuanye777@gmail.com",    // 英文访客（?lang=en）默认商务与海外采购邮箱
   githubRepoUrl: "https://github.com/lixuanye123/SecsGemKit",
-  authorHomeUrl: "../index.html",
   canonicalUrl: "https://lixuanye123.github.io/secsgemkit/",
   wechatRemarkCn: "添加请备注：SecsGemKit + 机型/框架（如 net48 / net8）",
   wechatRemarkEn: "Please include note: SecsGemKit + target framework (net48 / net8 / net10)",

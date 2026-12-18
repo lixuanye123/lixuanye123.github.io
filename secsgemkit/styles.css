@@ -199,26 +199,6 @@ img {
   border: 1px solid rgba(16, 185, 129, 0.28);
 }
 
-.header-sep {
-  width: 1px;
-  height: 16px;
-  background: var(--border-2);
-}
-
-.back-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  color: var(--text-3);
-  white-space: nowrap;
-  transition: color 0.15s;
-}
-
-.back-home:hover {
-  color: var(--text);
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -2095,9 +2075,7 @@ img {
   .header-right {
     gap: 6px;
   }
-  .header-sep,
   .brand-ver,
-  .back-home span.back-txt,
   .header-right .btn-sm .ico {
     display: none;
   }
@@ -2108,9 +2086,6 @@ img {
   .brand-mark {
     width: 24px;
     height: 24px;
-  }
-  .back-home {
-    padding: 4px;
   }
   .lang-toggle span {
     padding: 4px 6px;

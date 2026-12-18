@@ -11,7 +11,6 @@
     githubIssuesUrl: "https://github.com/lixuanye123",
     contactEmail: "1224846840@qq.com",
     contactEmailEn: "lixuanye777@gmail.com",
-    authorHomeUrl: "../index.html",
     wechatRemarkCn: "添加请备注：SecsGemKit + 机型/框架（如 net48 / net8）",
     wechatRemarkEn: "Please include note: SecsGemKit + target framework (net48 / net8 / net10)",
     deliverySlaCn: "确认抬头并付款后 2 小时内发货（工作日白天最晚当晚 22:00 前 / 24h 内必达）",
@@ -22,7 +21,6 @@
   var I18N = {
     zh: {
       metaTitle: "SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 源码协议栈（.NET 4.8 ~ .NET 10）",
-      "nav.home": "作者主页",
       "nav.cap": "核心能力",
       "nav.demo": "实测验证",
       "nav.pricing": "版本定价",
@@ -269,7 +267,6 @@
       "cta.btn2": "联系购买 / 咨询联调",
       "foot.oa": "公众号：半导体自动化笔记",
       "foot.fulfillment": "支付与发货",
-      "foot.home": "作者主页与简历",
       "foot.repo": "GitHub 仓库",
       "foot.contact": "商务与技术联系",
 
@@ -314,7 +311,6 @@
 
     en: {
       metaTitle: "SecsGemKit 2.0 · Zero-Dependency C# SECS/GEM & GEM300 Equipment Protocol Stack (.NET 4.8 – .NET 10)",
-      "nav.home": "Author Profile",
       "nav.cap": "Capabilities",
       "nav.demo": "Live Proof",
       "nav.pricing": "Pricing",
@@ -561,7 +557,6 @@
       "cta.btn2": "Contact / Purchase",
       "foot.oa": "WeChat OA: 半导体自动化笔记",
       "foot.fulfillment": "Delivery & Payment",
-      "foot.home": "Author Home & Resume",
       "foot.repo": "GitHub Repo",
       "foot.contact": "Sales & Technical Contact",
 
@@ -1025,9 +1020,6 @@
     });
     document.querySelectorAll('[data-cfg="repoLink"]').forEach(function (el) {
       el.setAttribute("href", CFG.githubRepoUrl || "https://github.com/lixuanye123/SecsGemKit");
-    });
-    document.querySelectorAll('[data-cfg="authorHome"]').forEach(function (el) {
-      el.setAttribute("href", CFG.authorHomeUrl || "../index.html");
     });
     document.querySelectorAll('[data-cfg="xianyuMainLink"]').forEach(function (el) {
       var u = CFG.xianyuUrl && CFG.xianyuUrl.trim();
