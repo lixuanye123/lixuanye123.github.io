@@ -84,7 +84,7 @@
           </div>
           <dl class="facts">
             <div><dt>现职</dt><dd>南充惠科 · EAP 工程师</dd></div>
-            <div><dt>主力</dt><dd>C# / .NET 8 · SECS/GEM（HSMS）</dd></div>
+            <div><dt>主力</dt><dd>C#（.NET 4.8 – .NET 10）· SECS/GEM · PLC</dd></div>
             <div><dt>意向</dt><dd>EAP / GEM 软件工程师 · 成都 / 杭州</dd></div>
             <div><dt>学历</dt><dd>西华大学 · 计算机科学与技术 · 本科</dd></div>
           </dl>
@@ -312,6 +312,38 @@
             </div>
           </article>
 
+          <article class="pj" id="secsgemkit">
+            <header class="pj-head">
+              <span class="ppid">SECSGEMKIT-2.0</span>
+              <h3>自研 C# 设备端 SECS/GEM + GEM300 双引擎协议栈</h3>
+              <p class="pj-meta">独立自研 · 公开展示仓 &amp; 产品页 · C#（.NET 4.8 ~ .NET 10）· 零第三方 SECS DLL</p>
+            </header>
+            <div class="pj-body">
+              <div>
+                <p class="pj-sum">从字节级 SECS-II 编解码到 GEM300 全状态机 100% 自主研发，一套源码覆盖 .NET Framework 4.8 至 .NET 10，老产线工控机免升级直嵌。</p>
+                <ul class="pts pts-k">
+                  <li><b>零依赖自研引擎</b>纯 C# 零反射实现 SEMI E5 全 15 格式编解码与 E37 HSMS-SS 单会话保护（SelectStatus=3），无第三方 SECS DLL 绑定。</li>
+                  <li><b>三态与 GEM300 建模</b>独立回读 HSMS / GEM 通信 / E30 五态控制模型并支持离线/Local 命令门控、E41 异常恢复、fsync 落盘 Spool 及 E39/E87/E40/E94/E90 表驱动状态机。</li>
+                  <li><b>自动 FAT 与跨栈验证</b>配套 20/24 步自动 FAT 主机工具（支持直连第三方机台并导出 7 表原生 Excel 报告）；通过 201 项双运行时单测与开源 Python secsgem 15/15 互通。</li>
+                </ul>
+                <p class="links">
+                  <a href="./secsgemkit/">产品落地页<span aria-hidden="true"> ↗</span></a>
+                  <a href="https://github.com/lixuanye123/SecsGemKit" target="_blank" rel="noopener noreferrer">SecsGemKit 仓库<span aria-hidden="true"> ↗</span></a>
+                </p>
+              </div>
+              <table class="fig map">
+                <caption>实测验证指标</caption>
+                <tbody>
+                  <tr><th>目标框架</th><td>net48 ~ net10 · 4 TFM</td></tr>
+                  <tr><th>自动单测</th><td>201 / 201 PASS</td></tr>
+                  <tr><th>跨栈互通</th><td>Python secsgem 15 / 15</td></tr>
+                  <tr><th>回环时延</th><td>P50 0.31 ms · P99 1.57 ms</td></tr>
+                  <tr><th>断线补发</th><td>3,158 / 3,158 · 100%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
           <article class="pj" id="eap">
             <header class="pj-head">
               <span class="ppid">EAP-DOTNET</span>
@@ -343,6 +375,15 @@
           </article>
 
           <ul class="dir">
+            <li>
+              <span class="ppid">PLC-BRIDGE-PRO</span>
+              <div>
+                <h3>PlcBridgePro v2.0 · 五大工业 PLC 协议与抗断网上位机</h3>
+                <p>纯 C# 零第三方库自研西门子 S7、倍福 ADS（符号缓存与 Online Change 自愈）、三菱 MC、欧姆龙 FINS、Modbus TCP/RTU 及隔离 OPC UA 插件；内置三通道防阻塞单写者引擎、四步握手、SQLite WAL 断网补传与 WPF 上位机。</p>
+              </div>
+              <span class="stack">C# · .NET 4.8–10 · WPF · SQLite WAL</span>
+              <span class="none">独立自研</span>
+            </li>
             <li>
               <span class="ppid">AK-UI</span>
               <div>
@@ -407,12 +448,12 @@
             </thead>
             <tbody>
               <tr><td>1001</td><th scope="row">语言</th><td><em>C#</em>Java<i></i>C / C++<i></i>TypeScript</td></tr>
-              <tr><td>1002</td><th scope="row">工业通信</th><td><em>SECS/GEM</em><em>HSMS</em>SECS-II<i></i>TCP/IP<i></i>Secs4Net</td></tr>
-              <tr><td>1003</td><th scope="row">设备功能</th><td>Recipe 管理<i></i>Slot / Carrier Map<i></i>Alarm（ALID）<i></i>数据采集（DVVAL）</td></tr>
+              <tr><td>1002</td><th scope="row">工业通信</th><td><em>SECS/GEM</em><em>HSMS</em><em>GEM300</em>SEMI E5/E30/E37/E41<i></i>S7 / ADS / MC / FINS / Modbus</td></tr>
+              <tr><td>1003</td><th scope="row">设备功能</th><td>Recipe 管理<i></i>Slot / Carrier Map<i></i>Alarm（ALID）<i></i>数据采集（DVVAL）<i></i>落盘 Spool</td></tr>
               <tr><td>1004</td><th scope="row">现场</th><td>设备接入<i></i>设备 FAT<i></i>MES 联调<i></i>投产爬坡<i></i>异常定位</td></tr>
-              <tr><td>1005</td><th scope="row">并发与可靠性</th><td>async / await<i></i>多线程<i></i>超时重试<i></i>断线重连<i></i>幂等</td></tr>
+              <tr><td>1005</td><th scope="row">并发与可靠性</th><td>async / await<i></i>三通道防阻塞<i></i>超时重试<i></i>断线重连<i></i>幂等 / Outbox</td></tr>
               <tr><td>1006</td><th scope="row">桌面与前端</th><td>WPF<i></i>WinForms<i></i>React 18<i></i>Vue 3<i></i>Electron</td></tr>
-              <tr><td>1007</td><th scope="row">后端与数据</th><td>.NET 8<i></i>Spring Boot<i></i>RESTful API<i></i>MySQL<i></i>SQLite<i></i>RabbitMQ</td></tr>
+              <tr><td>1007</td><th scope="row">后端与数据</th><td>.NET 4.8 – .NET 10<i></i>Spring Boot<i></i>PostgreSQL<i></i>RabbitMQ<i></i>SQLite WAL<i></i>MySQL</td></tr>
               <tr><td>1008</td><th scope="row">质量与工具</th><td>NUnit<i></i>JMeter<i></i>Git<i></i>Cursor / Claude 辅助开发</td></tr>
               <tr><td>1009</td><th scope="row">英语</th><td>CET-6<i></i>全英文需求沟通、联调与技术文档</td></tr>
             </tbody>
