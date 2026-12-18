@@ -99,7 +99,7 @@
             "name": "老产线工控机只有 Windows 7 / 10 自带的 .NET Framework 4.8，能直接接入 SecsGemKit 2.0 吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以。SecsGemKit 2.0 专业版（Native）与旗舰版（Dual）内置 100% 自研、零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境下通过 94/94 全量单测与 Net48QuickStart 实跑验证，老工控机无需安装 .NET 8 或 .NET 10 运行时。"
+              "text": "可以。SecsGemKit 2.0 专业版（Native）与旗舰版（Dual）内置 100% 自研、零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境下通过 96/96 全量单测（全栈 207/207）与 Net48QuickStart 实跑验证，老工控机无需安装 .NET 8 或 .NET 10 运行时。"
             }
           },
           {
@@ -131,7 +131,7 @@
             "name": "企业采购能否配合报销开票和签署规范商业授权协议？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "支持。可配合提供企业研发报销所需票据与规范的中英文《商业源码集成授权协议》（含专属 LicenseId 与 SHA-256 发行包校验文件），且建议先下载免装版免费 Trial 评估包在团队本机跑通 20/28 步协议预检与 HTML / 8 表 Spec 比对 Excel (.xlsx) 导出后再立项采购。"
+              "text": "支持。每份商业发行包均按买家主体生成专属 LicenseId、SHA-256 校验文件及规范的中英文《商业源码集成授权协议》，同时支持配合企业研发报销提供税务局自然人代开增值税电子普通发票与报销凭据（大额交钥匙定制可协商对公渠道）。建议先下载免装免费 Trial 评估包在本机跑通 20/28 步协议预检与 8 表 Spec 比对 Excel (.xlsx) 后再立项采购。"
             }
           },
           {
@@ -139,7 +139,7 @@
             "name": "购买后的交付内容与售后服务范围是什么？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "交付含完整源码、双端 WinForms 演示程序（含任意第三方机台 20/28 步预检、真机安全只读与 HTML / 8 表 Excel 导出）、207 项自动化单测、双向 secsgem 互通脚本、SoakRunner 稳定性压测工具与中文开发/验收手册的专属发行包。售后含发货后 7 天内文字答疑与固定范围内可复现协议缺陷修复，2.0.x 缺陷修复永久免费，2.x 功能更新 6 个月内免费。"
+              "text": "确认版本与授权抬头并付款后 2 小时内按单打包发货（工作日白天最晚当晚 22:00 前，24 小时内必达），经收货邮箱 + 微信同步限时网盘双通道交付专属校验压缩包（含全量源码、双端 Demo、207 项单测、双向 secsgem 互通与 SoakRunner 压测工具、中英文授权协议及 SHA-256 校验值）。售后含发货后 7 天内文字答疑与固定范围内可复现协议缺陷修复，2.0.x 缺陷修复永久免费，2.x 功能更新 6 个月内免费。"
             }
           }
         ]
@@ -172,6 +172,7 @@
         <a href="#demo" data-i18n="nav.demo">实测验证</a>
         <a href="#pricing" data-i18n="nav.pricing">版本定价</a>
         <a href="#services" data-i18n="nav.services">联调服务</a>
+        <a href="#fulfillment" data-i18n="nav.fulfillment">支付与发货</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
       </nav>
 
@@ -238,7 +239,7 @@
             </span>
             <span>
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <em style="font-style:normal" data-i18n="hero.trust3">可配合企业报销开票与商业授权协议</em>
+              <em style="font-style:normal" data-i18n="hero.trust3">闲鱼担保 / 自然人代开电子普票 · 2 小时内发货</em>
             </span>
           </div>
         </div>
@@ -258,7 +259,7 @@
             <dd class="metric-lbl" data-i18n="m.m3">双运行时单测（net48 96 + net10 111）</dd>
           </div>
           <div class="metric-item">
-            <dt class="metric-val">15/15 + 反向</dt>
+            <dt class="metric-val" data-i18n="m.m4Val">15/15 + 反向</dt>
             <dd class="metric-lbl" data-i18n="m.m4">Python secsgem v0.3.0 双向实测互通</dd>
           </div>
           <div class="metric-item">
@@ -432,7 +433,7 @@
                 <td class="cmp-dim" data-i18n="cmp.r1d">采购成本与授权风险</td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-bad" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-i18n="cmp.r1a">数千至数万美元起，常按机台收 Runtime License，存在出口管制与续费涨价风险</span></div></td>
                 <td><div class="cmp-cell"><svg class="ico ico-sm ico-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="cmp.r1b">看似便宜，但来源不明存在版权与合规隐患，无法签正规授权或报销</span></div></td>
-                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r1c">¥599–¥1,499 一次性源码买断，无单机台抽成，签规范中英文商业授权，可配合报销开票</span></div></td>
+                <td class="col-win"><div class="cmp-cell"><svg class="ico ico-sm ico-ok" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cmp.r1c">¥599–¥1,499 一次性源码买断，无单机台抽成，支持闲鱼担保、自然人代开电子普票与正式中英文授权协议</span></div></td>
               </tr>
               <tr>
                 <td class="cmp-dim" data-i18n="cmp.r2d">.NET 4.8 老工控机兼容</td>
@@ -681,7 +682,7 @@
         </article>
 
         <div class="policy-bar">
-          <span data-i18n="price.policy">升级政策：2.0.x 协议缺陷修复永久免费 · 2.x 功能更新 6 个月内免费 · 标准版后续支持按差价平滑升级专业版 / 旗舰版</span>
+          <span data-i18n="price.policy">升级政策：2.0.x 协议缺陷修复永久免费 · 2.x 功能更新 6 个月内免费 · 个人源码精讲版 / 标准版后续均支持按差价平滑升级商业全量版</span>
           <span class="mono" style="color:var(--text-3);font-size:12px;">ZIP + SHA-256 + LICENSE.zh-CN.txt</span>
         </div>
 
@@ -689,24 +690,48 @@
         <div class="services-wrap" id="services">
           <div class="services-head">
             <div>
-              <h3 data-i18n="svc.title">企业级联调与交钥匙增值服务</h3>
-              <p data-i18n="svc.sub">除了标准化源码授权，如果你正面临紧迫的晶圆厂进厂验收（FAT）窗口或人手紧张，可直接委托工程师深度陪跑交付。</p>
+              <h3 data-i18n="svc.title">单点排障、远程 FAT 陪跑与交钥匙服务</h3>
+              <p data-i18n="svc.sub">除了标准化源码授权，无论你是现场卡在某条 S/F 报文急需救火，还是面临紧迫的晶圆厂进厂验收窗口，均可按需选择独立技术服务。</p>
             </div>
           </div>
 
           <div class="services-grid">
+            <article class="svc-card is-highlight">
+              <div>
+                <div class="svc-top">
+                  <h4 data-i18n="svc.s0t">单点远程联调排错（按次救火）</h4>
+                  <span class="svc-price">
+                    <span data-i18n="svc.s0p">¥99 / 次</span>
+                    <span class="svc-orig">¥199</span>
+                  </span>
+                </div>
+                <p style="margin-top:10px" data-i18n="svc.s0d">单次 ≤ 30 分钟远程或 SML 抓包排查：快速定位 1 个明确卡点（如 T3 超时、S9F1/F7、S2F33/35 拒码、控制态异常或 .NET 4.8 引用报错）并给出可落地修复方案。</p>
+              </div>
+              <div class="svc-foot">
+                <div class="svc-tags">
+                  <span>SML Debug</span>
+                  <span>≤30 Min</span>
+                  <span>Xianyu</span>
+                </div>
+                <div class="svc-actions">
+                  <a class="btn btn-primary btn-sm" href="https://www.goofish.com/item?id=1105889223519" data-cfg="xianyuTroubleshootLink" data-track-xianyu="svc0_card" target="_blank" rel="noopener noreferrer" data-i18n="svc.cta0Buy">闲鱼直拍 ¥99</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc0" data-i18n="svc.cta0">咨询排错</button>
+                </div>
+              </div>
+            </article>
+
             <article class="svc-card">
               <div>
                 <div class="svc-top">
-                  <h4 data-i18n="svc.s1t">远程 FAT 验收陪跑 / Spec 评审 / 联调排障</h4>
+                  <h4 data-i18n="svc.s1t">远程 FAT 验收陪跑 / Spec 评审</h4>
                   <span class="svc-price" data-i18n="svc.s1p">¥1,500 起</span>
                 </div>
-                <p style="margin-top:10px" data-i18n="svc.s1d">针对已采购源码或现有 C# 机台：逐项评审晶圆厂 SECS/GEM Spec 差异、梳理 VID/CEID/ALID 字典、解析现场 SML 抓包定位联调卡点，协助团队快速通过设备 FAT 验收。</p>
+                <p style="margin-top:10px" data-i18n="svc.s1d">针对已采购源码或现有 C# 机台（限 15 小时 / 5 工作日）：逐项评审晶圆厂 Spec 差异、梳理 VID/CEID/ALID 字典、解析现场 SML 抓包并远程配合厂方 EAP 完成协议层 FAT 签核。</p>
               </div>
               <div class="svc-foot">
                 <div class="svc-tags">
                   <span>Spec Review</span>
-                  <span>SML Debug</span>
+                  <span>8-Sheet Gap</span>
                   <span>FAT Closure</span>
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc1" data-i18n="svc.cta">预约技术评估</button>
@@ -719,13 +744,13 @@
                   <h4 data-i18n="svc.s2t">单机型交钥匙 SECS/GEM 定制接入</h4>
                   <span class="svc-price" data-i18n="svc.s2p">¥5,000 起</span>
                 </div>
-                <p style="margin-top:10px" data-i18n="svc.s2d">基于 SecsGemKit 2.0 为单一设备机型提供端到端定制集成：包含目标厂 CSV 数据字典定制、PLC 通讯桥接适配（S7 / ADS / Modbus）、状态机业务联调与全套验收测试交付。</p>
+                <p style="margin-top:10px" data-i18n="svc.s2d">含专业源码版 + 厂方 CSV 字典定制 + PLC 桥接适配（S7 / ADS / Modbus）+ 本机 20/28 步达标 + 远程跟进至协议层 FAT 通过。支持 30% / 40% / 30% 里程碑分期付款。</p>
               </div>
               <div class="svc-foot">
                 <div class="svc-tags">
-                  <span>Turnkey Delivery</span>
-                  <span>PLC Integration</span>
-                  <span>Custom CSV</span>
+                  <span>Turnkey</span>
+                  <span>3-4-3 Stage</span>
+                  <span>PLC Bridge</span>
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm" data-open-contact="svc2" data-i18n="svc.cta2">沟通机型需求</button>
               </div>
@@ -739,19 +764,196 @@
             </span>
             <span class="trust-badge">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              <span data-i18n="trust.t2">支持配合企业报销开票</span>
+              <span data-i18n="trust.t2">支持自然人税务代开电子普票</span>
             </span>
             <span class="trust-badge">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <span data-i18n="trust.t3">签规范商业授权协议</span>
+              <span data-i18n="trust.t3">签规范中英文商业授权协议</span>
+            </span>
+            <span class="trust-badge">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="trust.t4">闲鱼担保 · 交钥匙 3-4-3 分期</span>
             </span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Payment, Fulfillment & Archive Verification -->
+    <section class="section section-alt" id="fulfillment">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span data-i18n="ful.kicker">PAYMENT &amp; FULFILLMENT</span>
+          </p>
+          <h2 data-i18n="ful.title">透明结算方式、标准发货流程与交付物清单</h2>
+          <p data-i18n="ful.sub">拒绝模糊口头承诺——把支付通道、开票口径、发货时效与解压后能收到的每一份源码文件提前写明，先验货再确认收货。</p>
+        </div>
+
+        <!-- Part A: 3 Concrete Payment Channels -->
+        <div class="pay-grid">
+          <article class="pay-card">
+            <div class="pay-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+              <span class="pay-tag is-emerald" data-i18n="pay.c1Tag">ESCROW · 平台担保</span>
+            </div>
+            <h3 data-i18n="pay.c1Title">闲鱼担保交易（首选）</h3>
+            <p data-i18n="pay.c1Desc">个人工程师与研发团队最省心的方式。商业源码全量版（¥599/¥999/¥1,499）与 ¥99 单点排错均支持闲鱼平台拍单，资金由平台托管；收到专属压缩包、本机解压跑通单测无误后再确认收货。</p>
+            <div class="pay-links">
+              <a class="btn btn-secondary btn-sm" href="https://www.goofish.com/item?id=1101725495853" data-cfg="xianyuMainLink" data-track-xianyu="fulfillment_commercial" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="pay.c1Btn1">商业源码闲鱼直达</span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://www.goofish.com/item?id=1105889223519" data-cfg="xianyuTroubleshootLink" data-track-xianyu="fulfillment_svc0" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="pay.c1Btn2">¥99 排错直达</span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="pay-card">
+            <div class="pay-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+              <span class="pay-tag is-blue" data-i18n="pay.c2Tag">DIRECT · 确认抬头直付</span>
+            </div>
+            <h3 data-i18n="pay.c2Title">微信 / 支付宝直付</h3>
+            <p data-i18n="pay.c2Desc">适合 ¥249 个人核心源码精讲版、老客户补差价跨版升级或加急当日拿包。添加微信 ouoKami_Sama 或发送邮件核对版本与授权抬头后获取收款码，到账后立即按单构建专属发行包。</p>
+            <div class="pay-links">
+              <button type="button" class="btn btn-secondary btn-sm" data-open-contact="general">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="pay.c2Btn">复制下单模板 / 加微信</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="pay-card">
+            <div class="pay-top">
+              <span class="cap-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+              <span class="pay-tag is-amber" data-i18n="pay.c3Tag">INVOICE &amp; 3-4-3</span>
+            </div>
+            <h3 data-i18n="pay.c3Title">企业报销开票 &amp; 定制分期</h3>
+            <p data-i18n="pay.c3Desc">务实合规：支持配合研发报销提供税务局自然人代开增值税电子普通发票（及报销凭据）+ 正式中英文授权协议；大额定制可协商对公。交钥匙项目按 30% 启动 / 40% 本机 28 步达标 / 30% 过厂尾款分期。</p>
+            <div class="pay-milestone">
+              <span data-i18n="pay.m1">30% 冻结 Spec</span>
+              <span class="ms-arrow" aria-hidden="true">→</span>
+              <span data-i18n="pay.m2">40% 28 步达标</span>
+              <span class="ms-arrow" aria-hidden="true">→</span>
+              <span data-i18n="pay.m3">30% 过厂尾款</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Part B: 4-Step Delivery Workflow + Concrete SLA -->
+        <div class="flow-block">
+          <ol class="flow-grid">
+            <li class="flow-step">
+              <span class="flow-num">01</span>
+              <h4 data-i18n="flow.s1t">免费 Trial 先测后买</h4>
+              <p data-i18n="flow.s1d">解压免装 win-x64 评估包，15 秒验证本机 20/28 步预检或连机安全只读体检，确认框架匹配。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-num">02</span>
+              <h4 data-i18n="flow.s2t">发抬头确认规格</h4>
+              <p data-i18n="flow.s2d">微信或邮件发送「版本 + 授权抬头（个人/公司）+ 收货邮箱 + 是否开票」，1 分钟确认口径。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-num">03</span>
+              <h4 data-i18n="flow.s3t">付款按单实时打包</h4>
+              <p data-i18n="flow.s3d">付款后运行构建脚本写入专属 LicenseId 与中英文授权协议，同步生成不可篡改 SHA-256 校验摘要。</p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-num">04</span>
+              <h4 data-i18n="flow.s4t">双通道送达与验包</h4>
+              <p data-i18n="flow.s4d">发至收货邮箱并微信同步限时网盘；您本地核验 SHA-256 与单测全绿后确认收货，开启 7 天答疑。</p>
+            </li>
+          </ol>
+
+          <div class="sla-bar">
+            <div class="sla-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n-html="sla.time"><strong>发货时效：</strong>确认抬头并付款后 <strong>2 小时内发货</strong>（工作日白天最晚当晚 <strong>22:00 前</strong>，24h 内必达）</span>
+            </div>
+            <div class="sla-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span data-i18n-html="sla.channel"><strong>交付通道：</strong><strong>收货邮箱附件 / 直链 + 微信同步限时网盘</strong>（双保险防企业邮箱拦截，永久留存校验摘要）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part C: Real Delivered Package Contents + 3-Step Verification -->
+        <div class="pkg-grid">
+          <div class="panel">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist" aria-label="Delivered Archive Blueprint">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-pkg="commercial" data-i18n="pkg.tComm">商业源码全量包（Native / Dual / Secs4Net）</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-pkg="core" data-i18n="pkg.tCore">¥249 核心源码精讲包（CoreSource）</button>
+              </div>
+              <span class="demo-badge" id="pkg-badge">207 TESTS · FULL GEM300</span>
+            </div>
+
+            <div class="code-wrap pkg-tree-wrap">
+              <pre><code id="pkg-tree"></code></pre>
+            </div>
+
+            <div class="code-foot">
+              <span data-i18n="pkg.footNote">每单物理隔离构建，无任何加密狗、联网激活或代码混淆</span>
+              <code id="pkg-verify-cmd">dotnet test -c Release</code>
+            </div>
+          </div>
+
+          <div class="verify-card">
+            <div class="verify-head">
+              <span class="scope-pill verify-pill" data-i18n="ver.pill">ACCEPTANCE CHECKLIST</span>
+              <h3 data-i18n="ver.title">收货 3 步验包清单与售后保障</h3>
+            </div>
+
+            <ol class="verify-list">
+              <li>
+                <span class="ver-idx">1</span>
+                <div>
+                  <strong data-i18n="ver.v1t">核验 SHA-256 防篡改摘要</strong>
+                  <p data-i18n-html="ver.v1d">使用 PowerShell 执行 <code>Get-FileHash *.zip -Algorithm SHA256</code>，与随附 <code>.sha256</code> 文件完全一致。</p>
+                </div>
+              </li>
+              <li>
+                <span class="ver-idx">2</span>
+                <div>
+                  <strong data-i18n="ver.v2t">核对专属授权抬头与编号</strong>
+                  <p data-i18n-html="ver.v2d">打开根目录 <code>LICENSE.zh-CN.txt</code> 与 <code>LICENSE.txt</code>，核对被授权方（Licensee）与专属 <code>LicenseId</code>。</p>
+                </div>
+              </li>
+              <li>
+                <span class="ver-idx">3</span>
+                <div>
+                  <strong data-i18n="ver.v3t">一键编译跑通全量测试与演示</strong>
+                  <p data-i18n-html="ver.v3d">执行 <code>dotnet test -c Release</code>（商业版 207/207 · 核心版 156/156 全绿）并运行演示程序确认无误后在闲鱼确认收货。</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="verify-warranty">
+              <p data-i18n-html="ver.w1"><strong>售后与更新：</strong>发货后 7 天内文字启动答疑（跑通 Demo + 三层架构接入）；<code>2.0.x</code> 协议缺陷永久免费修复；<code>2.x</code> 功能更新 6 个月免费；核心版 / 标准版均支持补差价升级。</p>
+              <p data-i18n-html="ver.w2"><strong>数字商品提示：</strong>全明文 C# 源码属可复制虚拟商品，一经发出不支持无理由退换；请务必先跑通免费 Trial 评估包并确认框架需求。</p>
+            </div>
+
+            <div class="verify-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-contact="general">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span data-i18n="ver.ctaContact">查看联系方式 / 复制下单模板</span>
+              </button>
+              <a class="btn btn-secondary btn-sm" href="#pricing" data-cfg="trialLink" data-track-mirror="fulfillment" target="_blank" rel="noopener noreferrer">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="ver.ctaTrial">先下免费 Trial 验货</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ Accordion -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-kicker">
@@ -768,7 +970,7 @@
               <span data-i18n="faq.q1">老产线工控机只有 Windows 7 / 10 自带的 .NET Framework 4.8，能直接用吗？</span>
               <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a" data-i18n="faq.a1">完全可以。专业版（Native）与旗舰版（Dual）内置 100% 自研零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生编译输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境跑通 94/94 项单测及 Net48QuickStart 示例，老 WinForms/WPF 工控机无需安装 .NET 8/10 运行时即可直接嵌入。</div>
+            <div class="faq-a" data-i18n="faq.a1">完全可以。专业版（Native）与旗舰版（Dual）内置 100% 自研零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生编译输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境跑通 96/96 项全量单测（双运行时合计 207/207）及 Net48QuickStart 示例，老 WinForms/WPF 工控机无需安装 .NET 8/10 运行时即可直接嵌入。</div>
           </div>
 
           <div class="faq-item">
@@ -800,7 +1002,7 @@
               <span data-i18n="faq.q5">公司走研发报销或对公流程，可以开票并签正规授权协议吗？</span>
               <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a" data-i18n="faq.a5">支持。每份商业发行包均按买家主体生成专属 LicenseId、SHA-256 校验文件及规范的中英文《商业源码集成授权协议》，同时支持配合企业研发报销开具对应票据。建议先下载免费 Trial 评估版在团队本机跑通验收闭环，再提交内部采购审批。</div>
+            <div class="faq-a" data-i18n="faq.a5">支持。每份商业发行包均按买家主体生成专属 LicenseId、SHA-256 校验文件及规范的中英文《商业源码集成授权协议》，并支持配合企业研发报销提供税务局自然人代开增值税电子普通发票与报销凭据（大额交钥匙定制可协商对公渠道）。建议先下载免费 Trial 评估版在团队本机跑通验收闭环，再提交内部采购审批。</div>
           </div>
 
           <div class="faq-item">
@@ -808,7 +1010,7 @@
               <span data-i18n="faq.q6">购买后怎么发货？包含哪些售后服务与版本更新权益？</span>
               <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a" data-i18n="faq.a6">确认版本与授权抬头后，当天打包交付专属加密校验压缩包（含全量源码、Demo、207 项测试、双向互通与压测工具及中文开发/验收手册）。售后包含发货后 7 天内文字答疑（协助跑通 Demo 与三层架构接入）及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。</div>
+            <div class="faq-a" data-i18n="faq.a6">确认版本与授权抬头并付款后 2 小时内按单打包发货（工作日白天最晚当晚 22:00 前，24 小时内必达），经「收货邮箱 + 微信同步限时网盘」双通道交付专属校验压缩包（含全量源码、Demo、207 项测试、双向互通与压测工具、中英文授权协议与 SHA-256 校验值）。售后包含发货后 7 天内文字答疑及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。</div>
           </div>
         </div>
       </div>
@@ -839,6 +1041,8 @@
     <div class="wrap footer-in">
       <span class="mono">© 2026 SecsGemKit 2.0.0 · Built by Li Xuanye</span>
       <div class="footer-links">
+        <span class="footer-oa" data-i18n="foot.oa">公众号：半导体自动化笔记</span>
+        <a href="#fulfillment" data-i18n="foot.fulfillment">支付与发货</a>
         <a href="../index.html" data-cfg="authorHome" data-i18n="foot.home">作者主页与简历</a>
         <a href="https://github.com/lixuanye123/SecsGemKit" data-cfg="repoLink" target="_blank" rel="noopener noreferrer" data-i18n="foot.repo">GitHub 仓库</a>
         <a href="https://github.com/lixuanye123/SecsGemKit/issues" data-cfg="issuesLink" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
@@ -884,11 +1088,23 @@
 
       <div class="plan-context" id="cm-context" hidden></div>
 
+      <!-- Quick-Copy Standard Order Template -->
+      <div class="order-tpl-box">
+        <div class="order-tpl-head">
+          <span class="contact-label" data-i18n="cm.tplLbl">ORDER TEMPLATE · 标准咨询 / 下单信息模板</span>
+          <button type="button" class="copy-btn" id="cm-copy-tpl">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="cm.copyTpl">一键复制模板</span>
+          </button>
+        </div>
+        <pre class="order-tpl-pre" id="cm-tpl-text"></pre>
+      </div>
+
       <div class="contact-list">
         <!-- WeChat Row -->
         <div class="contact-row">
           <div class="contact-meta">
-            <span class="contact-label" data-i18n="cm.wechatLbl">WECHAT · 微信直连</span>
+            <span class="contact-label" data-i18n="cm.wechatLbl">WECHAT · 微信直连（首选）</span>
             <span class="contact-val" id="cm-wechat-val"></span>
             <span class="contact-hint" id="cm-wechat-hint"></span>
           </div>
@@ -898,33 +1114,47 @@
           </button>
         </div>
 
+        <!-- Xianyu Row -->
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span class="contact-label" data-i18n="cm.xianyuLbl">XIANYU · 闲鱼平台担保交易</span>
+            <span class="contact-hint" id="cm-xianyu-hint"></span>
+          </div>
+          <a class="btn btn-primary btn-sm" id="cm-xianyu-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span id="cm-xianyu-btn-txt" data-i18n="cm.xianyuBtn">闲鱼担保拍单</span>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+
         <!-- Email Row -->
         <div class="contact-row">
           <div class="contact-meta">
-            <span class="contact-label" data-i18n="cm.emailLbl">EMAIL · 企业采购 / 开票 / Spec 发送</span>
+            <span class="contact-label" data-i18n="cm.emailLbl">EMAIL · 收货邮箱 / 开票 / Spec 发送</span>
             <span class="contact-val" id="cm-email-val"></span>
+            <span class="contact-hint" id="cm-email-hint"></span>
           </div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-email">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-i18n="cm.copy">一键复制</span>
             </button>
-            <a class="btn btn-secondary btn-sm" id="cm-mailto" href="mailto:1224846840@qq.com">
+            <a class="btn btn-secondary btn-sm" id="cm-mailto" href="mailto:1224846840@qq.com" aria-label="Send email">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </a>
           </div>
         </div>
 
-        <!-- Xianyu Row -->
-        <div class="contact-row">
+        <!-- WeChat Official Account Row -->
+        <div class="contact-row" id="cm-oa-row">
           <div class="contact-meta">
-            <span class="contact-label" data-i18n="cm.xianyuLbl">XIANYU · 闲鱼担保交易</span>
-            <span class="contact-hint" id="cm-xianyu-hint"></span>
+            <span class="contact-label" data-i18n="cm.oaLbl">WECHAT OFFICIAL ACCOUNT · 微信公众号</span>
+            <span class="contact-val" id="cm-oa-val">半导体自动化笔记</span>
+            <span class="contact-hint" data-i18n="cm.oaHint">微信搜索关注，回复 FAT 领免装 28 步预检工具 / 查看排障实战更新</span>
           </div>
-          <a class="btn btn-secondary btn-sm" id="cm-xianyu-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-            <span data-i18n="cm.xianyuBtn">前往闲鱼</span>
-            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-copy-oa">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="cm.copy">一键复制</span>
+          </button>
         </div>
 
         <!-- Trial Mirrors & GitHub Issues Row -->
@@ -943,7 +1173,7 @@
       </div>
 
       <p class="contact-note" data-i18n="cm.note">
-        合规声明：所有商业发行包均签署正式中英文《商业源码集成授权协议》，附专属 LicenseId 与 SHA-256 校验值；源码属可复制数字商品，请务必先跑通免费 Trial 评估版并确认需求。
+        发货与合规声明：确认授权抬头并付款后 2 小时内发货（工作日白天最晚当晚 22:00 前 / 24h 内必达），通过收货邮箱 + 微信同步限时网盘双通道交付专属 ZIP、SHA-256 摘要与中英文授权协议；支持自然人税务代开电子普票。明文源码属可复制虚拟商品，请务必先跑通免费 Trial 评估版并确认需求。
       </p>
     </div>
   </div>

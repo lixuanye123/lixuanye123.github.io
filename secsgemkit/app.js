@@ -4,12 +4,18 @@
   var CFG = window.SECSGEMKIT_CONFIG || {
     trialDownloadUrl: "https://github.com/lixuanye123/SecsGemKit/releases/latest",
     wechatId: "",
+    wechatOfficialAccount: "半导体自动化笔记",
     xianyuUrl: "",
+    xianyuCoreUrl: "",
+    xianyuTroubleshootUrl: "",
     githubIssuesUrl: "https://github.com/lixuanye123",
     contactEmail: "1224846840@qq.com",
+    contactEmailEn: "lixuanye777@gmail.com",
     authorHomeUrl: "../index.html",
     wechatRemarkCn: "添加请备注：SecsGemKit + 机型/框架（如 net48 / net8）",
     wechatRemarkEn: "Please include note: SecsGemKit + target framework (net48 / net8 / net10)",
+    deliverySlaCn: "确认抬头并付款后 2 小时内发货（工作日白天最晚当晚 22:00 前 / 24h 内必达）",
+    deliverySlaEn: "Delivered within 2 hours after licensee confirmation & payment (same-day by 22:00 CST / within 24h guaranteed)",
   };
 
   /* ==================== Bilingual Text Dictionary ==================== */
@@ -21,6 +27,7 @@
       "nav.demo": "实测验证",
       "nav.pricing": "版本定价",
       "nav.services": "联调服务",
+      "nav.fulfillment": "支付与发货",
       "nav.faq": "常见问题",
       "nav.cta": "免费下载评估版",
 
@@ -34,11 +41,12 @@
       "hero.mBaiduCode": "提取码 drxc",
       "hero.trust1": "全源码明文交付 · 零混淆无加密狗",
       "hero.trust2": "无单机台 Runtime 抽成 · 支持多机型复用",
-      "hero.trust3": "可配合企业报销开票与商业授权协议",
+      "hero.trust3": "闲鱼担保 / 自然人代开电子普票 · 2 小时内发货",
 
       "m.m1": "第三方 SECS 依赖（Native 零反射）",
       "m.m2": "net48 · netstandard2.0 · net8 · net10",
       "m.m3": "双运行时单测（net48 96 + net10 111）",
+      "m.m4Val": "15/15 + 反向",
       "m.m4": "Python secsgem v0.3.0 双向实测互通",
       "m.m5": "P50 往返时延 · 100% Spool 补发",
 
@@ -81,7 +89,7 @@
       "cmp.r1d": "采购成本与授权风险",
       "cmp.r1a": "数千至数万美元起，常按机台收 Runtime License，存在出口管制与续费涨价风险",
       "cmp.r1b": "看似便宜，但来源不明存在版权与合规隐患，无法签正规授权或报销",
-      "cmp.r1c": "¥599–¥1,499 一次性源码买断，无单机台抽成，签规范中英文商业授权，可配合报销开票",
+      "cmp.r1c": "¥599–¥1,499 一次性源码买断，无单机台抽成，支持闲鱼担保、自然人代开电子普票与正式中英文授权协议",
       "cmp.r2d": ".NET 4.8 老工控机兼容",
       "cmp.r2a": "部分依赖旧版 COM / C++ 桥接或加密狗驱动，跨 .NET 8/10 迁移成本高",
       "cmp.r2b": "大多直接套壳 Secs4Net，不支持 .NET Framework 4.8，老机台被迫升级系统",
@@ -173,25 +181,77 @@
       "pc.cta": "咨询 / 拍下 ¥249 源码精讲版",
       "price.policy": "升级政策：2.0.x 协议缺陷修复永久免费 · 2.x 功能更新 6 个月内免费 · 个人源码精讲版 / 标准版后续均支持按差价平滑升级商业全量版",
 
-      "svc.title": "企业级联调与交钥匙增值服务",
-      "svc.sub": "除了标准化源码授权，如果你正面临紧迫的晶圆厂进厂验收（FAT）窗口或人手紧张，可直接委托工程师深度陪跑交付。",
-      "svc.s1t": "远程 FAT 验收陪跑 / Spec 评审 / 联调排障",
+      "svc.title": "单点排障、远程 FAT 陪跑与交钥匙服务",
+      "svc.sub": "除了标准化源码授权，无论你是现场卡在某条 S/F 报文急需救火，还是面临紧迫的晶圆厂进厂验收窗口，均可按需选择独立技术服务。",
+      "svc.s0t": "单点远程联调排错（按次救火）",
+      "svc.s0p": "¥99 / 次",
+      "svc.s0d": "单次 ≤ 30 分钟远程或 SML 抓包排查：快速定位 1 个明确卡点（如 T3 超时、S9F1/F7、S2F33/35 拒码、控制态异常或 .NET 4.8 引用报错）并给出可落地修复方案。",
+      "svc.cta0Buy": "闲鱼直拍 ¥99",
+      "svc.cta0": "咨询排错",
+      "svc.s1t": "远程 FAT 验收陪跑 / Spec 评审",
       "svc.s1p": "¥1,500 起",
-      "svc.s1d": "针对已采购源码或现有 C# 机台：逐项评审晶圆厂 SECS/GEM Spec 差异、梳理 VID/CEID/ALID 字典、解析现场 SML 抓包定位联调卡点，协助团队快速通过设备 FAT 验收。",
+      "svc.s1d": "针对已采购源码或现有 C# 机台（限 15 小时 / 5 工作日）：逐项评审晶圆厂 Spec 差异、梳理 VID/CEID/ALID 字典、解析现场 SML 抓包并远程配合厂方 EAP 完成协议层 FAT 签核。",
       "svc.cta": "预约技术评估",
       "svc.s2t": "单机型交钥匙 SECS/GEM 定制接入",
       "svc.s2p": "¥5,000 起",
-      "svc.s2d": "基于 SecsGemKit 2.0 为单一设备机型提供端到端定制集成：包含目标厂 CSV 数据字典定制、PLC 通讯桥接适配（S7 / ADS / Modbus）、状态机业务联调与全套验收测试交付。",
+      "svc.s2d": "含专业源码版 + 厂方 CSV 字典定制 + PLC 桥接适配（S7 / ADS / Modbus）+ 本机 20/28 步达标 + 远程跟进至协议层 FAT 通过。支持 30% / 40% / 30% 里程碑分期付款。",
       "svc.cta2": "沟通机型需求",
       "trust.t1": "支持先下 Trial 实测验证",
-      "trust.t2": "支持配合企业报销开票",
-      "trust.t3": "签规范商业授权协议",
+      "trust.t2": "支持自然人税务代开电子普票",
+      "trust.t3": "签规范中英文商业授权协议",
+      "trust.t4": "闲鱼担保 · 交钥匙 3-4-3 分期",
+
+      "ful.kicker": "PAYMENT & FULFILLMENT",
+      "ful.title": "透明结算方式、标准发货流程与交付物清单",
+      "ful.sub": "拒绝模糊口头承诺——把支付通道、开票口径、发货时效与解压后能收到的每一份源码文件提前写明，先验货再确认收货。",
+      "pay.c1Tag": "ESCROW · 平台担保",
+      "pay.c1Title": "闲鱼担保交易（首选）",
+      "pay.c1Desc": "个人工程师与研发团队最省心的方式。商业源码全量版（¥599/¥999/¥1,499）与 ¥99 单点排错均支持闲鱼平台拍单，资金由平台托管；收到专属压缩包、本机解压跑通单测无误后再确认收货。",
+      "pay.c1Btn1": "商业源码闲鱼直达",
+      "pay.c1Btn2": "¥99 排错直达",
+      "pay.c2Tag": "DIRECT · 确认抬头直付",
+      "pay.c2Title": "微信 / 支付宝直付",
+      "pay.c2Desc": "适合 ¥249 个人核心源码精讲版、老客户补差价跨版升级或加急当日拿包。添加微信 ouoKami_Sama 或发送邮件核对版本与授权抬头后获取收款码，到账后立即按单构建专属发行包。",
+      "pay.c2Btn": "复制下单模板 / 加微信",
+      "pay.c3Tag": "INVOICE & 3-4-3",
+      "pay.c3Title": "企业报销开票 & 定制分期",
+      "pay.c3Desc": "务实合规：支持配合研发报销提供税务局自然人代开增值税电子普通发票（及报销凭据）+ 正式中英文授权协议；大额定制可协商对公。交钥匙项目按 30% 启动 / 40% 本机 28 步达标 / 30% 过厂尾款分期。",
+      "pay.m1": "30% 冻结 Spec",
+      "pay.m2": "40% 28 步达标",
+      "pay.m3": "30% 过厂尾款",
+
+      "flow.s1t": "免费 Trial 先测后买",
+      "flow.s1d": "解压免装 win-x64 评估包，15 秒验证本机 20/28 步预检或连机安全只读体检，确认框架匹配。",
+      "flow.s2t": "发抬头确认规格",
+      "flow.s2d": "微信或邮件发送「版本 + 授权抬头（个人/公司）+ 收货邮箱 + 是否开票」，1 分钟确认口径。",
+      "flow.s3t": "付款按单实时打包",
+      "flow.s3d": "付款后运行构建脚本写入专属 LicenseId 与中英文授权协议，同步生成不可篡改 SHA-256 校验摘要。",
+      "flow.s4t": "双通道送达与验包",
+      "flow.s4d": "发至收货邮箱并微信同步限时网盘；您本地核验 SHA-256 与单测全绿后确认收货，开启 7 天答疑。",
+      "sla.time": "<strong>发货时效：</strong>确认抬头并付款后 <strong>2 小时内发货</strong>（工作日白天最晚当晚 <strong>22:00 前</strong>，24h 内必达）",
+      "sla.channel": "<strong>交付通道：</strong><strong>收货邮箱附件 / 直链 + 微信同步限时网盘</strong>（双保险防企业邮箱拦截，永久留存校验摘要）",
+
+      "pkg.tComm": "商业源码全量包（Native / Dual / Secs4Net）",
+      "pkg.tCore": "¥249 核心源码精讲包（CoreSource）",
+      "pkg.footNote": "每单物理隔离构建，无任何加密狗、联网激活或代码混淆",
+      "ver.pill": "ACCEPTANCE CHECKLIST",
+      "ver.title": "收货 3 步验包清单与售后保障",
+      "ver.v1t": "核验 SHA-256 防篡改摘要",
+      "ver.v1d": "使用 PowerShell 执行 <code>Get-FileHash *.zip -Algorithm SHA256</code>，与随附 <code>.sha256</code> 文件完全一致。",
+      "ver.v2t": "核对专属授权抬头与编号",
+      "ver.v2d": "打开根目录 <code>LICENSE.zh-CN.txt</code> 与 <code>LICENSE.txt</code>，核对被授权方（Licensee）与专属 <code>LicenseId</code>。",
+      "ver.v3t": "一键编译跑通全量测试与演示",
+      "ver.v3d": "执行 <code>dotnet test -c Release</code>（商业版 207/207 · 核心版 156/156 全绿）并运行演示程序确认无误后在闲鱼确认收货。",
+      "ver.w1": "<strong>售后与更新：</strong>发货后 7 天内文字启动答疑（跑通 Demo + 三层架构接入）；<code>2.0.x</code> 协议缺陷永久免费修复；<code>2.x</code> 功能更新 6 个月免费；核心版 / 标准版均支持补差价升级。",
+      "ver.w2": "<strong>数字商品提示：</strong>全明文 C# 源码属可复制虚拟商品，一经发出不支持无理由退换；请务必先跑通免费 Trial 评估包并确认框架需求。",
+      "ver.ctaContact": "查看联系方式 / 复制下单模板",
+      "ver.ctaTrial": "先下免费 Trial 验货",
 
       "faq.kicker": "FREQUENTLY ASKED QUESTIONS",
       "faq.title": "工程选型与企业采购常见问题",
       "faq.sub": "整理了设备研发团队、自动化主管与采购在正式下单前最关心的 6 个核心问题。",
       "faq.q1": "老产线工控机只有 Windows 7 / 10 自带的 .NET Framework 4.8，能直接用吗？",
-      "faq.a1": "完全可以。专业版（Native）与旗舰版（Dual）内置 100% 自研零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生编译输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境跑通 94/94 项单测及 Net48QuickStart 示例，老 WinForms/WPF 工控机无需安装 .NET 8/10 运行时即可直接嵌入。",
+      "faq.a1": "完全可以。专业版（Native）与旗舰版（Dual）内置 100% 自研零第三方 SECS 依赖的 Secs.Hsms 引擎，5 大核心库原生编译输出 net48 与 netstandard2.0 目标，并在真实 .NET Framework 4.8 环境跑通 96/96 项全量单测（双运行时合计 207/207）及 Net48QuickStart 示例，老 WinForms/WPF 工控机无需安装 .NET 8/10 运行时即可直接嵌入。",
       "faq.q2": "SecsGemKit 2.0 和开源 Secs4Net 有什么区别？该如何选版本？",
       "faq.a2": "开源 Secs4Net 仅提供底层 HSMS 传输与编解码（且不支持 .NET 4.8），不包含 E30/E41 状态机、远程命令门控、CSV 字典、断线 Spool、Recipe 与 GEM300 协议逻辑。SecsGemKit 2.0 完整封装了上述业务协议层，并在 Native 版中以自研零依赖引擎彻底替代 Secs4Net：仅用 .NET 8/10 试水可选标准版；需支持 .NET 4.8 或追求 0 第三方 SECS DLL 选专业版（Native）；希望双引擎对照切换选旗舰版（Dual）。",
       "faq.q3": "是否支持对接西门子 S7、倍福 TwinCAT ADS 等常见产线 PLC？",
@@ -199,14 +259,16 @@
       "faq.q4": "授权范围是什么？买一次可以复用在公司的多个设备机型上吗？",
       "faq.a4": "可以。商业源码集成授权允许被授权主体（个人开发者或企业主体）阅读、修改并将 SecsGemKit 集成到自有设备软件及旗下多个不同机型中随设备出货，无任何单机台 Runtime 抽成；仅禁止将 SecsGemKit 作为独立 SECS/GEM SDK 或源码包进行二次转售、分发或公开开源。",
       "faq.q5": "公司走研发报销或对公流程，可以开票并签正规授权协议吗？",
-      "faq.a5": "支持。每份商业发行包均按买家主体生成专属 LicenseId、SHA-256 校验文件及规范的中英文《商业源码集成授权协议》，同时支持配合企业研发报销开具对应票据。建议先下载免费 Trial 评估版在团队本机跑通验收闭环，再提交内部采购审批。",
+      "faq.a5": "支持。每份商业发行包均按买家主体生成专属 LicenseId、SHA-256 校验文件及规范的中英文《商业源码集成授权协议》，并支持配合企业研发报销提供税务局自然人代开增值税电子普通发票与报销凭据（大额交钥匙定制可协商对公渠道）。建议先下载免费 Trial 评估版在团队本机跑通验收闭环，再提交内部采购审批。",
       "faq.q6": "购买后怎么发货？包含哪些售后服务与版本更新权益？",
-      "faq.a6": "确认版本与授权抬头后，当天打包交付专属加密校验压缩包（含全量源码、Demo、207 项测试、双向互通与压测工具及中文开发/验收手册）。售后包含发货后 7 天内文字答疑（协助跑通 Demo 与三层架构接入）及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。",
+      "faq.a6": "确认版本与授权抬头并付款后 2 小时内按单打包发货（工作日白天最晚当晚 22:00 前，24 小时内必达），经「收货邮箱 + 微信同步限时网盘」双通道交付专属校验压缩包（含全量源码、Demo、207 项测试、双向互通与压测工具、中英文授权协议与 SHA-256 校验值）。售后包含发货后 7 天内文字答疑及固定范围内可复现协议缺陷修复；2.0.x 缺陷修复永久免费，2.x 功能增强 6 个月内免费获取。",
 
       "cta.title": "15 秒跑通 20/28 步全量预检，用 HTML + 8 表 Spec Excel 说话",
       "cta.sub": "无需注册、免装 .NET 10——立即通过夸克/百度/GitHub 下载免费评估版实测，或直接联系作者确认机台框架与 Spec 细节。",
       "cta.btn1": "下载免费 Trial 评估版",
       "cta.btn2": "联系购买 / 咨询联调",
+      "foot.oa": "公众号：半导体自动化笔记",
+      "foot.fulfillment": "支付与发货",
       "foot.home": "作者主页与简历",
       "foot.repo": "GitHub 仓库",
       "foot.contact": "商务与技术联系",
@@ -214,19 +276,29 @@
       "lb.prev": "上一张",
       "lb.next": "下一张",
       "cm.title": "获取 SecsGemKit 2.0 / 预约技术咨询",
-      "cm.sub": "支持先下载 Trial 实机验证，确认目标框架与需求后再拍单或走对公采购。",
-      "cm.wechatLbl": "WECHAT · 微信直连",
-      "cm.emailLbl": "EMAIL · 企业采购 / 开票 / Spec 发送",
-      "cm.xianyuLbl": "XIANYU · 闲鱼担保交易",
+      "cm.sub": "支持先下载 Trial 实机验证；复制下方下单模板发给作者，1 分钟确认抬头与支付方式。",
+      "cm.tplLbl": "ORDER TEMPLATE · 标准咨询 / 下单信息模板",
+      "cm.copyTpl": "一键复制模板",
+      "cm.wechatLbl": "WECHAT · 微信直连（首选）",
+      "cm.emailLbl": "EMAIL · 收货邮箱 / 开票 / Spec 发送",
+      "cm.emailHintZh": "海外联络备用邮箱：lixuanye777@gmail.com（支持发送厂方 Spec 与采购咨询）",
+      "cm.emailHintEn": "China / Backup email: 1224846840@qq.com",
+      "cm.xianyuLbl": "XIANYU · 闲鱼平台担保交易",
+      "cm.oaLbl": "WECHAT OFFICIAL ACCOUNT · 微信公众号",
+      "cm.oaHint": "微信搜索关注，回复 FAT 领免装 28 步预检工具 / 查看排障实战更新",
       "cm.copy": "一键复制",
-      "cm.xianyuBtn": "前往闲鱼",
+      "cm.xianyuBtn": "闲鱼担保拍单",
+      "cm.xianyuBtnSvc0": "闲鱼直拍 ¥99",
       "cm.ghHint": "免装 win-x64 评估包（夸克免码 / 百度 drxc / GitHub），或提交协议技术问题",
       "cm.trialBtn": "夸克直下",
       "cm.baiduBtn": "百度(drxc)",
-      "cm.note": "合规声明：所有商业发行包均签署正式中英文《商业源码集成授权协议》，附专属 LicenseId 与 SHA-256 校验值；源码属可复制数字商品，请务必先跑通免费 Trial 评估版并确认需求。",
+      "cm.note": "发货与合规声明：确认授权抬头并付款后 2 小时内发货（工作日白天最晚当晚 22:00 前 / 24h 内必达），通过收货邮箱 + 微信同步限时网盘双通道交付专属 ZIP、SHA-256 摘要与中英文授权协议；支持自然人税务代开电子普票。明文源码属可复制虚拟商品，请务必先跑通免费 Trial 评估版并确认需求。",
       "cm.wechatEmptyVal": "暂请优先通过下方邮箱联系",
       "cm.wechatEmptyHint": "也可在邮件中留下微信号，作者将在工作日内主动添加对接",
-      "cm.xianyuReady": "个人或小团队可直接通过闲鱼拍下对应规格，按单打包发货",
+      "cm.xianyuReady": "支持闲鱼平台拍下对应商业源码规格（平台担保托管，验包跑通单测再确认收货）",
+      "cm.xianyuSvc0Ready": "单次 ≤ 30 分钟 SML/日志远程排障支持闲鱼直拍 ¥99（原价 ¥199），拍后约时间排查",
+      "cm.xianyuCoreWait": "¥249 个人核心源码精讲版请先加微信 ouoKami_Sama 或发邮件确认学习许可后直付/获取专属拍单链接",
+      "cm.xianyuSvcWait": "定制与陪跑项目请先通过微信或邮件发送厂方 Spec 评估工时与报价，支持分期里程碑结算",
       "cm.xianyuEmpty": "暂未配置直链，微信或邮件联系即可获取最新闲鱼拍单口令",
       "toast.copied": "已复制到剪贴板",
       "toast.copyFail": "复制失败，请手动选中复制",
@@ -235,8 +307,9 @@
       "ctx.p1": "标准源码版 · Secs4Net（¥599 试水价 / .NET 8~10）",
       "ctx.p2": "专业源码版 · Native 纯自研（¥999 早鸟价 / .NET 4.8~10）",
       "ctx.p3": "双引擎旗舰源码版 · Dual（¥1,499 / Native + Secs4Net）",
+      "ctx.svc0": "单点远程联调排错（¥99 / 次 · ≤30 分钟 · 闲鱼直拍）",
       "ctx.svc1": "远程 FAT 验收陪跑 / Spec 评审 / 联调排障（¥1,500 起）",
-      "ctx.svc2": "单机型交钥匙 SECS/GEM 定制接入（¥5,000 起）",
+      "ctx.svc2": "单机型交钥匙 SECS/GEM 定制接入（¥5,000 起 · 3-4-3 里程碑分期）",
     },
 
     en: {
@@ -246,6 +319,7 @@
       "nav.demo": "Live Proof",
       "nav.pricing": "Pricing",
       "nav.services": "Engineering",
+      "nav.fulfillment": "Delivery",
       "nav.faq": "FAQ",
       "nav.cta": "Free Trial",
 
@@ -259,11 +333,12 @@
       "hero.mBaiduCode": "code: drxc",
       "hero.trust1": "Full Readable C# Source · Zero Obfuscation or Dongles",
       "hero.trust2": "Zero Per-Tool Runtime Royalties · Multi-Model Reuse",
-      "hero.trust3": "Commercial License Agreement & Corporate Invoice Support",
+      "hero.trust3": "Xianyu Escrow / Tax Invoice Support · 2h Same-Day Delivery",
 
       "m.m1": "Third-Party SECS DLLs (Pure Native, Zero Reflection)",
       "m.m2": "net48 · netstandard2.0 · net8.0 · net10.0 Targets",
       "m.m3": "Dual-Runtime Unit Tests Passing (net48 96 + net10 111)",
+      "m.m4Val": "15/15 + Rev",
       "m.m4": "Bidirectional Python secsgem v0.3.0 Interop Verified",
       "m.m5": "P50 Loopback Latency · 100% Spool Recovery",
 
@@ -306,7 +381,7 @@
       "cmp.r1d": "Cost & Licensing Risk",
       "cmp.r1a": "Thousands to tens of thousands USD, per-tool runtime fees, export-control & renewal risk",
       "cmp.r1b": "Unclear provenance & IP liability; impossible to pass corporate legal audit or reimbursement",
-      "cmp.r1c": "One-time source buyout (¥599–¥1,499), zero per-tool royalties, formal bilingual license & invoice support",
+      "cmp.r1c": "One-time source buyout (¥599–¥1,499), zero per-tool royalties, escrow/tax-invoice support & formal bilingual license",
       "cmp.r2d": ".NET 4.8 Legacy IPCs",
       "cmp.r2a": "Often tied to legacy COM/C++ bridges or hardware dongles; costly migration to .NET 8/10",
       "cmp.r2b": "Typically wraps Secs4Net only—no .NET Framework 4.8 support, forcing OS/runtime upgrades",
@@ -398,25 +473,77 @@
       "pc.cta": "Inquire / Buy ¥249 Core Study",
       "price.policy": "Update Policy: Lifetime free 2.0.x bug fixes · 6 months free 2.x updates · Core Study & Standard editions can upgrade to Pro/Dual anytime by paying the difference",
 
-      "svc.title": "Enterprise FAT Coaching & Turnkey Integration",
-      "svc.sub": "Facing a tight wafer-fab FAT window or short on SECS/GEM specialists? Engage the author directly for hands-on engineering delivery.",
-      "svc.s1t": "Remote FAT Coaching / Spec Review / SML Troubleshooting",
+      "svc.title": "Focused Debug, Remote FAT Coaching & Turnkey Delivery",
+      "svc.sub": "Need quick diagnosis on one stubborn S/F error or full hands-on delivery before a tight Fab FAT deadline? Choose the exact level of engineering support.",
+      "svc.s0t": "Single-Issue Remote SML Troubleshooting",
+      "svc.s0p": "¥99 / session",
+      "svc.s0d": "Up to 30-min focused remote or SML log diagnosis for one concrete blocker (T3 timeout, S9F1/F7, S2F33/35 reject codes, control-state gating, or .NET 4.8 build issues) with actionable fixes.",
+      "svc.cta0Buy": "Xianyu ¥99",
+      "svc.cta0": "Book Debug",
+      "svc.s1t": "Remote FAT Coaching & Spec Review",
       "svc.s1p": "From ¥1,500",
-      "svc.s1d": "Line-by-line review of your customer Fab SECS/GEM spec, VID/CEID/ALID alignment, and live SML packet diagnosis to unblock factory acceptance tests rapidly.",
+      "svc.s1d": "Up to 15 hours / 5 business days: line-by-line Fab SECS/GEM spec alignment, VID/CEID/ALID dictionary check, live SML packet diagnosis, and remote support through protocol FAT sign-off.",
       "svc.cta": "Book Technical Review",
       "svc.s2t": "Single-Model Turnkey SECS/GEM Integration",
       "svc.s2p": "From ¥5,000",
-      "svc.s2d": "End-to-end custom integration on top of SecsGemKit 2.0 for one tool model: tailored CSV dictionary, PLC bridge wiring (S7 / ADS / Modbus), state-machine adaptation, and acceptance sign-off.",
+      "svc.s2d": "Includes Pro Native source + custom Fab CSV dictionary + PLC bridge wiring (S7 / ADS / Modbus) + 20/28-step Pre-FAT pass + remote support through Fab protocol FAT. 30/40/30 milestone billing.",
       "svc.cta2": "Discuss Tool Scope",
       "trust.t1": "Verify First with Free Trial",
-      "trust.t2": "Corporate Invoice & Reimbursement Ready",
+      "trust.t2": "Electronic Tax Invoice & Reimbursement Ready",
       "trust.t3": "Formal Bilingual Commercial License",
+      "trust.t4": "Escrow Checkout · 30/40/30 Turnkey Milestones",
+
+      "ful.kicker": "PAYMENT & FULFILLMENT",
+      "ful.title": "Transparent Payment, Standard Delivery Workflow & Archive Blueprint",
+      "ful.sub": "No vague promises—payment channels, invoicing scope, delivery SLA, and the exact files inside your verified archive are spelled out upfront.",
+      "pay.c1Tag": "ESCROW · PROTECTED",
+      "pay.c1Title": "Xianyu Escrow Checkout (China)",
+      "pay.c1Desc": "Preferred for China-based engineers and teams. Commercial source editions (¥599/¥999/¥1,499) and ¥99 remote debugging support escrow checkout—confirm receipt only after extracting and passing unit tests locally.",
+      "pay.c1Btn1": "Commercial Editions",
+      "pay.c1Btn2": "¥99 Debug",
+      "pay.c2Tag": "DIRECT · FAST BUILD",
+      "pay.c2Title": "WeChat / Alipay / Email Direct",
+      "pay.c2Desc": "Ideal for the ¥249 Core Study edition, upgrade-by-difference orders, urgent same-day delivery, or international email orders (lixuanye777@gmail.com). Confirm edition & Licensee first; archive builds right after settlement.",
+      "pay.c2Btn": "Copy Order Template / Contact",
+      "pay.c3Tag": "INVOICE & 30/40/30",
+      "pay.c3Title": "Tax Invoice & Turnkey Milestones",
+      "pay.c3Desc": "Practical reimbursement support: China tax-bureau individual electronic general VAT invoice + formal bilingual Commercial License Agreement (corporate bank settlement negotiable for large turnkey scopes). Turnkey bills 30% / 40% / 30%.",
+      "pay.m1": "30% Spec Freeze",
+      "pay.m2": "40% 28-Step Pass",
+      "pay.m3": "30% FAT Sign-Off",
+
+      "flow.s1t": "Verify Locally with Trial",
+      "flow.s1d": "Run the self-contained win-x64 Trial to verify 20/28-step Pre-FAT or Safe Read-Only inspection on your own machine.",
+      "flow.s2t": "Confirm Edition & Licensee",
+      "flow.s2d": "Send edition, Licensee name (individual/company), delivery email, and invoice needs via email or WeChat (1-click template).",
+      "flow.s3t": "Per-Order Archive Build",
+      "flow.s3d": "After payment, we run the release script to stamp your unique LicenseId, bilingual license files, and SHA-256 checksum.",
+      "flow.s4t": "Dual-Channel Delivery & Test",
+      "flow.s4d": "Sent via delivery email + private drive link; verify SHA-256 and dotnet test pass locally, then start 7-day onboarding Q&A.",
+      "sla.time": "<strong>Delivery SLA:</strong> Built & delivered within <strong>2 hours</strong> after Licensee confirmation & payment (same-day by <strong>22:00 CST</strong> / within 24h guaranteed)",
+      "sla.channel": "<strong>Delivery Channels:</strong> <strong>Email attachment/direct link + time-limited cloud link via WeChat</strong> (dual fallback against corporate mail filters)",
+
+      "pkg.tComm": "Commercial Source Archive (Native / Dual / Secs4Net)",
+      "pkg.tCore": "¥249 Core Study Archive (CoreSource)",
+      "pkg.footNote": "Physically isolated per-order build—zero dongles, activation servers, or obfuscation",
+      "ver.pill": "ACCEPTANCE CHECKLIST",
+      "ver.title": "3-Step Package Verification & Support Scope",
+      "ver.v1t": "Verify SHA-256 Integrity Digest",
+      "ver.v1d": "Run <code>Get-FileHash *.zip -Algorithm SHA256</code> in PowerShell and confirm an exact match against the companion <code>.sha256</code> file.",
+      "ver.v2t": "Check Licensee Name & LicenseId",
+      "ver.v2d": "Inspect <code>LICENSE.txt</code> and <code>LICENSE.zh-CN.txt</code> at archive root to verify your licensed entity and unique <code>LicenseId</code>.",
+      "ver.v3t": "Build & Run Full Automated Tests",
+      "ver.v3d": "Run <code>dotnet test -c Release</code> (207/207 commercial · 156/156 core passing) and launch the demo suite before confirming receipt.",
+      "ver.w1": "<strong>Support & Updates:</strong> 7-day written onboarding Q&A, lifetime free <code>2.0.x</code> protocol bug fixes, 6 months free <code>2.x</code> feature updates, and full-credit upgrade-by-difference.",
+      "ver.w2": "<strong>Digital Goods Notice:</strong> Readable C# source archives are non-refundable once delivered; please validate your runtime with the free Trial before purchasing.",
+      "ver.ctaContact": "Open Contact / Copy Order Template",
+      "ver.ctaTrial": "Download Free Trial First",
 
       "faq.kicker": "FREQUENTLY ASKED QUESTIONS",
       "faq.title": "Engineering & Procurement FAQ",
       "faq.sub": "Straightforward answers to the 6 questions equipment engineers and procurement leads ask most before ordering.",
       "faq.q1": "Can legacy Windows 7 / 10 IPCs running only .NET Framework 4.8 use SecsGemKit 2.0 directly?",
-      "faq.a1": "Yes. Both Pro (Native) and Flagship (Dual) ship with our pure C# Secs.Hsms engine with zero external SECS DLLs. All 5 core libraries compile natively to net48 and netstandard2.0 and pass 94/94 real .NET Framework 4.8 unit tests plus Net48QuickStart—no .NET 8/10 runtime installation required on legacy IPCs.",
+      "faq.a1": "Yes. Both Pro (Native) and Flagship (Dual) ship with our pure C# Secs.Hsms engine with zero external SECS DLLs. All 5 core libraries compile natively to net48 and netstandard2.0 and pass 96/96 real .NET Framework 4.8 unit tests (207/207 dual-runtime total) plus Net48QuickStart—no .NET 8/10 runtime installation required on legacy IPCs.",
       "faq.q2": "How does SecsGemKit 2.0 differ from open-source Secs4Net, and which edition should we choose?",
       "faq.a2": "Secs4Net only handles low-level HSMS transport/encoding (and does not support .NET Framework 4.8). It lacks GEM E30/E41 state machines, command gating, CSV dictionaries, disk spooling, recipes, and GEM300 logic. SecsGemKit 2.0 delivers the full equipment protocol stack—choose Standard for modern .NET 8/10 pilots, Pro Native for .NET 4.8 & zero external SECS DLLs, or Dual to benchmark both engines side by side.",
       "faq.q3": "Does it support Siemens S7 and Beckhoff TwinCAT ADS PLC integration?",
@@ -424,14 +551,16 @@
       "faq.q4": "What does the commercial license cover? Can we reuse one license across multiple tool models?",
       "faq.a4": "Yes. One commercial source license permits the licensed entity to read, modify, and embed SecsGemKit into its own equipment software across multiple tool models shipped to end customers with zero per-tool runtime fees. Reselling, redistributing, or open-sourcing SecsGemKit as a standalone SDK/source package is prohibited.",
       "faq.q5": "Can you support corporate procurement, invoicing, and formal license agreements?",
-      "faq.a5": "Yes. Each commercial package is generated with a unique LicenseId, SHA-256 checksum, and bilingual Commercial Source Integration License (LICENSE.txt / LICENSE.zh-CN.txt), with invoice support for corporate reimbursement. We encourage running the free Trial first before initiating internal PO approval.",
+      "faq.a5": "Yes. Each commercial package is generated with a unique LicenseId, SHA-256 checksum, and formal bilingual Commercial Source Integration License (LICENSE.txt / LICENSE.zh-CN.txt), with China tax-bureau individual electronic general VAT invoice & reimbursement receipt support (corporate settlement negotiable for large turnkey scopes). We encourage running the free Trial first.",
       "faq.q6": "How is the package delivered and what post-purchase support is included?",
-      "faq.a6": "Same-day delivery of your dedicated verified archive containing full source, dual WinForms + CLI demos, 207 unit tests, bidirectional secsgem interop & SoakRunner tools, and manuals. Includes 7 days of written onboarding Q&A, reproducible protocol bug fixes within scope, lifetime free 2.0.x bug-fix releases, and 6 months of free 2.x feature updates.",
+      "faq.a6": "Built and delivered within 2 hours after Licensee confirmation & payment (same-day by 22:00 CST / within 24h guaranteed) via dual delivery (email + time-limited cloud link). Includes full source, dual demos, 207 unit tests, bidirectional secsgem interop & SoakRunner tools, bilingual license & SHA-256 digest, 7-day written onboarding Q&A, lifetime free 2.0.x bug fixes, and 6 months of free 2.x feature updates.",
 
       "cta.title": "Run 20/28-Step Full Pre-FAT Locally in 15 Seconds",
       "cta.sub": "Zero registration, zero .NET install needed—grab the self-contained win-x64 Trial now or contact the author to review your runtime & Fab spec.",
       "cta.btn1": "Download Free Trial",
       "cta.btn2": "Contact / Purchase",
+      "foot.oa": "WeChat OA: 半导体自动化笔记",
+      "foot.fulfillment": "Delivery & Payment",
       "foot.home": "Author Home & Resume",
       "foot.repo": "GitHub Repo",
       "foot.contact": "Sales & Technical Contact",
@@ -439,19 +568,29 @@
       "lb.prev": "Previous",
       "lb.next": "Next",
       "cm.title": "Acquire SecsGemKit 2.0 / Technical Consultation",
-      "cm.sub": "Evaluate locally with the free Trial first, then contact us directly to confirm edition, invoicing, or FAT support.",
+      "cm.sub": "Evaluate locally with the free Trial first, then copy the order template below to confirm Licensee, edition, and delivery email.",
+      "cm.tplLbl": "ORDER TEMPLATE · STANDARD INQUIRY / LICENSE INFO",
+      "cm.copyTpl": "Copy Template",
       "cm.wechatLbl": "WECHAT · DIRECT MESSAGE",
-      "cm.emailLbl": "EMAIL · CORPORATE PO / INVOICE / SPEC REVIEW",
+      "cm.emailLbl": "EMAIL · DELIVERY / INVOICE / SPEC REVIEW (PREFERRED EN)",
+      "cm.emailHintZh": "海外联络备用邮箱：lixuanye777@gmail.com",
+      "cm.emailHintEn": "China / Backup email: 1224846840@qq.com (reply within 2h / same day)",
       "cm.xianyuLbl": "XIANYU · ESCROW CHECKOUT (CN)",
+      "cm.oaLbl": "WECHAT OFFICIAL ACCOUNT · TECHNICAL UPDATES",
+      "cm.oaHint": "Search in WeChat & reply FAT for the self-contained 28-step Pre-FAT bundle and troubleshooting guides",
       "cm.copy": "Copy",
-      "cm.xianyuBtn": "Open Xianyu",
+      "cm.xianyuBtn": "Open Xianyu Escrow",
+      "cm.xianyuBtnSvc0": "Xianyu ¥99 Debug",
       "cm.ghHint": "Download the self-contained win-x64 Trial (GitHub / CN mirrors) or open technical protocol issues",
       "cm.trialBtn": "Get Trial",
       "cm.baiduBtn": "Baidu (drxc)",
-      "cm.note": "License Notice: Every commercial archive includes a signed bilingual Commercial Source Integration License, unique LicenseId, and SHA-256 digest. Please validate your environment with the free Trial prior to purchase.",
+      "cm.note": "Delivery & Compliance Notice: Per-order archives ship within 2 hours after Licensee confirmation & payment (same-day by 22:00 CST / within 24h guaranteed) via email + private cloud link, with signed bilingual License, unique LicenseId, and SHA-256 digest. Source archives are non-refundable once delivered—please validate with the free Trial first.",
       "cm.wechatEmptyVal": "Please reach out via Email below first",
       "cm.wechatEmptyHint": "Share your WeChat ID or tool requirements via email for fast direct follow-up",
-      "cm.xianyuReady": "Self-service checkout via Xianyu escrow for individual engineers & small teams",
+      "cm.xianyuReady": "Self-service China escrow checkout for commercial source editions—confirm receipt after running tests locally",
+      "cm.xianyuSvc0Ready": "Direct ¥99 Xianyu escrow checkout for one focused ≤30-min SML/HSMS troubleshooting session",
+      "cm.xianyuCoreWait": "For the ¥249 Core Study edition, message WeChat ouoKami_Sama or email first to confirm personal study license & payment link",
+      "cm.xianyuSvcWait": "Please share your Fab Spec or tool requirements via Email or WeChat first for scope, quote & 30/40/30 milestone plan",
       "cm.xianyuEmpty": "Direct listing link not configured yet—contact via WeChat or Email for checkout link",
       "toast.copied": "Copied to clipboard",
       "toast.copyFail": "Copy failed—please copy manually",
@@ -460,8 +599,9 @@
       "ctx.p1": "Standard Source · Secs4Net (¥599 Intro / .NET 8–10)",
       "ctx.p2": "Pro Source · Pure Native (¥999 Early Bird / .NET 4.8–10)",
       "ctx.p3": "Dual-Engine Flagship · Dual (¥1,499 / Native + Secs4Net)",
+      "ctx.svc0": "Single-Issue Remote SML Troubleshooting (¥99 / session · ≤30 min)",
       "ctx.svc1": "Remote FAT Coaching / Spec Review / Troubleshooting (From ¥1,500)",
-      "ctx.svc2": "Single-Model Turnkey SECS/GEM Integration (From ¥5,000)",
+      "ctx.svc2": "Single-Model Turnkey SECS/GEM Integration (From ¥5,000 · 30/40/30 Milestones)",
     },
   };
 
@@ -587,11 +727,94 @@
     },
   };
 
+  /* ==================== Delivered Archive Trees ==================== */
+  var PKG_TREES = {
+    commercial: {
+      badge: "207 TESTS · FULL GEM300",
+      cmd: "dotnet test -c Release",
+      zh: [
+        "SecsGemKit-Native-2.0.0-SGK-PRO-001.zip           # 按单实时构建商业源码发行包",
+        "SecsGemKit-Native-2.0.0-SGK-PRO-001.zip.sha256    # 防篡改 SHA-256 校验摘要",
+        "└── SecsGemKit-Native-2.0.0-SGK-PRO-001/",
+        "    ├── LICENSE.zh-CN.txt · LICENSE.txt           # 含买家抬头 (Licensee) 与专属 LicenseId",
+        "    ├── README.md · CHANGELOG.md · DEPENDENCIES.md",
+        "    ├── SecsGem.sln · Directory.Build.props · start-demo.bat",
+        "    ├── src/                                      # 5 大核心库全量明文 C# 源码 (net48~net10)",
+        "    │   ├── Secs.Hsms/                            # 100% 自研零依赖 E5/E37 引擎",
+        "    │   ├── Secs.Gem/                             # E30 五态 / E41 / 文件 Spool / Recipe",
+        "    │   ├── Secs.Gem300/                          # 全量表驱动 E39 / E87 / E40 / E94 / E90",
+        "    │   ├── Secs.Equipment/                       # 极简三层业务接入与 CSV 热重载",
+        "    │   └── Secs.Equipment.Hosting/               # Generic Host DI 托管扩展",
+        "    ├── samples/                                  # EquipmentDemo + HostSimulator(28步/8表Excel) + PlcBridge + Net48QuickStart",
+        "    ├── tests/                                    # 207/207 双运行时单测 (net48 96 + net10 111)",
+        "    ├── tools/                                    # Python secsgem 双向互通脚本 + SoakRunner 压测",
+        "    ├── config/                                   # 通用 CSV 字典模板 (VID/CEID/ALID)",
+        "    └── docs/                                     # 中文开发手册、验收手册、能力声明与 SF 矩阵",
+      ].join("\n"),
+      en: [
+        "SecsGemKit-Native-2.0.0-SGK-PRO-001.zip           # Per-order commercial source archive",
+        "SecsGemKit-Native-2.0.0-SGK-PRO-001.zip.sha256    # Tamper-evident SHA-256 digest",
+        "└── SecsGemKit-Native-2.0.0-SGK-PRO-001/",
+        "    ├── LICENSE.txt · LICENSE.zh-CN.txt           # Stamped with Licensee & unique LicenseId",
+        "    ├── README.md · CHANGELOG.md · DEPENDENCIES.md",
+        "    ├── SecsGem.sln · Directory.Build.props · start-demo.bat",
+        "    ├── src/                                      # 5 core readable C# libraries (net48~net10)",
+        "    │   ├── Secs.Hsms/                            # Pure zero-dependency E5/E37 engine",
+        "    │   ├── Secs.Gem/                             # E30 5-state / E41 / FileSpool / Recipe",
+        "    │   ├── Secs.Gem300/                          # Table-driven E39 / E87 / E40 / E94 / E90",
+        "    │   ├── Secs.Equipment/                       # 3-layer adapter & CSV hot-reload",
+        "    │   └── Secs.Equipment.Hosting/               # Generic Host DI extensions",
+        "    ├── samples/                                  # EquipmentDemo + HostSimulator(28-step/8-sheet) + PlcBridge + Net48QuickStart",
+        "    ├── tests/                                    # 207/207 dual-runtime unit tests (net48 96 + net10 111)",
+        "    ├── tools/                                    # Bidirectional Python secsgem interop + SoakRunner",
+        "    ├── config/                                   # Reusable CSV dictionary templates",
+        "    └── docs/                                     # Integration/FAT manuals, GEM compliance & S/F matrix",
+      ].join("\n"),
+    },
+    core: {
+      badge: "156 TESTS · ¥249 STUDY",
+      cmd: "dotnet test SecsGemKit.CoreEdition.sln -c Release",
+      zh: [
+        "SecsGemKit-CoreSource-2.0.0.zip                   # ¥249 个人核心协议栈源码精讲包 (183 KB)",
+        "SecsGemKit-CoreSource-2.0.0.zip.sha256            # 防篡改 SHA-256 校验摘要",
+        "└── SecsGemKit-CoreSource-2.0.0/",
+        "    ├── LICENSE-PERSONAL-STUDY.zh-CN.txt          # 个人学习许可（升级商业版全额抵扣 ¥249）",
+        "    ├── README.txt · Directory.Build.props · .editorconfig",
+        "    ├── SecsGemKit.CoreEdition.sln                # 一键打开编译与全量测试解决方案",
+        "    ├── src/                                      # 零第三方 SECS 依赖核心三层源码 (net48~net10)",
+        "    │   ├── Secs.Hsms/                            # 完整 E5 15种格式编解码 + E37 状态机",
+        "    │   ├── Secs.Gem/                             # E30 五态 / E41 / 动态事件 / 文件 Spool",
+        "    │   └── Secs.Equipment/                       # 三层解耦接入层与事件/指令回调",
+        "    ├── samples/                                  # CoreQuickStart + Net48QuickStart 示例",
+        "    ├── templates/                                # 基础 CSV 字典配置模板",
+        "    ├── tests/                                    # 156/156 双运行时核心单测 (net48 78 + net10 78)",
+        "    └── docs/CORE_EDITION_GUIDE.md                # 《核心源码模块导读与架构拆解手册》",
+      ].join("\n"),
+      en: [
+        "SecsGemKit-CoreSource-2.0.0.zip                   # ¥249 Personal Core Source Study Archive (183 KB)",
+        "SecsGemKit-CoreSource-2.0.0.zip.sha256            # Tamper-evident SHA-256 digest",
+        "└── SecsGemKit-CoreSource-2.0.0/",
+        "    ├── LICENSE-PERSONAL-STUDY.zh-CN.txt          # Personal study license (¥249 credited on upgrade)",
+        "    ├── README.txt · Directory.Build.props · .editorconfig",
+        "    ├── SecsGemKit.CoreEdition.sln                # Clean solution for build & unit tests",
+        "    ├── src/                                      # Zero-dependency 3-layer core source (net48~net10)",
+        "    │   ├── Secs.Hsms/                            # Full E5 15-format codec + E37 state machine",
+        "    │   ├── Secs.Gem/                             # E30 5-state / E41 / Dynamic Events / FileSpool",
+        "    │   └── Secs.Equipment/                       # Clean 3-layer equipment adapter",
+        "    ├── samples/                                  # CoreQuickStart + Net48QuickStart samples",
+        "    ├── templates/                                # Starter CSV dictionary templates",
+        "    ├── tests/                                    # 156/156 dual-runtime core tests (net48 78 + net10 78)",
+        "    └── docs/CORE_EDITION_GUIDE.md                # Module Walkthrough & Architecture Guide",
+      ].join("\n"),
+    },
+  };
+
   /* ==================== State & DOM Refs ==================== */
   var state = {
     lang: "zh",
     shotIdx: 0,
     codeTab: "net48",
+    pkgTab: "commercial",
     contactContext: null,
   };
 
@@ -608,6 +831,11 @@
   var codeBtns = Array.from(document.querySelectorAll("[data-code]"));
   var copyCodeBtn = document.getElementById("copy-code-btn");
 
+  var pkgTree = document.getElementById("pkg-tree");
+  var pkgBadge = document.getElementById("pkg-badge");
+  var pkgVerifyCmd = document.getElementById("pkg-verify-cmd");
+  var pkgBtns = Array.from(document.querySelectorAll("[data-pkg]"));
+
   var lightbox = document.getElementById("lightbox");
   var lbTitle = document.getElementById("lb-title");
   var lbImg = document.getElementById("lb-img");
@@ -619,14 +847,21 @@
   var contactModal = document.getElementById("contact-modal");
   var cmClose = document.getElementById("cm-close");
   var cmContext = document.getElementById("cm-context");
+  var cmTplText = document.getElementById("cm-tpl-text");
+  var cmCopyTpl = document.getElementById("cm-copy-tpl");
   var cmWechatVal = document.getElementById("cm-wechat-val");
   var cmWechatHint = document.getElementById("cm-wechat-hint");
   var cmCopyWechat = document.getElementById("cm-copy-wechat");
   var cmEmailVal = document.getElementById("cm-email-val");
+  var cmEmailHint = document.getElementById("cm-email-hint");
   var cmCopyEmail = document.getElementById("cm-copy-email");
   var cmMailto = document.getElementById("cm-mailto");
   var cmXianyuHint = document.getElementById("cm-xianyu-hint");
   var cmXianyuLink = document.getElementById("cm-xianyu-link");
+  var cmXianyuBtnTxt = document.getElementById("cm-xianyu-btn-txt");
+  var cmOaRow = document.getElementById("cm-oa-row");
+  var cmOaVal = document.getElementById("cm-oa-val");
+  var cmCopyOa = document.getElementById("cm-copy-oa");
 
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
@@ -712,6 +947,54 @@
     }).join("\n");
   }
 
+  function highlightTree(raw) {
+    return raw.split("\n").map(function (line) {
+      var hashIdx = line.indexOf(" #");
+      var mainPart = hashIdx >= 0 ? line.slice(0, hashIdx) : line;
+      var commentPart = hashIdx >= 0 ? line.slice(hashIdx) : "";
+      var safe = escapeHtml(mainPart)
+        .replace(/([├└│─]+)/g, '<span class="tok-c">$1</span>')
+        .replace(/([A-Za-z0-9._-]+\.(?:zip|sha256|sln|txt|md|bat))/g, '<span class="tok-t">$1</span>')
+        .replace(/\b([A-Za-z0-9._-]+\/)/g, '<span class="tok-k">$1</span>');
+      if (commentPart) {
+        safe += '<span class="tok-c">' + escapeHtml(commentPart) + "</span>";
+      }
+      return safe;
+    }).join("\n");
+  }
+
+  function getActiveEmail() {
+    if (state.lang === "en") {
+      return (CFG.contactEmailEn && CFG.contactEmailEn.trim()) || (CFG.contactEmail && CFG.contactEmail.trim()) || "lixuanye777@gmail.com";
+    }
+    return (CFG.contactEmail && CFG.contactEmail.trim()) || "1224846840@qq.com";
+  }
+
+  function buildOrderTemplate(ctx) {
+    var hasSpec = ctx && ctx !== "general" && I18N[state.lang]["ctx." + ctx];
+    var selected = hasSpec
+      ? t("ctx." + ctx)
+      : (state.lang === "en" ? "Pro Source · Pure Native (¥999) / Standard / Core Study" : "专业源码版 · Native（¥999）/ 标准版 / ¥249 核心源码版");
+    if (state.lang === "en") {
+      return [
+        "[SecsGemKit 2.0 Inquiry / Order]",
+        "Edition / Service: " + selected,
+        "Licensee Name: (Individual name or Company legal name)",
+        "Target Runtime: (.NET Framework 4.8 / .NET 8 / .NET 10)",
+        "Delivery Email: (for dedicated ZIP + SHA-256)",
+        "Payment / Invoice: (Xianyu Escrow / Direct / Need Tax Invoice)",
+      ].join("\n");
+    }
+    return [
+      "【SecsGemKit 2.0 咨询 / 下单】",
+      "所选规格：" + selected,
+      "授权抬头：（个人姓名 或 公司全称）",
+      "目标框架：（.NET Framework 4.8 / .NET 8 / .NET 10）",
+      "收货邮箱：（用于接收专属 ZIP 与 SHA-256 校验文件）",
+      "结算与开票：（闲鱼担保 / 微信直付 / 需自然人代开电子普票）",
+    ].join("\n");
+  }
+
   /* ==================== Config Binding ==================== */
   function getMirrors() {
     var m = CFG.trialMirrors || {};
@@ -746,8 +1029,21 @@
     document.querySelectorAll('[data-cfg="authorHome"]').forEach(function (el) {
       el.setAttribute("href", CFG.authorHomeUrl || "../index.html");
     });
-    if (cmEmailVal) cmEmailVal.textContent = CFG.contactEmail || "1224846840@qq.com";
-    if (cmMailto) cmMailto.setAttribute("href", "mailto:" + (CFG.contactEmail || "1224846840@qq.com"));
+    document.querySelectorAll('[data-cfg="xianyuMainLink"]').forEach(function (el) {
+      var u = CFG.xianyuUrl && CFG.xianyuUrl.trim();
+      if (u) el.setAttribute("href", u);
+    });
+    document.querySelectorAll('[data-cfg="xianyuTroubleshootLink"]').forEach(function (el) {
+      var u = CFG.xianyuTroubleshootUrl && CFG.xianyuTroubleshootUrl.trim();
+      if (u) el.setAttribute("href", u);
+    });
+    var activeEmail = getActiveEmail();
+    if (cmEmailVal) cmEmailVal.textContent = activeEmail;
+    if (cmEmailHint) cmEmailHint.textContent = state.lang === "en" ? t("cm.emailHintEn") : t("cm.emailHintZh");
+    if (cmMailto) {
+      var subj = encodeURIComponent("SecsGemKit 2.0 Inquiry / Order");
+      cmMailto.setAttribute("href", "mailto:" + activeEmail + "?subject=" + subj);
+    }
   }
 
   /* ==================== UTM Attribution & Lightweight Analytics ==================== */
@@ -875,32 +1171,69 @@
 
   function refreshContactDynamic() {
     var hasWechat = Boolean(CFG.wechatId && CFG.wechatId.trim());
+    var slaText = state.lang === "en" ? (CFG.deliverySlaEn || "") : (CFG.deliverySlaCn || "");
     if (cmWechatVal) {
       cmWechatVal.textContent = hasWechat ? CFG.wechatId.trim() : t("cm.wechatEmptyVal");
     }
     if (cmWechatHint) {
-      cmWechatHint.textContent = hasWechat
-        ? (state.lang === "en" ? (CFG.wechatRemarkEn || "") : (CFG.wechatRemarkCn || ""))
-        : t("cm.wechatEmptyHint");
+      if (hasWechat) {
+        var remark = state.lang === "en" ? (CFG.wechatRemarkEn || "") : (CFG.wechatRemarkCn || "");
+        cmWechatHint.textContent = slaText ? (remark + " · " + slaText) : remark;
+      } else {
+        cmWechatHint.textContent = t("cm.wechatEmptyHint");
+      }
     }
     if (cmCopyWechat) cmCopyWechat.hidden = !hasWechat;
 
-    var activeXianyu = (state.contactContext === "pcore" && CFG.xianyuCoreUrl && CFG.xianyuCoreUrl.trim())
-      ? CFG.xianyuCoreUrl.trim()
-      : (CFG.xianyuUrl && CFG.xianyuUrl.trim() ? CFG.xianyuUrl.trim() : "");
-    var hasXianyu = Boolean(activeXianyu);
-    if (cmXianyuHint) {
-      cmXianyuHint.textContent = hasXianyu ? t("cm.xianyuReady") : t("cm.xianyuEmpty");
-    }
-    if (cmXianyuLink) {
-      cmXianyuLink.hidden = !hasXianyu;
-      if (hasXianyu) cmXianyuLink.setAttribute("href", activeXianyu);
+    // Smart context-aware Xianyu checkout routing (never misdirect ¥249 or custom services)
+    var ctx = state.contactContext || "general";
+    var xianyuTarget = "";
+    var xianyuHintKey = "cm.xianyuEmpty";
+    var xianyuBtnKey = "cm.xianyuBtn";
+    if (ctx === "svc0") {
+      xianyuTarget = (CFG.xianyuTroubleshootUrl && CFG.xianyuTroubleshootUrl.trim()) || "";
+      xianyuHintKey = xianyuTarget ? "cm.xianyuSvc0Ready" : "cm.xianyuEmpty";
+      xianyuBtnKey = "cm.xianyuBtnSvc0";
+    } else if (ctx === "pcore") {
+      xianyuTarget = (CFG.xianyuCoreUrl && CFG.xianyuCoreUrl.trim()) || "";
+      xianyuHintKey = xianyuTarget ? "cm.xianyuReady" : "cm.xianyuCoreWait";
+    } else if (ctx === "svc1" || ctx === "svc2") {
+      xianyuTarget = "";
+      xianyuHintKey = "cm.xianyuSvcWait";
+    } else {
+      xianyuTarget = (CFG.xianyuUrl && CFG.xianyuUrl.trim()) || "";
+      xianyuHintKey = xianyuTarget ? "cm.xianyuReady" : "cm.xianyuEmpty";
     }
 
+    var hasXianyu = Boolean(xianyuTarget);
+    if (cmXianyuHint) cmXianyuHint.textContent = t(xianyuHintKey);
+    if (cmXianyuBtnTxt) cmXianyuBtnTxt.textContent = t(xianyuBtnKey);
+    if (cmXianyuLink) {
+      cmXianyuLink.hidden = !hasXianyu;
+      if (hasXianyu) cmXianyuLink.setAttribute("href", xianyuTarget);
+    }
+
+    var activeEmail = getActiveEmail();
+    if (cmEmailVal) cmEmailVal.textContent = activeEmail;
+    if (cmEmailHint) cmEmailHint.textContent = state.lang === "en" ? t("cm.emailHintEn") : t("cm.emailHintZh");
+    if (cmMailto) {
+      var tpl = buildOrderTemplate(ctx);
+      var mailSubj = encodeURIComponent(ctx !== "general" && I18N[state.lang]["ctx." + ctx]
+        ? ("SecsGemKit 2.0 - " + t("ctx." + ctx))
+        : "SecsGemKit 2.0 Inquiry / Order");
+      cmMailto.setAttribute("href", "mailto:" + activeEmail + "?subject=" + mailSubj + "&body=" + encodeURIComponent(tpl));
+    }
+
+    var oaName = (CFG.wechatOfficialAccount && CFG.wechatOfficialAccount.trim()) || "";
+    if (cmOaRow) cmOaRow.hidden = !oaName;
+    if (cmOaVal && oaName) cmOaVal.textContent = oaName;
+
+    if (cmTplText) cmTplText.textContent = buildOrderTemplate(ctx);
+
     if (cmContext) {
-      if (state.contactContext && state.contactContext !== "general") {
+      if (ctx && ctx !== "general") {
         cmContext.hidden = false;
-        cmContext.textContent = t("ctx.prefix") + t("ctx." + state.contactContext);
+        cmContext.textContent = t("ctx.prefix") + t("ctx." + ctx);
       } else {
         cmContext.hidden = true;
       }
@@ -945,6 +1278,20 @@
     });
   }
 
+  function renderPkgTree(tabKey) {
+    state.pkgTab = tabKey in PKG_TREES ? tabKey : "commercial";
+    var item = PKG_TREES[state.pkgTab];
+    var raw = state.lang === "en" ? item.en : item.zh;
+    if (pkgTree) pkgTree.innerHTML = highlightTree(raw);
+    if (pkgBadge) pkgBadge.textContent = item.badge;
+    if (pkgVerifyCmd) pkgVerifyCmd.textContent = item.cmd;
+    pkgBtns.forEach(function (b) {
+      var active = b.getAttribute("data-pkg") === state.pkgTab;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+  }
+
   /* ==================== Language Switcher ==================== */
   function setLanguage(lang, syncUrl) {
     state.lang = lang === "en" ? "en" : "zh";
@@ -966,6 +1313,7 @@
     }
     renderShot(state.shotIdx);
     renderCode(state.codeTab);
+    renderPkgTree(state.pkgTab);
     applyConfigLinks();
     refreshContactDynamic();
 
@@ -1035,6 +1383,18 @@
       trackEvent("xianyu_click", { detail: state.contactContext || "general" });
     });
   }
+
+  document.querySelectorAll("[data-track-xianyu]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      trackEvent("xianyu_click", { detail: el.getAttribute("data-track-xianyu") || "direct" });
+    });
+  });
+
+  pkgBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      renderPkgTree(btn.getAttribute("data-pkg"));
+    });
+  });
 
   shotBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -1120,8 +1480,32 @@
 
   if (cmCopyEmail) {
     cmCopyEmail.addEventListener("click", function () {
-      copyText(CFG.contactEmail || "1224846840@qq.com");
+      copyText(getActiveEmail());
       trackEvent("email_copy", { detail: state.contactContext || "general" });
+    });
+  }
+
+  if (cmCopyOa) {
+    cmCopyOa.addEventListener("click", function () {
+      var oaName = (CFG.wechatOfficialAccount && CFG.wechatOfficialAccount.trim()) || "半导体自动化笔记";
+      copyText(oaName);
+      trackEvent("oa_copy", { detail: state.contactContext || "general" });
+    });
+  }
+
+  if (cmCopyTpl) {
+    cmCopyTpl.addEventListener("click", function () {
+      var text = buildOrderTemplate(state.contactContext || "general");
+      copyText(text, function () {
+        trackEvent("order_template_copy", { detail: state.contactContext || "general" });
+        cmCopyTpl.classList.add("copied");
+        var lbl = cmCopyTpl.querySelector("span");
+        if (lbl) lbl.textContent = t("code.copied");
+        setTimeout(function () {
+          cmCopyTpl.classList.remove("copied");
+          if (lbl) lbl.textContent = t("cm.copyTpl");
+        }, 1600);
+      });
     });
   }
 

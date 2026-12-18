@@ -21,12 +21,14 @@ window.SECSGEMKIT_CONFIG = {
     githubUrl: "https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial",
   },
 
-  // [2] 商务与技术咨询微信号（留空时弹窗自动提示优先通过邮箱联系，严禁填手机号）
+  // [2] 商务与技术咨询微信号 & 微信公众号（严禁填手机号）
   wechatId: "ouoKami_Sama",
+  wechatOfficialAccount: "半导体自动化笔记",
 
-  // [3] 闲鱼直拍链接（商业全量版 + ¥249 核心源码精讲版）
-  xianyuUrl: "https://www.goofish.com/item?id=1101725495853",
-  xianyuCoreUrl: "",
+  // [3] 闲鱼担保交易直达链接（按具体商品分流，留空则自动提示微信/邮件对接，绝不误跳其他档位）
+  xianyuUrl: "https://www.goofish.com/item?id=1101725495853",           // 商业源码全量版（标准/专业/旗舰）
+  xianyuCoreUrl: "",                                                  // ¥249 个人核心源码精讲版（上架后填入）
+  xianyuTroubleshootUrl: "https://www.goofish.com/item?id=1105889223519", // ¥99 单点远程联调排错
 
   // [4] GitHub 公开仓库 / Issues 技术答疑入口
   githubIssuesUrl: "https://github.com/lixuanye123/SecsGemKit/issues",
@@ -43,13 +45,16 @@ window.SECSGEMKIT_CONFIG = {
     baiduHmId: "",              // 可选：百度统计 hm.js 后的 32 位 ID
   },
 
-  /* ==================== 基础公开信息（已默认配置） ==================== */
+  /* ==================== 基础公开信息与交付口径（已确认） ==================== */
   productName: "SecsGemKit",
   version: "2.0.0",
-  contactEmail: "1224846840@qq.com",
+  contactEmail: "1224846840@qq.com",          // 中文访客默认商务 / 收货 / 开票邮箱
+  contactEmailEn: "lixuanye777@gmail.com",    // 英文访客（?lang=en）默认商务与海外采购邮箱
   githubRepoUrl: "https://github.com/lixuanye123/SecsGemKit",
   authorHomeUrl: "../index.html",
   canonicalUrl: "https://lixuanye123.github.io/secsgemkit/",
   wechatRemarkCn: "添加请备注：SecsGemKit + 机型/框架（如 net48 / net8）",
   wechatRemarkEn: "Please include note: SecsGemKit + target framework (net48 / net8 / net10)",
+  deliverySlaCn: "确认抬头并付款后 2 小时内发货（工作日白天最晚当晚 22:00 前 / 24h 内必达）",
+  deliverySlaEn: "Delivered within 2 hours after licensee confirmation & payment (same-day by 22:00 CST / within 24h guaranteed)",
 };
