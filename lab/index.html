@@ -2,29 +2,33 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LAB 01 · 300MM SEMICONDUCTOR CLUSTER TOOL // LI XUANYE</title>
-  <meta name="description" content="300mm 半导体多腔体真空集群机台 3D 交互实验室：Blender 工业级建模、SCARA 机械臂实时传片、OHT 天车巡航与 16,384 GPGPU 层流粒子。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BAY 04 · 300MM SEMICONDUCTOR FAB LINE // 3D INTERACTIVE LAB</title>
+  <meta name="description" content="300mm 半导体全自动洁净室产线 3D 交互实验室：光刻机 LITHO-01、四腔 ICP 刻蚀集群 ETCH-02、三盘 CMP 抛光机 CMP-03、光学量测 METRO-04 与双车 OHT 天车自动降叉传盒。">
   <meta name="theme-color" content="#030508">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-state="normal">
-  <!-- 100vw x 100vh UNOBSTRUCTED 3D CLEANROOM STAGE -->
-  <div id="stage" class="stage" aria-label="300mm 半导体多腔体真空集群机台实时 3D 场景"></div>
+  <!-- 100vw x 100dvh UNOBSTRUCTED 3D CLEANROOM FAB LINE STAGE -->
+  <div id="stage" class="stage" aria-label="300mm 半导体四机台串联全自动洁净室产线实时 3D 场景"></div>
 
-  <!-- Minimal Boot Curtain (pure-CSS failsafe clears automatically) -->
+  <!-- Streaming Boot Curtain with Live GLB Load Progress -->
   <div class="boot" id="boot" aria-hidden="true">
     <div class="boot-in">
-      <span class="boot-k">LAB 01 // 300MM VACUUM CLUSTER TOOL</span>
-      <div class="boot-bar"><i></i></div>
+      <div class="boot-row">
+        <span class="boot-k">BAY 04 // 300MM AUTOMATED FAB LINE</span>
+        <span class="boot-pct" id="boot-pct">0%</span>
+      </div>
+      <div class="boot-bar"><i id="boot-fill"></i></div>
+      <p class="boot-msg" id="boot-msg">LOADING 4-STATION CAD LINE · DRACO + CYCLES AO</p>
     </div>
   </div>
 
-  <!-- Restrained Alarm Interlock Pill -->
+  <!-- Restrained Line Interlock Alarm Pill -->
   <div class="alarm-pill" id="alarm-pill" hidden>
-    INTERLOCK ACTIVE · ALID 2104 · CHAMBER PRESSURE HIGH
+    BAY-04 INTERLOCK · ALID 2104 · LINE HOLD ACTIVE
   </div>
 
   <!-- Whisper-Thin Gallery Top HUD -->
@@ -32,48 +36,63 @@
     <div class="brand">
       <span class="tower" id="top-tower" data-mode="green" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="brand-t">
-        <strong>LI XUANYE // LAB 01</strong>
-        <small>300MM VACUUM CLUSTER TOOL · BLENDER CAD + GPGPU</small>
+        <strong>FAB BAY 04 // 3D LAB</strong>
+        <small>LITHO-01 → ETCH-02 → CMP-03 → METRO-04 · OHT AMHS</small>
       </span>
     </div>
 
     <div class="hud-right">
       <span class="fps" id="fps-val">60 FPS</span>
       <button class="hbtn" id="light-btn" type="button" aria-pressed="false" title="切换暗房影棚 / 洁净室白昼灯光 (快捷键 L)">
-        ☀ <b id="light-label">暗房影棚</b>
+        <span class="hbtn-ico" aria-hidden="true">☀</span>
+        <b class="hbtn-txt" id="light-label">暗房影棚</b>
       </button>
-      <button class="hbtn" id="audio-btn" type="button" aria-pressed="false">
-        <i class="dot"></i>氛围音 <b id="audio-state">OFF</b>
+      <button class="hbtn" id="audio-btn" type="button" aria-pressed="false" title="开启或静音洁净室氛围音">
+        <i class="dot" aria-hidden="true"></i>
+        <span class="hbtn-txt">氛围音</span>
+        <b id="audio-state">OFF</b>
       </button>
-      <a class="hbtn hbtn-home" href="../index.html" title="返回个人主页与简历">← 返回主页</a>
+      <a class="hbtn hbtn-home" id="back-home-link" href="../index.html" title="返回主页">
+        <span aria-hidden="true">←</span>
+        <span>返回主页</span>
+      </a>
     </div>
   </header>
 
-  <!-- Minimal Exhibition Plaque (Bottom-Left, Open Canvas Above) -->
-  <aside class="lab-caption" aria-live="polite">
-    <p class="cap-code" id="cap-code">01 / MONOLITH OVERVIEW</p>
-    <h1 class="cap-title" id="cap-title">300mm 真空集群工艺机台</h1>
-    <p class="cap-desc" id="cap-desc">前端 EFEM 三联 FOUP 装载口 · 中央八角真空传输腔 · 四座径向等离子工艺腔 · 顶部 OHT 天车导轨</p>
-    <p class="cap-hint">拖拽 360° 环视 · 滚轮缩放 · 键位 1–5 切机位 · 空格爆炸拆解 · L 切换光效</p>
+  <!-- Exhibition Station Plaque (Bottom-Left on Desktop, Collapsible Slim Pill on Mobile) -->
+  <aside class="lab-caption" id="lab-caption" aria-live="polite">
+    <button type="button" class="cap-head" id="cap-toggle" aria-expanded="true" aria-controls="cap-body">
+      <span class="cap-head-txt">
+        <span class="cap-code" id="cap-code">01 / BAY-04 · 300MM AUTOMATED FAB LINE</span>
+        <span class="cap-title" id="cap-title">300mm 半导体全自动产线</span>
+      </span>
+      <span class="cap-chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="cap-body" id="cap-body">
+      <p class="cap-desc" id="cap-desc">ST-01 光刻 → ST-02 ICP 刻蚀集群 → ST-03 三盘 CMP 抛光 → ST-04 光学量测 · 38 米 OHT 天车单轨与双车自动降叉传盒</p>
+      <p class="cap-hint cap-hint-desk">拖拽 360° 环视 · 滚轮缩放 · 键位 1–6 切工站 · 空格全线拆解 · L 切换光效</p>
+      <p class="cap-hint cap-hint-touch">单指 360° 旋转 · 双指捏合缩放 · 双击画面复位 · 左右滑动下方切工站</p>
+    </div>
   </aside>
 
-  <!-- Hairline Floating Camera & Machine Control Bar (Bottom-Right) -->
-  <nav class="lab-bar" aria-label="3D 机位与机台控制">
-    <div class="bar-group">
-      <button type="button" class="vbtn active" data-view="0"><b>01</b>全景机台</button>
-      <button type="button" class="vbtn" data-view="1"><b>02</b>传输机械臂</button>
-      <button type="button" class="vbtn" data-view="2"><b>03</b>工艺腔体</button>
-      <button type="button" class="vbtn" data-view="3"><b>04</b>爆炸拆解</button>
-      <button type="button" class="vbtn" data-view="4"><b>05</b>天车与FOUP</button>
+  <!-- Floating Station Switcher & Line Control Dock -->
+  <nav class="lab-bar" aria-label="3D 产线工站与机台控制">
+    <div class="bar-group bar-views" id="bar-views">
+      <button type="button" class="vbtn active" data-view="0"><b>01</b>全线总览</button>
+      <button type="button" class="vbtn" data-view="1"><b>02</b>光刻机</button>
+      <button type="button" class="vbtn" data-view="2"><b>03</b>刻蚀集群</button>
+      <button type="button" class="vbtn" data-view="3"><b>04</b>CMP抛光</button>
+      <button type="button" class="vbtn" data-view="4"><b>05</b>量测终检</button>
+      <button type="button" class="vbtn" data-view="5"><b>06</b>全线拆解</button>
     </div>
     <span class="bar-sep" aria-hidden="true"></span>
-    <div class="bar-group">
-      <button type="button" class="abtn" id="btn-explode">◇ 顶盖拆解</button>
-      <button type="button" class="abtn abtn-red" id="btn-alarm">⚡ 联锁警报</button>
-      <button type="button" class="abtn on" id="btn-cruise">◎ 自动巡航</button>
+    <div class="bar-group bar-actions">
+      <button type="button" class="abtn" id="btn-explode">◇ <span>全线拆解</span></button>
+      <button type="button" class="abtn abtn-red" id="btn-alarm">⚡ <span>联锁警报</span></button>
+      <button type="button" class="abtn on" id="btn-cruise">◎ <span>自动巡航</span></button>
     </div>
   </nav>
 
-  <script src="bundle.js" defer></script>
+  <script type="module" src="bundle.js"></script>
 </body>
 </html>
