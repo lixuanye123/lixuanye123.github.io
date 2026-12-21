@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>if(location.protocol!=="file:"&&!/\/$|\.html$/i.test(location.pathname)){location.replace(location.pathname+"/"+location.search+location.hash);}</script>
   <title>BAY 04 · 300MM SEMICONDUCTOR FAB LINE // 3D INTERACTIVE LAB</title>
   <meta name="description" content="300mm 半导体全自动洁净室产线 3D 交互实验室：光刻机 LITHO-01、四腔 ICP 刻蚀集群 ETCH-02、三盘 CMP 抛光机 CMP-03、光学量测 METRO-04 与双车 OHT 天车自动降叉传盒。">
   <meta name="theme-color" content="#030508">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.2">
 </head>
 <body data-state="normal">
   <!-- 100vw x 100dvh UNOBSTRUCTED 3D CLEANROOM FAB LINE STAGE -->
@@ -22,7 +23,7 @@
         <span class="boot-pct" id="boot-pct">0%</span>
       </div>
       <div class="boot-bar"><i id="boot-fill"></i></div>
-      <p class="boot-msg" id="boot-msg">LOADING 4-STATION CAD LINE · DRACO + CYCLES AO</p>
+      <p class="boot-msg" id="boot-msg">正在加载 300mm 四机台 3D 产线 · DRACO CAD</p>
     </div>
   </div>
 
@@ -93,6 +94,9 @@
     </div>
   </nav>
 
-  <script type="module" src="bundle.js"></script>
+  <script type="module" src="bundle.js?v=3.2"></script>
+  <script nomodule>
+    (function(){var m=document.getElementById("boot-msg");if(m){m.style.color="#ff98aa";m.textContent="当前内置浏览器版本过旧，请点击右上角选择「在系统浏览器中打开」查看 3D 产线。";}})();
+  </script>
 </body>
 </html>

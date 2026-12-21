@@ -8,7 +8,11 @@
       var h = (window.location.hostname || "").toLowerCase();
       if (h === "eqpkit.cn" || h.endsWith(".eqpkit.cn")) {
         document.documentElement.style.visibility = "hidden";
-        window.location.replace("/products/" + window.location.search + window.location.hash);
+        var target = "/products/" + window.location.search + window.location.hash;
+        window.location.replace(target);
+        window.addEventListener("pageshow", function () {
+          window.location.replace(target);
+        });
       }
     })();
   </script>

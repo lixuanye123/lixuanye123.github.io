@@ -61,6 +61,10 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 
 .stage {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100vw;
   height: 100vh;
@@ -78,6 +82,10 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 
 .boot {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 999;
   display: grid;
