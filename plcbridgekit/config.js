@@ -15,6 +15,7 @@ window.SUITE_CONFIG = {
   },
   xianyuLinks: {
     svc_b1: "https://www.goofish.com/item?id=1105889223519",
+    svc_b2: "https://www.goofish.com/item?id=1110031465398",
   },
   analytics: {
     clarityProjectId: "zsqbba0ifo",

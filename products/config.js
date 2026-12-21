@@ -13,6 +13,8 @@ window.SUITE_CONFIG = {
   xianyuLinks: {
     secsgemkit: "https://www.goofish.com/item?id=1101725495853",
     svc_b1: "https://www.goofish.com/item?id=1105889223519",
+    svc_b2: "https://www.goofish.com/item?id=1110031465398",
+    svc_c: "https://www.goofish.com/item?id=1111143504730",
   },
   analytics: {
     clarityProjectId: "zsqbba0ifo",
