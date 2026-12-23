@@ -43,8 +43,8 @@
         <a href="#projects">项目</a>
         <a href="#skills">技能</a>
         <a href="#contact">联系</a>
-        <a href="./secsgemkit/" title="SecsGemKit 2.0 · C# 设备端 SECS/GEM 源码包">SecsGemKit</a>
-        <a class="nav-lab" href="lab/" title="进入交互式 3D 晶圆与协议总线炫技版">3D 实验室 ✦</a>
+        <a href="./products/" title="EqpKit 工业与半导体纯 C# 自研软件商城">软件商城</a>
+        <a class="nav-lab" href="lab/" title="进入 300mm 四机台半导体全自动产线 3D 交互实验室">3D 产线 ✦</a>
       </nav>
       <p class="status" aria-hidden="true">
         <span class="led"></span>ONLINE / REMOTE
@@ -337,18 +337,19 @@
                 <ul class="pts pts-k">
                   <li><b>零依赖自研引擎</b>纯 C# 零反射实现 SEMI E5 全 15 格式编解码与 E37 HSMS-SS 单会话保护（SelectStatus=3），无第三方 SECS DLL 绑定。</li>
                   <li><b>三态与 GEM300 建模</b>独立回读 HSMS / GEM 通信 / E30 五态控制模型并支持离线/Local 命令门控、E41 异常恢复、fsync 落盘 Spool 及 E39/E87/E40/E94/E90 表驱动状态机。</li>
-                  <li><b>自动 FAT 与跨栈验证</b>配套 20/24 步自动 FAT 主机工具（支持直连第三方机台并导出 7 表原生 Excel 报告）；通过 201 项双运行时单测与开源 Python secsgem 15/15 互通。</li>
+                  <li><b>自动 FAT 与跨栈验证</b>配套 20/28 步自动 FAT 主机工具（支持真机安全只读护栏与 8 表 Spec 比对 Excel 报告）；通过 207 项双运行时单测与开源 Python secsgem 15/15 互通。</li>
                 </ul>
                 <p class="links">
-                  <a href="./secsgemkit/">产品落地页<span aria-hidden="true"> ↗</span></a>
-                  <a href="https://github.com/lixuanye123/SecsGemKit" target="_blank" rel="noopener noreferrer">SecsGemKit 仓库<span aria-hidden="true"> ↗</span></a>
+                  <a href="./secsgemkit/">产品官网<span aria-hidden="true"> ↗</span></a>
+                  <a href="https://eqpkit.cn/products/" target="_blank" rel="noopener noreferrer">EqpKit 商城 (国内直连)<span aria-hidden="true"> ↗</span></a>
+                  <a href="https://github.com/lixuanye123/SecsGemKit" target="_blank" rel="noopener noreferrer">GitHub 仓库<span aria-hidden="true"> ↗</span></a>
                 </p>
               </div>
               <table class="fig map">
                 <caption>实测验证指标</caption>
                 <tbody>
                   <tr><th>目标框架</th><td>net48 ~ net10 · 4 TFM</td></tr>
-                  <tr><th>自动单测</th><td>201 / 201 PASS</td></tr>
+                  <tr><th>自动单测</th><td>207 / 207 PASS</td></tr>
                   <tr><th>跨栈互通</th><td>Python secsgem 15 / 15</td></tr>
                   <tr><th>回环时延</th><td>P50 0.31 ms · P99 1.57 ms</td></tr>
                   <tr><th>断线补发</th><td>3,158 / 3,158 · 100%</td></tr>
@@ -389,13 +390,31 @@
 
           <ul class="dir">
             <li>
+              <span class="ppid">PLC2GEM-1.0</span>
+              <div>
+                <h3>Plc2Gem v1.0 · 老旧 PLC 免改代码外挂 SECS/GEM 软网关</h3>
+                <p>一台 Windows 工控机 + 一张 7 页免 Office Excel 映射表，免改原 PLC 一行代码直出合规 SECS/GEM；独创 Mode A 物理 0 字节写锁与 Mode B 双向控制（S7 28/28 FAT 全绿），支持 RSA-2048 纯内网离线验签。</p>
+              </div>
+              <span class="stack">C# · 5 PLC + HSMS · OpenXML · RSA-2048</span>
+              <a href="./plc2gem/">产品官网<span aria-hidden="true"> ↗</span></a>
+            </li>
+            <li>
               <span class="ppid">PLC-BRIDGE-PRO</span>
               <div>
-                <h3>PlcBridgePro v2.0 · 五大工业 PLC 协议与抗断网上位机</h3>
-                <p>纯 C# 零第三方库自研西门子 S7、倍福 ADS（符号缓存与 Online Change 自愈）、三菱 MC、欧姆龙 FINS、Modbus TCP/RTU 及隔离 OPC UA 插件；内置三通道防阻塞单写者引擎、四步握手、SQLite WAL 断网补传与 WPF 上位机。</p>
+                <h3>PlcBridgePro v2.0 &amp; PlcBridgeKit · 五大 PLC 协议与抗断网上位机</h3>
+                <p>纯 C# 零第三方库自研西门子 S7、倍福 ADS（符号缓存与 Online Change 自愈）、三菱 MC、欧姆龙 FINS、Modbus TCP/RTU 及隔离 OPC UA 插件；内置三通道防阻塞引擎、SQLite WAL 补传、配方回滚与免费绿色 Modbus 故障注入助手。</p>
               </div>
               <span class="stack">C# · .NET 4.8–10 · WPF · SQLite WAL</span>
-              <span class="none">独立自研</span>
+              <a href="./plcbridgepro/">产品官网<span aria-hidden="true"> ↗</span></a>
+            </li>
+            <li>
+              <span class="ppid">FAB-LAB-3D</span>
+              <div>
+                <h3>300mm 四机台半导体全自动产线 · 3D 交互展厅</h3>
+                <p>纯本地零外链 WebGL 数字孪生交互实验室：Blender CAD 精细建模串联光刻、四腔 ICP 刻蚀、三盘 CMP 抛光与光学量测机台及双车 OHT 天车自动传盒，支持全线爆炸拆解与手机触控环视。</p>
+              </div>
+              <span class="stack">Blender CAD · Three.js · Draco WASM · WebGL</span>
+              <a href="./lab/">在线体验<span aria-hidden="true"> ↗</span></a>
             </li>
             <li>
               <span class="ppid">AK-UI</span>
@@ -515,6 +534,11 @@
               <li>
                 <span>PHONE</span>
                 <em class="masked">150 **** 4321 · 邮件联系获取</em>
+              </li>
+              <li>
+                <span>STORE</span>
+                <a href="https://eqpkit.cn/products/" target="_blank" rel="noopener noreferrer">eqpkit.cn · EqpKit 工业软件商城（国内直连）</a>
+                <i aria-hidden="true">↗</i>
               </li>
               <li>
                 <span>GITHUB</span>

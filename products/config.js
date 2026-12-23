@@ -1,13 +1,13 @@
 window.SUITE_CONFIG = {
   productKey: "products_hub",
-  productName: "半导体自动化笔记 · 工业软件矩阵",
+  productName: "EqpKit 工业与半导体软件商城",
   wechatId: "ouoKami_Sama",
   wechatOfficialAccount: "半导体自动化笔记",
   contactEmail: "1224846840@qq.com",
   contactEmailEn: "lixuanye777@gmail.com",
   githubRepoUrl: "https://github.com/lixuanye123/SecsGemKit",
-  wechatRemarkCn: "添加请备注：产品/服务名 + PLC/单片机型号或目标框架（如 S7 / ESP32 / net48）",
-  wechatRemarkEn: "Note: Product/Service + PLC/MCU model or .NET runtime (S7 / ESP32 / net48)",
+  wechatRemarkCn: "添加请备注：产品/档位名 + PLC/单片机型号或目标框架（如 S7 / net48）",
+  wechatRemarkEn: "Note: Product/Edition + PLC/MCU model or .NET runtime (S7 / net48)",
   deliverySlaCn: "确认授权抬头并付款后 2 小时内发货（24h 内必达）",
   deliverySlaEn: "Fulfilled within 2 hours after confirmation & payment (24h guaranteed)",
   xianyuLinks: {
