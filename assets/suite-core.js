@@ -43,26 +43,34 @@
   function highlightCode(raw, langMode) {
     var escaped = escapeHtml(raw);
     if (langMode === "ps" || langMode === "cli") {
-      return escaped
-        .replace(/(#[^\n]*)/g, '<span class="cm">$1</span>')
-        .replace(/(&quot;[^&]*?&quot;|"[^"]*?")/g, '<span class="str">$1</span>')
-        .replace(/\b(Plc2Gem\.Service\.exe|Plc2Gem\.Monitor\.exe|dotnet|powershell|git)\b/g, '<span class="kw">$1</span>')
-        .replace(/(--[a-z0-9-]+|-[A-Za-z][A-Za-z0-9]*)/g, '<span class="ty">$1</span>');
+      var psRe = /(#[^\n]*)|("(?:[^"\\]|\\.)*")|\b(Plc2Gem\.Service\.exe|Plc2Gem\.Monitor\.exe|PlcBridge\.FreeTool\.exe|dotnet|powershell|git)\b|(--[a-z0-9-]+|-[A-Za-z][A-Za-z0-9]*)/g;
+      return escaped.replace(psRe, function (m, cm, str, kw, flag) {
+        if (cm) return '<span class="cm">' + cm + "</span>";
+        if (str) return '<span class="str">' + str + "</span>";
+        if (kw) return '<span class="kw">' + kw + "</span>";
+        if (flag) return '<span class="ty">' + flag + "</span>";
+        return m;
+      });
     }
-    var kwRe = /\b(using|var|new|await|async|public|private|sealed|class|struct|return|if|else|try|catch|true|false|null|int|string|bool|double|float|void|FUNCTION_BLOCK|VAR_INPUT|VAR_OUTPUT|BEGIN|END_FUNCTION_BLOCK|IF|THEN|END_IF)\b/g;
-    var tyRe = /\b(PlcBridgeEngine|PlcBridgeOptions|ModbusTcpPlcClient|SiemensS7Driver|BeckhoffAdsDriver|MitsubishiMcDriver|OmronFinsDriver|ExcelTagWorkbook|RecipeManager|MultiPlcCoordinator|SqliteOutboxStore|FourStepHandshakeChannel|AlarmBitmapTracker|HeartbeatWatchdog|IndustrialByteOrderCodec|Plc2GemHost|GatewayConfigWorkbook|SecsEquipment|SecsGemOptions|TimeSpan|CancellationToken|Task)\b/g;
-    return escaped
-      .replace(/(\/\/[^\n]*)/g, '<span class="cm">$1</span>')
-      .replace(/("(?:[^"\\]|\\.)*")/g, '<span class="str">$1</span>')
-      .replace(kwRe, '<span class="kw">$1</span>')
-      .replace(tyRe, '<span class="ty">$1</span>');
+    var csRe = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b(using|var|new|await|async|public|private|sealed|class|struct|return|if|else|try|catch|true|false|null|int|string|bool|double|float|void|FUNCTION_BLOCK|VAR_INPUT|VAR_OUTPUT|BEGIN|END_FUNCTION_BLOCK|IF|THEN|END_IF)\b|\b(PlcBridgeEngine|PlcBridgeOptions|ModbusTcpPlcClient|SiemensS7Driver|BeckhoffAdsDriver|MitsubishiMcDriver|OmronFinsDriver|ExcelTagWorkbook|RecipeManager|MultiPlcCoordinator|SqliteOutboxStore|FourStepHandshakeChannel|AlarmBitmapTracker|HeartbeatWatchdog|IndustrialByteOrderCodec|ByteOrder|Plc2GemHost|GatewayConfigWorkbook|SecsEquipment|SecsGemOptions|Dictionary|TimeSpan|CancellationToken|Task)\b/g;
+    return escaped.replace(csRe, function (m, cm, str, kw, ty) {
+      if (cm) return '<span class="cm">' + cm + "</span>";
+      if (str) return '<span class="str">' + str + "</span>";
+      if (kw) return '<span class="kw">' + kw + "</span>";
+      if (ty) return '<span class="ty">' + ty + "</span>";
+      return m;
+    });
   }
 
   function highlightTree(raw) {
-    return escapeHtml(raw)
-      .replace(/(#[^\n]*)/g, '<span class="cm">$1</span>')
-      .replace(/(\b[A-Za-z0-9_.-]+\.(?:cs|csproj|sln|ps1|bat|xlsx|csv|lic|exe|dll|txt|md|zip|sha256|scl|st)\b)/g, '<span class="str">$1</span>')
-      .replace(/(\b[A-Za-z0-9_.-]+\/)/g, '<span class="ty">$1</span>');
+    var escaped = escapeHtml(raw);
+    var treeRe = /(#[^\n]*)|(\b[A-Za-z0-9_.-]+\.(?:cs|csproj|sln|ps1|bat|xlsx|csv|lic|exe|dll|txt|md|zip|sha256|scl|st)\b)|(\b[A-Za-z0-9_.-]+\/)/g;
+    return escaped.replace(treeRe, function (m, cm, file, dir) {
+      if (cm) return '<span class="cm">' + cm + "</span>";
+      if (file) return '<span class="str">' + file + "</span>";
+      if (dir) return '<span class="ty">' + dir + "</span>";
+      return m;
+    });
   }
 
   /* ==================== DOM Refs ==================== */

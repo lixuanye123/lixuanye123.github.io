@@ -4,58 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>if(location.protocol!=="file:"&&!/\/$|\.html$/i.test(location.pathname)){location.replace(location.pathname+"/"+location.search+location.hash);}</script>
-  <title>BAY 04 · 300MM SEMICONDUCTOR FAB LINE // 3D INTERACTIVE LAB</title>
-  <meta name="description" content="300mm 半导体全自动洁净室产线 3D 交互实验室：光刻机 LITHO-01、四腔 ICP 刻蚀集群 ETCH-02、三盘 CMP 抛光机 CMP-03、光学量测 METRO-04 与双车 OHT 天车自动降叉传盒。">
-  <meta name="theme-color" content="#030508">
+  <title>EQPKIT // FAB BAY 04 · 300MM SEMICONDUCTOR 3D DIGITAL TWIN LAB</title>
+  <meta name="description" content="300mm 半导体全自动洁净室产线 3D 数字孪生实验室：580nm 黄光光刻机 LITHO-01、四腔 ICP 刻蚀集群 ETCH-02、三盘 CMP 抛光与双刷后清洗 CMP-03、亚纳米光学量测 METRO-04 及闭环 OHT 天车 E84 传盒。">
+  <meta name="theme-color" content="#060a12">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.2">
+  <link rel="stylesheet" href="styles.css?v=4.1">
 </head>
 <body data-state="normal">
   <!-- 100vw x 100dvh UNOBSTRUCTED 3D CLEANROOM FAB LINE STAGE -->
   <div id="stage" class="stage" aria-label="300mm 半导体四机台串联全自动洁净室产线实时 3D 场景"></div>
 
+  <!-- 3D Spatial SEMI E30/E37/E84 Telemetry Callout Pins -->
+  <div class="pin-layer" id="pin-layer" aria-label="3D 产线实时遥测热点"></div>
+
   <!-- Streaming Boot Curtain with Live GLB Load Progress -->
   <div class="boot" id="boot" aria-hidden="true">
     <div class="boot-in">
+      <div class="boot-brand">EQPKIT // DIGITAL TWIN ENGINE V4.0</div>
       <div class="boot-row">
-        <span class="boot-k">BAY 04 // 300MM AUTOMATED FAB LINE</span>
+        <span class="boot-k" id="boot-k">BAY 04 · 300MM AUTOMATED FAB LINE</span>
         <span class="boot-pct" id="boot-pct">0%</span>
       </div>
       <div class="boot-bar"><i id="boot-fill"></i></div>
-      <p class="boot-msg" id="boot-msg">正在加载 300mm 四机台 3D 产线 · DRACO CAD</p>
+      <p class="boot-msg" id="boot-msg">正在解码 267 组精密 CAD 网格与 Cycles 光追顶点 AO · DRACO</p>
     </div>
   </div>
 
   <!-- Restrained Line Interlock Alarm Pill -->
   <div class="alarm-pill" id="alarm-pill" hidden>
-    BAY-04 INTERLOCK · ALID 2104 · LINE HOLD ACTIVE
+    <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.2 14.2 13H1.8L8 2.2Z"/><path d="M8 6.2v3.4M8 11.4h.01"/></svg>
+    <span id="alarm-text">BAY-04 INTERLOCK · ALID 2104 · S5F1 LINE HOLD ACTIVE</span>
   </div>
 
-  <!-- Whisper-Thin Gallery Top HUD -->
+  <!-- Neo-Swiss Precision Top HUD -->
   <header class="hud-top">
     <div class="brand">
       <span class="tower" id="top-tower" data-mode="green" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="brand-t">
-        <strong>FAB BAY 04 // 3D LAB</strong>
-        <small>LITHO-01 → ETCH-02 → CMP-03 → METRO-04 · OHT AMHS</small>
+        <strong>EQPKIT // FAB BAY 04</strong>
+        <small id="brand-sub">LITHO-01 → ETCH-02 → CMP-03 → METRO-04 · OHT E84</small>
       </span>
     </div>
 
     <div class="hud-right">
       <span class="fps" id="fps-val">60 FPS</span>
+
+      <button class="hbtn" id="pins-btn" type="button" aria-pressed="true" title="显示或隐藏 3D 机台实时遥测标注 (快捷键 H)">
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.3"/><path d="M8 1.8v2.4M8 11.8v2.4M1.8 8h2.4M11.8 8h2.4"/></svg>
+        <span class="hbtn-txt" id="pins-label">遥测标注</span>
+      </button>
+
       <button class="hbtn" id="light-btn" type="button" aria-pressed="false" title="切换暗房影棚 / 洁净室白昼灯光 (快捷键 L)">
-        <span class="hbtn-ico" aria-hidden="true">☀</span>
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3"/></svg>
         <b class="hbtn-txt" id="light-label">暗房影棚</b>
       </button>
-      <button class="hbtn" id="audio-btn" type="button" aria-pressed="false" title="开启或静音洁净室氛围音">
+
+      <button class="hbtn" id="audio-btn" type="button" aria-pressed="false" title="开启或静音洁净室低频氛围音">
         <i class="dot" aria-hidden="true"></i>
-        <span class="hbtn-txt">氛围音</span>
+        <span class="hbtn-txt" id="audio-label">氛围音</span>
         <b id="audio-state">OFF</b>
       </button>
+
+      <button class="hbtn" id="lang-btn" type="button" title="Switch Language (CN / EN)">
+        <span id="lang-label">EN</span>
+      </button>
+
       <a class="hbtn hbtn-home" id="back-home-link" href="../index.html" title="返回主页">
-        <span aria-hidden="true">←</span>
-        <span>返回主页</span>
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10.2 3.5 5.5 8l4.7 4.5"/><path d="M6 8h6.8"/></svg>
+        <span id="back-home-text">返回主页</span>
       </a>
     </div>
   </header>
@@ -67,34 +84,49 @@
         <span class="cap-code" id="cap-code">01 / BAY-04 · 300MM AUTOMATED FAB LINE</span>
         <span class="cap-title" id="cap-title">300mm 半导体全自动产线</span>
       </span>
-      <span class="cap-chev" aria-hidden="true">▾</span>
+      <svg class="cap-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4"/></svg>
     </button>
     <div class="cap-body" id="cap-body">
-      <p class="cap-desc" id="cap-desc">ST-01 光刻 → ST-02 ICP 刻蚀集群 → ST-03 三盘 CMP 抛光 → ST-04 光学量测 · 38 米 OHT 天车单轨与双车自动降叉传盒</p>
-      <p class="cap-hint cap-hint-desk">拖拽 360° 环视 · 滚轮缩放 · 键位 1–6 切工站 · 空格全线拆解 · L 切换光效</p>
-      <p class="cap-hint cap-hint-touch">单指 360° 旋转 · 双指捏合缩放 · 双击画面复位 · 左右滑动下方切工站</p>
+      <div class="cap-specs" id="cap-specs">
+        <span>SEMI E30 / E37</span>
+        <span>E84 / E87 / E90</span>
+        <span>295 WPH</span>
+      </div>
+      <p class="cap-desc" id="cap-desc">580nm 黄光光刻区 → 四腔 ICP 刻蚀集群 → 三盘 CMP 抛光与后清洗 → 亚纳米光学量测 · 40 米双轨闭环 OHT 天车与 SEMI E84 自动传盒</p>
+      <p class="cap-hint cap-hint-desk" id="hint-desk">拖拽 360° 环视 · 滚轮缩放 · 键位 1–7 切视角 · 空格全线拆解 · L 切光效 · H 显隐标注</p>
+      <p class="cap-hint cap-hint-touch" id="hint-touch">单指 360° 旋转 · 双指捏合缩放 · 双击画面复位 · 左右滑动下方切视角</p>
     </div>
   </aside>
 
   <!-- Floating Station Switcher & Line Control Dock -->
   <nav class="lab-bar" aria-label="3D 产线工站与机台控制">
     <div class="bar-group bar-views" id="bar-views">
-      <button type="button" class="vbtn active" data-view="0"><b>01</b>全线总览</button>
-      <button type="button" class="vbtn" data-view="1"><b>02</b>光刻机</button>
-      <button type="button" class="vbtn" data-view="2"><b>03</b>刻蚀集群</button>
-      <button type="button" class="vbtn" data-view="3"><b>04</b>CMP抛光</button>
-      <button type="button" class="vbtn" data-view="4"><b>05</b>量测终检</button>
-      <button type="button" class="vbtn" data-view="5"><b>06</b>全线拆解</button>
+      <button type="button" class="vbtn active" data-view="0"><b>01</b><span data-vlabel="0">全线总览</span></button>
+      <button type="button" class="vbtn" data-view="1"><b>02</b><span data-vlabel="1">光刻机</span></button>
+      <button type="button" class="vbtn" data-view="2"><b>03</b><span data-vlabel="2">刻蚀集群</span></button>
+      <button type="button" class="vbtn" data-view="3"><b>04</b><span data-vlabel="3">CMP抛光</span></button>
+      <button type="button" class="vbtn" data-view="4"><b>05</b><span data-vlabel="4">量测终检</span></button>
+      <button type="button" class="vbtn" data-view="5"><b>06</b><span data-vlabel="5">微距晶圆</span></button>
+      <button type="button" class="vbtn" data-view="6"><b>07</b><span data-vlabel="6">全线拆解</span></button>
     </div>
     <span class="bar-sep" aria-hidden="true"></span>
     <div class="bar-group bar-actions">
-      <button type="button" class="abtn" id="btn-explode">◇ <span>全线拆解</span></button>
-      <button type="button" class="abtn abtn-red" id="btn-alarm">⚡ <span>联锁警报</span></button>
-      <button type="button" class="abtn on" id="btn-cruise">◎ <span>自动巡航</span></button>
+      <button type="button" class="abtn" id="btn-explode">
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2.2 13.5 5.4 8 8.6 2.5 5.4 8 2.2Z"/><path d="M2.5 9.2 8 12.4l5.5-3.2"/><path d="M2.5 11.8 8 15l5.5-3.2"/></svg>
+        <span id="lbl-explode">全线拆解</span>
+      </button>
+      <button type="button" class="abtn abtn-red" id="btn-alarm">
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8.8 1.8 3.8 8.8h4l-.6 5.4 5-7h-4l.6-5.4Z"/></svg>
+        <span id="lbl-alarm">联锁警报</span>
+      </button>
+      <button type="button" class="abtn on" id="btn-cruise">
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><circle cx="8" cy="8" r="1.8"/></svg>
+        <span id="lbl-cruise">自动巡航</span>
+      </button>
     </div>
   </nav>
 
-  <script type="module" src="bundle.js?v=3.2"></script>
+  <script type="module" src="bundle.js?v=4.1"></script>
   <script nomodule>
     (function(){var m=document.getElementById("boot-msg");if(m){m.style.color="#ff98aa";m.textContent="当前内置浏览器版本过旧，请点击右上角选择「在系统浏览器中打开」查看 3D 产线。";}})();
   </script>

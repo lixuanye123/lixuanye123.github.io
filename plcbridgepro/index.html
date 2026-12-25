@@ -7,7 +7,7 @@
   <title>PlcBridgePro v2.0 · 企业级五协议零依赖 PLC 通信套件与抗断网 MES 上位机平台（.NET 4.8 ~ .NET 10）</title>
   <meta name="description" content="PlcBridgePro v2.0：面向非标设备厂与自动化研发团队的企业级 C# PLC 通信底座与抗断网 MES 上位机平台。西门子 S7 / 倍福 ADS / 三菱 MC / 欧姆龙 FINS / Modbus TCP&RTU 五大协议 100% 纯 C# 零第三方依赖（0 GPL 传染）+ 隔离 OPC UA 插件 + 零 Office Excel 换表 + SQLite WAL FIFO 补传 + 配方自动回滚 + 博途/倍福功能块源码。">
   <meta name="keywords" content="PlcBridgePro,C# PLC通信库,西门子S7,倍福ADS,三菱MC,欧姆龙FINS,Modbus,抗断网MES上位机,SQLite断网补传,配方回滚,Excel点表上位机,.NET 4.8 WPF上位机">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f4f3ef">
   <link rel="canonical" href="https://lixuanye123.github.io/plcbridgepro/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,8 +16,8 @@
   <meta property="og:title" content="PlcBridgePro v2.0 · 企业级五协议零依赖 PLC 通信与抗断网 MES 平台">
   <meta property="og:description" content="5 大核心协议 100% 纯 C# 零第三方（0 GPL）+ Excel 换表 + SQLite WAL 严格 FIFO 补传 + 配方失败自动回滚 + 博途/倍福功能块源码 + 54/54 双运行时测试全绿。">
   <meta property="og:image" content="https://lixuanye123.github.io/plcbridgepro/assets/arch-blueprint.jpg">
-  <link rel="stylesheet" href="../assets/suite.css?v=2026">
-  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026">
+  <link rel="stylesheet" href="../assets/suite.css?v=2026c">
+  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026g">
 
   <script type="application/ld+json">
   {
@@ -53,25 +53,28 @@
         <span data-i18n="sb.label">EqpKit 软件商城</span>
       </span>
       <nav class="suite-bar-links" aria-label="Product Suite Navigation">
-        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">全部产品</span></a>
+        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">产品总览</span></a>
         <a class="suite-link" href="../secsgemkit/"><span class="suite-dot d-emerald"></span><span>SecsGemKit 2.0</span></a>
         <a class="suite-link" href="../plc2gem/"><span class="suite-dot d-cyan"></span><span>Plc2Gem v1.0</span></a>
         <a class="suite-link is-active" href="../plcbridgepro/"><span class="suite-dot d-sky"></span><span>PlcBridgePro v2.0</span></a>
-        <a class="suite-link" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit 免费工具</span></a>
-        <a class="suite-link" href="../lab/"><span class="suite-dot d-sky"></span><span>3D 产线展厅</span></a>
+        <a class="suite-link" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit</span></a>
+        <a class="suite-link" href="../pricing/"><span class="suite-dot d-emerald"></span><span>价格与授权</span></a>
+        <a class="suite-link" href="../lab/"><span class="suite-dot d-sky"></span><span>3D 产线</span></a>
       </nav>
     </div>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Unified EQPKIT Master Header -->
   <header class="site-header">
     <div class="wrap header-in">
       <div class="header-left">
-        <a class="brand" href="#top" aria-label="PlcBridgePro v2.0">
+        <a class="brand" href="../products/" aria-label="EQPKIT PlcBridgePro v2.0">
           <span class="brand-mark" aria-hidden="true">
-            <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 3 7 12 12 21 7 12 2"/><polyline points="3 12 12 17 21 12"/><polyline points="3 17 12 22 21 17"/></svg>
           </span>
-          <span>PlcBridgePro</span>
+          <span>EQPKIT</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-prod-name">PlcBridgePro</span>
           <span class="brand-ver">v2.0</span>
         </a>
       </div>
@@ -80,7 +83,7 @@
         <a href="#protocols" data-i18n="nav.protocols">5+1 协议</a>
         <a href="#capabilities" data-i18n="nav.cap">核心底座</a>
         <a href="#demo" data-i18n="nav.demo">架构与代码</a>
-        <a href="#pricing" data-i18n="nav.pricing">四档定价</a>
+        <a href="../pricing/#pro-pricing">标准比价</a>
         <a href="#fulfillment" data-i18n="nav.fulfillment">交付清单</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
       </nav>
@@ -90,40 +93,64 @@
           <span data-l="zh">CN</span>
           <span data-l="en">EN</span>
         </button>
-        <button type="button" class="btn btn-primary btn-sm" data-open-contact="p2" data-i18n="nav.cta">预约演示 / 获取报价</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-download="plcbridgepro">免费验证包</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-quote="plcbridgepro:pro-sdk">预约演示 / 报价</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- 2-Column Enterprise Product Hero -->
     <section class="hero">
       <div class="wrap hero-in">
-        <div class="hero-main">
-          <div class="spec-pill">
-            <span class="spec-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.pill">5 NATIVE PLC PROTOCOLS · ZERO GPL · SQLITE FIFO · EXCEL TAG SWAP · .NET 4.8–10</span>
+        <div class="subpage-hero-split">
+          <div class="hero-main">
+            <div class="spec-pill">
+              <span>非标自动化装备 · 五协议原生 PLC 与抗断网 MES 底座</span>
+            </div>
+
+            <h1 data-i18n-html="hero.title">企业级五协议 PLC 通信底座与<br><span class="hl">抗断网 MES 上位机平台</span></h1>
+            <p class="hero-sub" data-i18n="hero.sub">换一张 Excel 点表、配个 MES 地址即可直接出厂联调，保证不卡界面、不丢过账、配方失败自动回滚。五大主流协议 100% 纯 C# 自研零第三方依赖（0 GPL 传染），一套代码通吃 Windows 7 (.NET 4.8) 至 .NET 10。</p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-open-quote="plcbridgepro:pro-sdk">
+                <span>申请企业正式报价 / 架构演示</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-open-download="plcbridgepro">
+                <span>下载免费配套仿真验证工具</span>
+              </button>
+            </div>
+
+            <div class="hero-trust">
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal">5 大协议纯 C# 自研 · 0 GPL 传染风险</em></span>
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal">企业版不限出货台数 · 附博途/倍福 PLC 块</em></span>
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal">标准商业授权合同 · 正规增值税发票</em></span>
+            </div>
           </div>
 
-          <h1 data-i18n-html="hero.title">企业级五协议 PLC 通信底座与<br><span class="hl">抗断网 MES 上位机平台</span></h1>
-          <p class="hero-sub" data-i18n="hero.sub">“拿到手换张 Excel 点表、配个 MES 地址就能直接出厂联调，保证不卡死、不丢过账、不越界误动作。”五大主流协议 100% 纯 C# 自研零第三方依赖（0 GPL 传染），一套代码通吃 .NET Framework 4.8 至 .NET 10，随包附赠博途 SCL / 倍福 ST 标准功能块源码。</p>
-
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-open-contact="p2">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              <span data-i18n="hero.cta1">咨询版本报价 / 预约架构演示</span>
-            </button>
-            <a class="btn btn-secondary" href="../plcbridgekit/">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero.cta2">先试免费绿色仿真工具（41.75MB）</span>
-            </a>
-          </div>
-
-          <div class="hero-trust">
-            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust1">5 大核心协议 100% 纯 C# 原生 · 0 GPL 传染</em></span>
-            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust2">SQLite WAL 严格 FIFO 补传 · 配方失败自动回滚</em></span>
-            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust3">附博途 SCL &amp; 倍福 TwinCAT 3 ST 握手功能块源码</em></span>
-          </div>
+          <aside class="hero-product-frame" aria-label="PlcBridgePro 机柜级多协议网关预览">
+            <div class="hpf-chrome">
+              <span class="hpf-dots"><i></i><i></i><i></i></span>
+              <span>EQPKIT / PLCBRIDGEPRO V2.0 · 5-PLC MES CORE</span>
+            </div>
+            <div class="hpf-media">
+              <img src="../products/assets/ipc-rack.jpg" alt="机柜级多网口工控机直连多品牌 PLC 实景">
+            </div>
+            <div class="hpf-callouts">
+              <div class="hpf-callout">
+                <strong>5 NATIVE + 0 GPL</strong>
+                <span>S7 / ADS / MC / FINS / MB</span>
+              </div>
+              <div class="hpf-callout">
+                <strong>SQLITE WAL FIFO</strong>
+                <span>车间断网过账 0 丢单</span>
+              </div>
+              <div class="hpf-callout">
+                <strong>UNLIMITED SDK</strong>
+                <span>企业出货零加密狗抽成</span>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <dl class="metrics-strip" aria-label="PlcBridgePro Metrics">
@@ -236,7 +263,7 @@
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="3" data-i18n="shot.t3">免费配套工具</button>
             </div>
             <div class="demo-stage" id="demo-stage" role="button" tabindex="0" aria-label="点击放大">
-              <img id="demo-img" src="assets/arch-blueprint.jpg" alt="PlcBridgePro v2.0 架构蓝图">
+              <img id="demo-img" src="../products/assets/ipc-rack.jpg" alt="PlcBridgePro v2.0 机柜级通信网关底座">
               <span class="zoom-chip"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="demo.zoom">点击放大</span></span>
             </div>
             <div class="demo-caption">
@@ -488,14 +515,14 @@
 
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span class="mono">© 2026 PlcBridgePro v2.0 · Pure C# 5-Protocol Industrial Platform</span>
+      <span>© 2026 EqpKit Industrial Software · 苏州易控智联工业软件有限公司（示例） · 苏ICP备2026088412号-1（示例）</span>
       <div class="footer-links">
-        <span class="footer-oa" data-i18n="foot.oa">公众号：半导体自动化笔记</span>
-        <a href="../products/">产品矩阵</a>
+        <a href="../products/">产品总览</a>
+        <a href="../pricing/">价格与授权</a>
         <a href="../secsgemkit/">SecsGemKit</a>
         <a href="../plc2gem/">Plc2Gem</a>
         <a href="../plcbridgekit/">PlcBridgeKit</a>
-        <button type="button" data-open-contact="general" style="color:inherit;font-size:inherit" data-i18n="foot.contact">商务与技术联系</button>
+        <button type="button" data-open-quote="plcbridgepro:pro-sdk" style="color:inherit;font-size:inherit">商务微信：ouoKami_Sama · 1224846840@qq.com</button>
       </div>
     </div>
   </footer>
@@ -560,8 +587,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js" defer></script>
-  <script src="data.js" defer></script>
-  <script src="../assets/suite-core.js" defer></script>
+  <script src="../assets/enterprise-config.js?v=2026h" defer></script>
+  <script src="config.js?v=2026h" defer></script>
+  <script src="data.js?v=2026h" defer></script>
+  <script src="../assets/suite-core.js?v=2026h" defer></script>
+  <script src="../assets/enterprise-modal.js?v=2026h" defer></script>
 </body>
 </html>

@@ -32,8 +32,8 @@
       "nav.faq": "常见问题",
       "nav.cta": "免费下载评估版",
 
-      "hero.title": "零第三方依赖的 C# 设备端 <span class=\"hl\">SECS/GEM</span> 协议栈，<br>一套源码覆盖 .NET&nbsp;Framework&nbsp;4.8 至 .NET&nbsp;10",
-      "hero.sub": "专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；提供免装 win-x64 自包含评估包，连机自动适配任意第三方机台跑通 20/28 步全量预检（带真机安全只读护栏与严格三态判定），一键导出 HTML 与零依赖 8 工作表 Spec 比对 Excel (.xlsx)。",
+      "hero.title": "十余行代码，让 C# 设备软件快速通过<br><span class=\"hl\">晶圆厂 SECS/GEM 验收</span>",
+      "hero.sub": "省去两三个月从零啃通信标准的试错成本。十年老产线 Windows 7 工控机（.NET 4.8）到新一代 .NET 10 一套明文源码通吃；自带免安装一键预验收工具，设备出厂前在办公室就能跑通全套测试并导出对标 Excel 报告，下方可逐层审阅完整技术规格。",
       "hero.ctaPrimary": "下载免装免费评估版（Trial）",
       "hero.ctaSecondary": "查看版本与企业采购",
       "hero.mirrorLbl": "双包可选（win-x64 免装 95MB / 轻量 4MB）：",

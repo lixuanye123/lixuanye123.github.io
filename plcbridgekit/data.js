@@ -17,9 +17,9 @@ window.SUITE_PAGE = {
       enDesc: "Instant side-by-side ABCD/CDAB/BADC/DCBA decoding and encoding for Float/Int32/UInt32, plus Siemens S7 STRING/WSTRING dirty-tail detection and zero-padded clean encoding.",
     },
     {
-      src: "assets/arch-3ch.jpg",
+      src: "../products/assets/field-commissioning.jpg",
       badge: "3-CHANNEL ANTI-BLOCKING",
-      zhTitle: "三通道防阻塞架构：彻底根治“单测全绿、一上产线就卡死”",
+      zhTitle: "车间现场联调实景：三通道防阻塞架构根治“单测全绿、一上产线就卡死”",
       zhDesc: "通道 1 固定 200ms 整包快照读取绝不 await 上游；通道 2 分级背压队列保证四步电平握手永不丢弃；通道 3 唯一单写者收口消灭 Socket 并发冲突。",
       enTitle: "3-Channel Anti-Blocking Architecture: Zero UI Freezes in Production",
       enDesc: "CH1 200ms snapshot polling never awaits MES; CH2 prioritized backpressure protects 4-step handshakes; CH3 single-writer eliminates socket races.",

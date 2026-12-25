@@ -7,7 +7,7 @@
   <title>PlcBridgeKit v1.0 · 免费绿色 PLC 调试与仿真助手 + .NET 4.8~10 三通道防阻塞框架</title>
   <meta name="description" content="PlcBridgeKit v1.0：41.75 MB 免装免费绿色 PLC 调试与仿真助手（零硬件虚拟 Modbus TCP 从站、延迟/半包/闪断故障注入、ABCD/CDAB/BADC/DCBA 四字节序 5 秒解码、西门子 S7 STRING 脏尾字节检测），底层由 94/94 双运行时单测验证的 .NET 4.8~10 三通道防阻塞引擎驱动。">
   <meta name="keywords" content="PlcBridgeKit,免费PLC仿真工具,Modbus TCP模拟器,TCP半包故障注入,四字节序解码,ABCD CDAB转换,西门子S7 STRING脏尾字节,C#上位机三通道,.NET 4.8 PLC">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f4f3ef">
   <link rel="canonical" href="https://lixuanye123.github.io/plcbridgekit/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,8 +16,8 @@
   <meta property="og:title" content="PlcBridgeKit v1.0 · 免费绿色 PLC 调试与仿真助手（41.75 MB 免装）">
   <meta property="og:description" content="永久免费、免装绿包、无广告：无真机虚拟 Modbus 从站 + 故障注入实验室 + 四字节序 5 秒解码 + 西门子脏尾字节告警。">
   <meta property="og:image" content="https://lixuanye123.github.io/plcbridgekit/assets/tool-tab1-sim.png">
-  <link rel="stylesheet" href="../assets/suite.css?v=2026">
-  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026">
+  <link rel="stylesheet" href="../assets/suite.css?v=2026c">
+  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026g">
 
   <script type="application/ld+json">
   {
@@ -42,25 +42,28 @@
         <span data-i18n="sb.label">EqpKit 软件商城</span>
       </span>
       <nav class="suite-bar-links" aria-label="Product Suite Navigation">
-        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">全部产品</span></a>
+        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">产品总览</span></a>
         <a class="suite-link" href="../secsgemkit/"><span class="suite-dot d-emerald"></span><span>SecsGemKit 2.0</span></a>
         <a class="suite-link" href="../plc2gem/"><span class="suite-dot d-cyan"></span><span>Plc2Gem v1.0</span></a>
         <a class="suite-link" href="../plcbridgepro/"><span class="suite-dot d-sky"></span><span>PlcBridgePro v2.0</span></a>
-        <a class="suite-link is-active" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit 免费工具</span></a>
-        <a class="suite-link" href="../lab/"><span class="suite-dot d-sky"></span><span>3D 产线展厅</span></a>
+        <a class="suite-link is-active" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit</span></a>
+        <a class="suite-link" href="../pricing/"><span class="suite-dot d-emerald"></span><span>价格与授权</span></a>
+        <a class="suite-link" href="../lab/"><span class="suite-dot d-sky"></span><span>3D 产线</span></a>
       </nav>
     </div>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Unified EQPKIT Master Header -->
   <header class="site-header">
     <div class="wrap header-in">
       <div class="header-left">
-        <a class="brand" href="#top" aria-label="PlcBridgeKit v1.0">
+        <a class="brand" href="../products/" aria-label="EQPKIT PlcBridgeKit v1.0">
           <span class="brand-mark" aria-hidden="true">
-            <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 3 7 12 12 21 7 12 2"/><polyline points="3 12 12 17 21 12"/><polyline points="3 17 12 22 21 17"/></svg>
           </span>
-          <span>PlcBridgeKit</span>
+          <span>EQPKIT</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-prod-name">PlcBridgeKit</span>
           <span class="brand-ver">FREE v1.0</span>
         </a>
       </div>
@@ -68,7 +71,7 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#capabilities" data-i18n="nav.cap">工具功能</a>
         <a href="#demo" data-i18n="nav.demo">实拍与代码</a>
-        <a href="#upgrade" data-i18n="nav.upgrade">进阶与服务</a>
+        <a href="../pricing/#pro-pricing">企业版比价</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
       </nav>
 
@@ -77,40 +80,64 @@
           <span data-l="zh">CN</span>
           <span data-l="en">EN</span>
         </button>
-        <button type="button" class="btn btn-primary btn-sm" data-open-contact="trial" data-i18n="nav.cta">免费领取 41.75MB 绿包</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-download="plcbridgekit">免费下载绿色包</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- 2-Column Enterprise Product Hero -->
     <section class="hero">
       <div class="wrap hero-in">
-        <div class="hero-main">
-          <div class="spec-pill">
-            <span class="spec-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.pill">FREE PORTABLE WIN-X64 TOOL · ZERO INSTALL · NO ADS · 94/94 TESTS VERIFIED</span>
+        <div class="subpage-hero-split">
+          <div class="hero-main">
+            <div class="spec-pill">
+              <span>现场联调便携工具 · 单文件免装 · 社区永久免费开放</span>
+            </div>
+
+            <h1 data-i18n-html="hero.title">工控上位机出差神器：<br><span class="hl">免费绿色 PLC 仿真与四字节序解码助手</span></h1>
+            <p class="hero-sub" data-i18n="hero.sub">41.75 MB 免装单文件绿包，拷进 U 盘直接带去现场。内置本地虚拟 Modbus TCP 从站（支持延迟 / TCP 半包拆片 / 强制闪断故障注入）、四字节序 5 秒并排解码与西门子字符串脏尾字节检测。</p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-open-download="plcbridgekit">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>免费下载便携绿色包（41.75MB）</span>
+              </button>
+              <a class="btn btn-secondary" href="../plcbridgepro/">
+                <span>了解企业级五协议版 PlcBridgePro →</span>
+              </a>
+            </div>
+
+            <div class="hero-trust">
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal">永久免费 · 无需安装 .NET · 零广告弹窗</em></span>
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal">无真机随时压测拆包、粘包与断线自愈</em></span>
+              <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal">与企业级 PlcBridgePro 同源内核驱动</em></span>
+            </div>
           </div>
 
-          <h1 data-i18n-html="hero.title">工控上位机出差神器：<br><span class="hl">免费绿色 PLC 仿真与四字节序解码助手</span></h1>
-          <p class="hero-sub" data-i18n="hero.sub">41.75 MB 免装单文件绿包，拷进 U 盘直接带去现场。内置本地虚拟 Modbus TCP 从站（支持延迟 / TCP 半包拆片 / 强制闪断故障注入）、ABCD/CDAB/BADC/DCBA 四字节序 5 秒并排解码与西门子 S7 STRING/WSTRING 脏尾字节检测，底层由 94/94 单测验证的 .NET 4.8~10 三通道防阻塞框架强力驱动。</p>
-
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-open-contact="trial">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero.cta1">免费领取绿色免装包（41.75MB）</span>
-            </button>
-            <a class="btn btn-secondary" href="../plcbridgepro/">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
-              <span data-i18n="hero.cta2">企业级五协议需求？看 PlcBridgePro v2.0</span>
-            </a>
-          </div>
-
-          <div class="hero-trust">
-            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust1">永久免费 · 无需安装 .NET · 无广告无弹窗</em></span>
-            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust2">出差无真机可随时压测拆包、粘包与断线自愈</em></span>
-            <span><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><em style="font-style:normal" data-i18n="hero.trust3">配套提供 ¥99 远程排障与 C# 上位机定制服务</em></span>
-          </div>
+          <aside class="hero-product-frame" aria-label="PlcBridgeKit 现场便携排障预览">
+            <div class="hpf-chrome">
+              <span class="hpf-dots"><i></i><i></i><i></i></span>
+              <span>EQPKIT / PLCBRIDGEKIT V1.0 · FIELD DIAGNOSTIC</span>
+            </div>
+            <div class="hpf-media">
+              <img src="../products/assets/field-commissioning.jpg" alt="工程师车间现场笔记本连接电控柜排障实景">
+            </div>
+            <div class="hpf-callouts">
+              <div class="hpf-callout">
+                <strong>41.75 MB USB</strong>
+                <span>免装环境双击即跑</span>
+              </div>
+              <div class="hpf-callout">
+                <strong>3-SEG TCP SPLIT</strong>
+                <span>延迟/半包/闪断注入</span>
+              </div>
+              <div class="hpf-callout">
+                <strong>4-ENDIAN 5s</strong>
+                <span>并排解码与 S7 清零</span>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <dl class="metrics-strip" aria-label="PlcBridgeKit Metrics">
@@ -330,14 +357,14 @@
 
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span class="mono">© 2026 PlcBridgeKit v1.0 · Free Portable PLC Tool &amp; 3-Channel Engine</span>
+      <span>© 2026 EqpKit Industrial Software · 苏州易控智联工业软件有限公司（示例） · 苏ICP备2026088412号-1（示例）</span>
       <div class="footer-links">
-        <span class="footer-oa" data-i18n="foot.oa">公众号：半导体自动化笔记</span>
-        <a href="../products/">产品矩阵</a>
+        <a href="../products/">产品总览</a>
+        <a href="../pricing/">价格与授权</a>
         <a href="../secsgemkit/">SecsGemKit</a>
         <a href="../plc2gem/">Plc2Gem</a>
         <a href="../plcbridgepro/">PlcBridgePro</a>
-        <button type="button" data-open-contact="general" style="color:inherit;font-size:inherit" data-i18n="foot.contact">商务与技术联系</button>
+        <button type="button" data-open-download="plcbridgekit" style="color:inherit;font-size:inherit">技术支持微信：ouoKami_Sama · 1224846840@qq.com</button>
       </div>
     </div>
   </footer>
@@ -402,8 +429,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js" defer></script>
-  <script src="data.js" defer></script>
-  <script src="../assets/suite-core.js" defer></script>
+  <script src="../assets/enterprise-config.js?v=2026h" defer></script>
+  <script src="config.js?v=2026h" defer></script>
+  <script src="data.js?v=2026h" defer></script>
+  <script src="../assets/suite-core.js?v=2026h" defer></script>
+  <script src="../assets/enterprise-modal.js?v=2026h" defer></script>
 </body>
 </html>

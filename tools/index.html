@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if(location.protocol!=="file:"&&!/\/$|\.html$/i.test(location.pathname)){location.replace(location.pathname+"/"+location.search+location.hash);}</script>
+  <title>EqpKit 在线工控与单片机调试工具箱 · 四字节序解码 / Modbus CRC-16 粘包拆包 / SECS 拒码速查</title>
+  <meta name="description" content="免费免装纯前端工控与单片机联调工具箱：支持 ABCD/CDAB/BADC/DCBA 四字节序 Float/Int32 并排解码、西门子 S7 STRING 脏尾字节检测、Modbus RTU CRC-16 计算与串口粘包滑窗拆包模拟、以及半导体 SECS/GEM (HSMS T3~T8 / S9Fx / HCACK / ACKC7) 拒码速查。">
+  <meta name="keywords" content="四字节序解码,ABCD CDAB BADC DCBA,西门子S7 String脏尾字节,Modbus RTU CRC16计算器,串口粘包拆包模拟,SECS GEM S9F7 HCACK ACKC7速查,EqpKit,单片机上位机联调">
+  <meta name="theme-color" content="#f4f3ef">
+  <link rel="canonical" href="https://eqpkit.cn/tools/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EqpKit 在线工控与单片机调试工具箱",
+    "url": "https://eqpkit.cn/tools/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All (Browser Offline Pure JS)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "description": "纯前端零上传离线运行的工控与嵌入式调试工具集：四字节序浮点解码、西门子 S7 STRING 脏尾字节检测、Modbus CRC-16 计算与滑窗拆包模拟、SECS/GEM 进厂 FAT 常见拒码速查。"
+  }
+  </script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="wrap top-in">
+      <a class="brand" href="../products/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 3 7 12 12 21 7 12 2"/><polyline points="3 12 12 17 21 12"/><polyline points="3 17 12 22 21 17"/></svg>
+        </span>
+        <span>EQPKIT</span>
+        <span class="brand-tag">TOOLS · 免费在线</span>
+      </a>
+      <nav class="nav" aria-label="Suite Navigation">
+        <a href="../products/">软件矩阵</a>
+        <a href="../secsgemkit/">SecsGemKit</a>
+        <a href="../plc2gem/">Plc2Gem</a>
+        <a href="../plcbridgepro/">PlcBridgePro</a>
+        <a href="../plcbridgekit/">PlcBridgeKit 绿包</a>
+        <a href="../tools/" class="is-active">在线工具箱</a>
+      </nav>
+      <div class="actions">
+        <button type="button" class="btn" data-copy="ouoKami_Sama">微信：ouoKami_Sama</button>
+        <a class="btn btn-primary" href="../products/#services">软件与硬件定制</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="kicker">PURE BROWSER · ZERO UPLOAD · OFFLINE SAFE</span>
+        <h1>工控上位机 · 单片机 · SECS/GEM 免费在线调试工具箱</h1>
+        <p class="hero-sub">
+          专为 PLC / STC / ESP32 / STM32 联调与半导体进厂 FAT 排障打造的纯本地浏览器工具（100% 本地 JS 计算，零报文上传、建议 <code>Ctrl+D</code> 收藏常备）。
+        </p>
+
+        <div class="tool-tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="byteorder">
+            <span class="tab-num">01</span> 四字节序 &amp; 西门子 S7 String 解码
+          </button>
+          <button type="button" class="tab-btn" data-tab="crc">
+            <span class="tab-num">02</span> Modbus CRC-16 计算 &amp; 串口粘包拆包模拟
+          </button>
+          <button type="button" class="tab-btn" data-tab="secs">
+            <span class="tab-num">03</span> SECS/GEM 进厂拒码与 T3~T8 速查
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="wrap">
+        <!-- ================= PANEL 1: 4-Byte-Order & S7 String ================= -->
+        <div class="panel is-active" data-panel="byteorder">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">HEX → 四字节序并排解码（5 秒锁真实数值）</h2>
+                  <p class="card-desc">输入 PLC / 仪表 / 单片机读回的 4 字节十六进制，瞬间并排对比 ABCD / CDAB / BADC / DCBA。</p>
+                </div>
+              </div>
+              <label class="field-lbl" for="hex4-input">4 字节 HEX（空格可选，支持 0x 前缀）</label>
+              <input id="hex4-input" class="input" value="41 CB 33 33" placeholder="例如：41 CB 33 33">
+              <div class="presets">
+                <button type="button" class="chip" data-hex4-preset="41 CB 33 33">示例：25.4℃ (ABCD)</button>
+                <button type="button" class="chip" data-hex4-preset="33 33 41 CB">示例：25.4℃ (CDAB 国产仪表)</button>
+                <button type="button" class="chip" data-hex4-preset="33 33 CB 41">示例：25.4℃ (DCBA 单片机小端)</button>
+                <button type="button" class="chip" data-hex4-preset="42 F6 E6 66">示例：123.45 (ABCD)</button>
+              </div>
+              <table class="res-table">
+                <thead>
+                  <tr><th>字节序</th><th>常见厂家/芯片</th><th>Float32</th><th>Int32</th><th>UInt32</th></tr>
+                </thead>
+                <tbody id="hex4-tbody"></tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">十进制 Float32 → 四字节序 HEX 反推编码</h2>
+                    <p class="card-desc">给单片机或 PLC 写模拟设定值时，一键生成 4 种顺序的 2 个 Modbus 寄存器十六进制。</p>
+                  </div>
+                </div>
+                <label class="field-lbl" for="dec-float-input">十进制浮点数</label>
+                <input id="dec-float-input" class="input" type="number" step="any" value="25.4">
+                <table class="res-table">
+                  <thead><tr><th>字节序</th><th>4 字节 HEX（两寄存器）</th><th>操作</th></tr></thead>
+                  <tbody id="enc-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">西门子 S7 STRING 脏尾字节检测器</h2>
+                    <p class="card-desc">西门子 STRING 前 2 字节为 [MaxLen][ActualLen]，若上位机不按 ActualLen 截断，旧条码尾部会残留在 DB 里引发串料！</p>
+                  </div>
+                </div>
+                <label class="field-lbl" for="s7-hex-input">DB 块原始字节 HEX</label>
+                <input id="s7-hex-input" class="input" value="0A 05 4C 4F 54 30 31 58 59 5A 00 00">
+                <div class="presets">
+                  <button type="button" class="chip" data-s7-preset="0A 05 4C 4F 54 30 31 58 59 5A 00 00">脏尾警报示例（LOT01 后藏 XYZ）</button>
+                  <button type="button" class="chip" data-s7-preset="10 06 52 43 50 5F 30 32 00 00 00 00">干净示例（RCP_02）</button>
+                </div>
+                <div id="s7-out"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="promo-strip">
+            <div>
+              <h3>需要本地免装桌面版？附带零硬件虚拟 Modbus 故障注入（延迟 / 半包 / 闪断）</h3>
+              <p>永久免费的 41.75 MB 单文件绿色工具 <strong>PlcBridgeKit v1.0</strong>，支持现场断网 U 盘双击即用。</p>
+            </div>
+            <div class="promo-btns">
+              <a class="btn btn-accent" href="../plcbridgekit/?from=tools">查看免费绿色工具 PlcBridgeKit</a>
+              <a class="btn" href="../plcbridgepro/?from=tools">五协议企业平台 PlcBridgePro</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 2: CRC-16 & Sticky Frame Parser ================= -->
+        <div class="panel" data-panel="crc">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Modbus RTU 组帧与 CRC-16 (0xA001) 计算器</h2>
+                  <p class="card-desc">输入任意十六进制帧体，自动计算小端发送顺序 [CRC_L CRC_H]（STC / STM32 / ESP32 / 工业仪表通用）。</p>
+                </div>
+              </div>
+              <div class="row-inline" style="margin-bottom:12px;">
+                <div>
+                  <label class="field-lbl" for="mb-slave">从站地址</label>
+                  <input id="mb-slave" class="input" type="number" min="1" max="247" value="1">
+                </div>
+                <div>
+                  <label class="field-lbl" for="mb-func">功能码</label>
+                  <select id="mb-func" class="select">
+                    <option value="03" selected>0x03 读保持</option>
+                    <option value="04">0x04 读输入</option>
+                    <option value="06">0x06 写单寄存器</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl" for="mb-addr">起始地址(Dec)</label>
+                  <input id="mb-addr" class="input" type="number" min="0" max="65535" value="0">
+                </div>
+                <div>
+                  <label class="field-lbl" for="mb-val">数量/写入值</label>
+                  <input id="mb-val" class="input" type="number" min="0" max="65535" value="2">
+                </div>
+              </div>
+              <button type="button" class="btn btn-xs" id="mb-build-btn" style="margin-bottom:12px;">一键生成标准 Modbus RTU 请求帧</button>
+
+              <label class="field-lbl" for="crc-input">待校验原始 HEX（不含末尾 2 字节 CRC）</label>
+              <textarea id="crc-input" class="textarea">01 03 00 00 00 02</textarea>
+              <div id="crc-out"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">串口粘包 / 半包 / 杂波滑窗拆包模拟器</h2>
+                  <p class="card-desc">模拟下位机帧 <code>[0xAA 0x55][Seq][Cmd][Len][Payload][CRC_L][CRC_H]</code>：自动过滤开机杂波、CRC 失败仅滑 1 字节重锁相、保留半包尾部。</p>
+                </div>
+              </div>
+              <label class="field-lbl" for="stream-input">粘贴混乱的串口原始字节流 HEX</label>
+              <textarea id="stream-input" class="textarea">0D 0A AA 55 99 01 02 FF EE AA 55 01 01 05 FE 00 E0 01 01 AC DD AA 55 02 01 05 09 01 EA 01 03 B9 22 AA 55 03 01</textarea>
+              <div class="presets">
+                <button type="button" class="chip" id="stream-demo-btn">一键注入「杂波 + 假帧头 + 2条粘包真帧 + 尾部半包」实测</button>
+              </div>
+              <div id="stream-out"></div>
+            </div>
+          </div>
+
+          <div class="promo-strip">
+            <div>
+              <h3>手头有 STC / ESP32 / STM32 硬件板子或 C# 上位机需要定制、代采实物调通？</h3>
+              <p>承接单片机固件 + 代采元器件接线调试视频验收包邮（¥50 起步），以及 WinForm/WPF 上位机与 RS485/MQTT 软硬一体交付。</p>
+            </div>
+            <div class="promo-btns">
+              <a class="btn btn-accent" href="https://www.goofish.com/item?id=1108880730194" target="_blank" rel="noopener noreferrer">闲鱼担保：B3 单片机硬件定制</a>
+              <a class="btn" href="https://www.goofish.com/item?id=1110031465398" target="_blank" rel="noopener noreferrer">闲鱼担保：B2 C# 上位机定制</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 3: SECS/GEM Reject Codes & Timers ================= -->
+        <div class="panel" data-panel="secs">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">SECS/GEM 进厂 FAT 常见拒码与 HSMS 定时器速查库</h2>
+                <p class="card-desc">输入报错关键字（如 <code>T3</code>、<code>S9F7</code>、<code>HCACK</code>、<code>ACKC7</code>、<code>S2F33</code>、<code>PPBODY</code>）1 秒定位 SEMI 规范含义与 C# 修法。</p>
+              </div>
+            </div>
+            <input id="secs-search" class="input" placeholder="搜索报错码或关键字：T3 / T7 / S9F7 / HCACK / ACKC7 / PPGNT / S2F33 ...">
+            <div class="secs-filters">
+              <button type="button" class="btn btn-xs btn-primary" data-secs-cat="ALL">全部</button>
+              <button type="button" class="btn btn-xs" data-secs-cat="HSMS">HSMS T3~T8</button>
+              <button type="button" class="btn btn-xs" data-secs-cat="S9Fx">Stream 9 报错</button>
+              <button type="button" class="btn btn-xs" data-secs-cat="HCACK">S2F42 远程指令</button>
+              <button type="button" class="btn btn-xs" data-secs-cat="S7">Stream 7 配方</button>
+              <button type="button" class="btn btn-xs" data-secs-cat="E30">E30 事件绑定</button>
+            </div>
+            <div id="secs-list"></div>
+          </div>
+
+          <div class="promo-strip">
+            <div>
+              <h3>想在出厂前 15 秒把 28 步 SECS/GEM + GEM300 协议预检全自动跑一遍？</h3>
+              <p><strong>SecsGemKit 2.0</strong>（.NET 4.8~10 零依赖明文源码）与 <strong>Plc2Gem v1.0</strong>（老旧 PLC 免改代码外挂软网关）均支持先免费评估再采购。</p>
+            </div>
+            <div class="promo-btns">
+              <a class="btn btn-accent" href="../secsgemkit/?from=tools">SecsGemKit 2.0（含免费 28 步预检）</a>
+              <a class="btn" href="../plc2gem/?from=tools">Plc2Gem v1.0（免改老 PLC）</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="mono">© 2026 EQPKIT · Pure Client-Side Industrial Engineering Tools</span>
+      <div class="foot-links">
+        <span>公众号：半导体自动化笔记</span>
+        <a href="../products/">软件矩阵</a>
+        <a href="../secsgemkit/">SecsGemKit</a>
+        <a href="../plc2gem/">Plc2Gem</a>
+        <a href="../plcbridgepro/">PlcBridgePro</a>
+        <a href="../plcbridgekit/">PlcBridgeKit</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="tools.js" defer></script>
+</body>
+</html>

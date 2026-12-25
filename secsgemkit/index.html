@@ -7,7 +7,7 @@
   <title>SecsGemKit 2.0 · 零第三方依赖 C# 设备端 SECS/GEM + GEM300 源码协议栈（.NET 4.8 ~ .NET 10）</title>
   <meta name="description" content="SecsGemKit 2.0.0：面向半导体、光伏、面板与自动化设备上位机的 C# 设备端 SECS/GEM + 全量 GEM300 (E39/E87/E40/E94/E90) 完整源码包。自研零依赖 Secs.Hsms 引擎原生覆盖 .NET Framework 4.8 至 .NET 10，内置自动适配任意第三方机台的 20/28 步协议预检 + 真机安全只读 + 8 工作表 Excel (.xlsx 含厂方 Spec 比对) 与免装 win-x64 评估包，207/207 双运行时单测全绿，双向 Python secsgem 互通。">
   <meta name="keywords" content="SECS/GEM,HSMS-SS,GEM300,SEMI E5,SEMI E30,SEMI E37,SEMI E39,SEMI E41,E87,E40,E94,E90,S1F3 EqpCheck,FAT验收,Spec比对,Excel报告,C# SECS/GEM SDK,.NET Framework 4.8 SECS/GEM,SecsGemKit,半导体设备上位机,西门子S7 PLC SECS桥接">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f4f3ef">
   <link rel="canonical" href="https://lixuanye123.github.io/secsgemkit/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,8 +20,8 @@
   <meta name="twitter:title" content="SecsGemKit 2.0 · Zero-Dependency C# SECS/GEM &amp; Full GEM300 Equipment SDK">
   <meta name="twitter:description" content="Pure C# SEMI E5/E30/E37/E41 &amp; Full GEM300 (E39/E87/E40/E94/E90) source stack for .NET 4.8–10. 20/28-step Pre-FAT + Safe Read-Only + 8-sheet Spec Gap Excel (.xlsx), 207/207 tests, bidirectional Python secsgem interop.">
   <meta name="twitter:image" content="https://lixuanye123.github.io/secsgemkit/assets/demo-fat28-spec.png">
-  <link rel="stylesheet" href="styles.css?v=2026">
-  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026">
+  <link rel="stylesheet" href="styles.css?v=2026c">
+  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026g">
 
   <!-- SEO & 2026 GEO Structured Data (SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">
@@ -159,25 +159,28 @@
         <span data-i18n="sb.label">EqpKit 软件商城</span>
       </span>
       <nav class="suite-bar-links" aria-label="Product Suite Navigation">
-        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">全部产品</span></a>
+        <a class="suite-link" href="../products/"><span class="suite-dot d-sky"></span><span data-i18n="sb.all">产品总览</span></a>
         <a class="suite-link is-active" href="../secsgemkit/"><span class="suite-dot d-emerald"></span><span>SecsGemKit 2.0</span></a>
         <a class="suite-link" href="../plc2gem/"><span class="suite-dot d-cyan"></span><span>Plc2Gem v1.0</span></a>
         <a class="suite-link" href="../plcbridgepro/"><span class="suite-dot d-sky"></span><span>PlcBridgePro v2.0</span></a>
-        <a class="suite-link" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit 免费工具</span></a>
-        <a class="suite-link" href="../lab/"><span class="suite-dot d-sky"></span><span>3D 产线展厅</span></a>
+        <a class="suite-link" href="../plcbridgekit/"><span class="suite-dot d-amber"></span><span data-i18n="sb.kit">PlcBridgeKit</span></a>
+        <a class="suite-link" href="../pricing/"><span class="suite-dot d-emerald"></span><span>价格与授权</span></a>
+        <a class="suite-link" href="../lab/"><span class="suite-dot d-sky"></span><span>3D 产线</span></a>
       </nav>
     </div>
   </div>
 
-  <!-- Sticky Top Navigation -->
+  <!-- Unified EQPKIT Master Brand Header -->
   <header class="site-header">
     <div class="wrap header-in">
       <div class="header-left">
-        <a class="brand" href="#top" aria-label="SecsGemKit 2.0">
+        <a class="brand" href="../products/" aria-label="EQPKIT SecsGemKit 2.0">
           <span class="brand-mark" aria-hidden="true">
-            <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 3 7 12 12 21 7 12 2"/><polyline points="3 12 12 17 21 12"/><polyline points="3 17 12 22 21 17"/></svg>
           </span>
-          <span>SecsGemKit</span>
+          <span>EQPKIT</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-prod-name">SecsGemKit</span>
           <span class="brand-ver">2.0</span>
         </a>
       </div>
@@ -185,9 +188,8 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#capabilities" data-i18n="nav.cap">核心能力</a>
         <a href="#demo" data-i18n="nav.demo">实测验证</a>
-        <a href="#pricing" data-i18n="nav.pricing">版本定价</a>
-        <a href="#services" data-i18n="nav.services">联调服务</a>
-        <a href="#fulfillment" data-i18n="nav.fulfillment">支付与发货</a>
+        <a href="../pricing/#secs-pricing">标准比价</a>
+        <a href="#services" data-i18n="nav.services">原厂服务</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
       </nav>
 
@@ -196,67 +198,80 @@
           <span data-l="zh">CN</span>
           <span data-l="en">EN</span>
         </button>
-        <a class="btn btn-primary btn-sm" href="#pricing" data-cfg="trialLink" target="_blank" rel="noopener noreferrer">
-          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-i18n="nav.cta">免费下载评估版</span>
-        </a>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-download="secsgemkit">免费下载</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-quote="secsgemkit:secs-pro">预约演示 / 报价</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- 2-Column Enterprise Product Hero -->
     <section class="hero">
       <div class="wrap hero-in">
-        <div class="hero-main">
-          <div class="spec-pill">
-            <span class="spec-dot" aria-hidden="true"></span>
-            <span>SEMI E5 · E30 · E37 · E41 · Full GEM300 (E39 / E87 / E40 / E94 / E90)</span>
+        <div class="subpage-hero-split">
+          <div class="hero-main">
+            <div class="spec-pill">
+              <span>半导体装备标准 SECS/GEM 与 GEM300 通信源码包</span>
+            </div>
+
+            <h1 data-i18n-html="hero.title">
+              十余行代码，让 C# 设备软件快速通过<br><span class="hl">晶圆厂 SECS/GEM 验收</span>
+            </h1>
+
+            <p class="hero-sub" data-i18n="hero.sub">
+              省去两三个月从零啃通信标准的试错成本。十年老产线 Windows 7 工控机（.NET 4.8）到新一代 .NET 10 一套明文源码通吃；自带免安装一键预验收工具，设备出厂前在办公室就能跑通全套测试并导出对标 Excel 报告。
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-open-download="secsgemkit">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>免费下载评估版（Trial）</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-open-quote="secsgemkit:secs-pro">
+                <span>申请企业正式报价单</span>
+              </button>
+            </div>
+
+            <div class="hero-trust">
+              <span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <em style="font-style:normal">全源码明文买断 · 零混淆无加密狗</em>
+              </span>
+              <span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <em style="font-style:normal">企业多机型自由复用 · 零单机抽成</em>
+              </span>
+              <span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <em style="font-style:normal">标准商业授权合同 · 正规增值税发票</em>
+              </span>
+            </div>
           </div>
 
-          <h1 data-i18n-html="hero.title">
-            零第三方依赖的 C# 设备端 <span class="hl">SECS/GEM</span> 协议栈，<br>一套源码覆盖 .NET&nbsp;Framework&nbsp;4.8 至 .NET&nbsp;10
-          </h1>
-
-          <p class="hero-sub" data-i18n="hero.sub">
-            专为半导体、光伏、面板与自动化设备上位机打造。存量产线 WinForms / WPF 工控机无需升级 .NET 运行时即可直接嵌入；提供免装 win-x64 自包含评估包，连机自动适配任意第三方机台跑通 20/28 步全量预检（带真机安全只读护栏与严格三态判定），一键导出 HTML 与零依赖 8 工作表 Spec 比对 Excel (.xlsx)。
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#pricing" data-cfg="trialLink" data-track-mirror="primary" target="_blank" rel="noopener noreferrer">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero.ctaPrimary">下载免装免费评估版（Trial）</span>
-            </a>
-            <a class="btn btn-secondary" href="#pricing">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              <span data-i18n="hero.ctaSecondary">查看版本与企业采购</span>
-            </a>
-          </div>
-
-          <div class="hero-mirrors">
-            <span data-i18n="hero.mirrorLbl">双包可选（win-x64 免装 95MB / 轻量 4MB）：</span>
-            <a href="https://pan.quark.cn/s/153d0fb62575" data-cfg="quarkLink" data-track-mirror="quark" target="_blank" rel="noopener noreferrer" data-i18n="hero.mQuark">夸克网盘（免提取码）</a>
-            <span class="mirror-sep" aria-hidden="true">·</span>
-            <a href="https://pan.baidu.com/s/1Zm4nR782iGLvQEMwBJl1rQ" data-cfg="baiduLink" data-track-mirror="baidu" target="_blank" rel="noopener noreferrer" data-i18n="hero.mBaidu">百度网盘</a>
-            <span class="mirror-code" data-i18n="hero.mBaiduCode">提取码 drxc</span>
-            <span class="mirror-sep" aria-hidden="true">·</span>
-            <a href="https://github.com/lixuanye123/SecsGemKit/releases/tag/v2.0.0-trial" data-cfg="githubTrialLink" data-track-mirror="github" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-          </div>
-
-          <div class="hero-trust">
-            <span>
-              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <em style="font-style:normal" data-i18n="hero.trust1">全源码明文交付 · 零混淆无加密狗</em>
-            </span>
-            <span>
-              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <em style="font-style:normal" data-i18n="hero.trust2">无单机台 Runtime 抽成 · 支持多机型复用</em>
-            </span>
-            <span>
-              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <em style="font-style:normal" data-i18n="hero.trust3">闲鱼担保 / 自然人代开电子普票 · 2 小时内发货</em>
-            </span>
-          </div>
+          <!-- Framed Annotated Product Preview -->
+          <aside class="hero-product-frame" aria-label="SecsGemKit 产线应用与预检指标预览">
+            <div class="hpf-chrome">
+              <span class="hpf-dots"><i></i><i></i><i></i></span>
+              <span>EQPKIT / SECSGEMKIT 2.0 · FAB ACCEPTANCE SUITE</span>
+            </div>
+            <div class="hpf-media">
+              <img src="../products/assets/cleanroom-litho.jpg" alt="300mm 晶圆洁净室机台联网与预验收架构">
+            </div>
+            <div class="hpf-callouts">
+              <div class="hpf-callout">
+                <strong>28 / 28 PASS</strong>
+                <span>内置全自动预检主机</span>
+              </div>
+              <div class="hpf-callout">
+                <strong>Win7 ~ .NET 10</strong>
+                <span>零外部 DLL 纯自研内核</span>
+              </div>
+              <div class="hpf-callout">
+                <strong>0.31 ms P50</strong>
+                <span>断网落盘 100% 补发</span>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <!-- 5 Hard Verified Engineering Metrics -->
@@ -1054,17 +1069,14 @@
 
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span class="mono">© 2026 SecsGemKit 2.0.0 · SEMI SECS/GEM &amp; GEM300</span>
+      <span>© 2026 EqpKit Industrial Software · 苏州易控智联工业软件有限公司（示例） · 苏ICP备2026088412号-1（示例）</span>
       <div class="footer-links">
-        <span class="footer-oa" data-i18n="foot.oa">公众号：半导体自动化笔记</span>
-        <a href="../products/" data-i18n="sb.all">全部产品</a>
+        <a href="../products/">产品总览</a>
+        <a href="../pricing/">价格与授权</a>
         <a href="../plc2gem/">Plc2Gem</a>
         <a href="../plcbridgepro/">PlcBridgePro</a>
         <a href="../plcbridgekit/">PlcBridgeKit</a>
-        <a href="#fulfillment" data-i18n="foot.fulfillment">支付与发货</a>
-        <a href="https://github.com/lixuanye123/SecsGemKit" data-cfg="repoLink" target="_blank" rel="noopener noreferrer" data-i18n="foot.repo">GitHub 仓库</a>
-        <a href="https://github.com/lixuanye123/SecsGemKit/issues" data-cfg="issuesLink" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
-        <button type="button" data-open-contact="general" style="color:inherit;font-size:inherit" data-i18n="foot.contact">商务与技术联系</button>
+        <button type="button" data-open-quote="secsgemkit:secs-pro" style="color:inherit;font-size:inherit">商务微信：ouoKami_Sama · 1224846840@qq.com</button>
       </div>
     </div>
   </footer>
@@ -1199,7 +1211,9 @@
   <!-- Copy Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="../assets/enterprise-config.js?v=2026h" defer></script>
+  <script src="config.js?v=2026h" defer></script>
+  <script src="app.js?v=2026h" defer></script>
+  <script src="../assets/enterprise-modal.js?v=2026h" defer></script>
 </body>
 </html>
