@@ -133,7 +133,9 @@ window.SUITE_PAGE = {
       "cs3.sol": "引入 PlcBridgePro v2.0 企业不限台数版统一通信层，启用本地持久化队列与工艺配方写后回读自动回滚机制。",
       "cs3.res": "新机型软件交付周期缩短 60%，模拟拔网线 45 分钟恢复后 1.4 万条过账数据 0 丢失。",
 
-      "lab.kicker": "在线交互式 3D 数字孪生",
+      "lab.kicker": "在线交互式 3D 数字孪生与抗断网演练",
+      "pro.title": "产线全透明，断网零丢单。",
+      "pro.sub": "在浏览器里直接走进 1:1 自动化 300mm 晶圆产线，并实时模拟车间网络中断时的本地持久化缓存与按序补传。",
       "lab.title": "在浏览器里走进 1:1 自动化 300mm 晶圆产线",
       "lab.desc": "自由环视光刻、刻蚀、抛光、量测四大核心机台与空中天车传盒，直观体验从载具上料到工艺加工的完整设备通信闭环。",
       "lab.t1": "四机台全流程还原",
@@ -194,9 +196,9 @@ window.SUITE_PAGE = {
 
       "svc.kicker": "原厂工程配套服务",
       "svc.title": "交期紧迫或现场复杂？原厂架构师团队全程护航",
-      "svc.sub": "仅聚焦核心工业通信与厂端验收交付，签订规范技术服务协议，按里程碑节点透明验收。",
+      "svc.sub": "点击任意服务即可查看清晰交付里程碑并一键预约，按节点透明验收，支持企业报销与增值税发票。",
       "svc.s1t": "工业通信与 SECS 紧急远程排障",
-      "svc.s1p": "专项技术支持",
+      "svc.s1p": "¥99 / ¥299 按次",
       "svc.s1d": "针对现场偶发掉线、粘包乱码、上位机轮询假死或晶圆厂报文拒码，原厂工程师远程直连定位根因并交付修复补丁。",
       "svc.s2t": "晶圆厂 SECS/GEM 验收专项陪跑",
       "svc.s2p": "¥1,500 起 / 机型",
@@ -204,7 +206,7 @@ window.SUITE_PAGE = {
       "svc.s3t": "设备上位机与产线联网交钥匙定制",
       "svc.s3p": "30% / 40% / 30% 里程碑",
       "svc.s3d": "基于成熟工业底座快速定制设备控制界面、多品牌 PLC 数据采集与车间 MES 对接系统，按阶段节点验收交付。",
-      "svc.cta": "预约原厂工程师 →",
+      "svc.cta": "预约原厂工程师 ›",
 
       "faq.kicker": "企业采购与授权常见疑问",
       "faq.title": "选型、授权范围与商务合规说明",
@@ -369,7 +371,9 @@ window.SUITE_PAGE = {
       "cs3.sol": "Standardized on PlcBridgePro v2.0 Enterprise SDK with SQLite WAL strict-FIFO outbox and pre-write recipe backup/rollback.",
       "cs3.res": "Cut new-order software delivery time by 60%, with 0 lost lot records across a 45-minute cable-pull stress test (14,820 records).",
 
-      "lab.kicker": "INTERACTIVE 3D DIGITAL TWIN",
+      "lab.kicker": "INTERACTIVE 3D DIGITAL TWIN & RESILIENCE",
+      "pro.title": "Full Fab Visibility. Zero Lost Records.",
+      "pro.sub": "Step inside a 1:1 automated 300mm wafer line in your browser and test shop-floor network cut failover with strict FIFO replay.",
       "lab.title": "Explore a 1:1 Automated 300mm Wafer Production Line in Browser",
       "lab.desc": "Orbit lithography, etch, CMP, metrology, and overhead OHT shuttles in real time to see equipment connectivity in action.",
       "lab.t1": "4-Station Fab Topology",

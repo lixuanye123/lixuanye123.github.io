@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>if(location.protocol!=="file:"&&!/\/$|\.html$/i.test(location.pathname)){location.replace(location.pathname+"/"+location.search+location.hash);}</script>
   <title>价格与商业授权 · EqpKit 工业与半导体设备通信软件标准比价表</title>
-  <meta name="description" content="EqpKit 全系工业软件标准公开报价与商业授权说明：SecsGemKit 2.0、Plc2Gem v1.0、PlcBridgePro v2.0 与免费工具 PlcBridgeKit。透明买断制、零单机出货抽成、支持免装评估与正规增值税发票。">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="EqpKit 全系工业软件标准公开报价与商业授权说明：SecsGemKit 2.0、Plc2Gem v1.0、PlcBridgePro v2.0、免费工具 PlcBridgeKit 与原厂验收陪跑服务。透明买断制、零单机出货抽成、支持免装评估与正规增值税发票。">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://eqpkit.cn/pricing/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/suite.css?v=2026g">
-  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026g">
+  <link rel="stylesheet" href="../assets/suite.css?v=2026j">
+  <link rel="stylesheet" href="../assets/eqpkit-store.css?v=2026j">
 </head>
 <body data-storefront="true" data-pricing-page="true">
-  <!-- Unified EQPKIT Enterprise Master Header -->
+  <!-- Unified Apple-Style Frosted Header -->
   <header class="site-header">
     <div class="wrap header-in nav-in">
       <div class="brand-group">
@@ -29,68 +29,80 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="../products/">产品总览</a>
-        <a href="#secs-pricing">SecsGemKit</a>
-        <a href="#p2g-pricing">Plc2Gem</a>
-        <a href="#pro-pricing">PlcBridgePro</a>
-        <a href="#tco-compare">买断 vs 按台授权</a>
+        <a href="#secs-pricing" data-jump-group="secs">SecsGemKit</a>
+        <a href="#p2g-pricing" data-jump-group="p2g">Plc2Gem</a>
+        <a href="#pro-pricing" data-jump-group="pro">PlcBridgePro</a>
+        <a href="#svc-pricing" data-jump-group="svc">原厂服务</a>
+        <a href="#tco-compare">省钱测算</a>
       </nav>
 
       <div class="header-right">
-        <button type="button" class="btn btn-secondary btn-sm" data-open-download="secsgemkit">免费下载评估</button>
-        <button type="button" class="btn btn-primary btn-sm" data-open-quote="secsgemkit:secs-pro">获取正式报价单</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-download="secsgemkit">免费下载</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-quote="secsgemkit:secs-pro">获取报价单</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Pricing Hero -->
+    <!-- Centered Apple Pricing Hero -->
     <section class="pricing-hero">
       <div class="wrap">
         <div class="spec-pill">公开透明定价 · 永久买断授权 · 零单机出货抽成</div>
-        <h1>标准商业价格与授权比价表</h1>
+        <h1>为您的设备产线，<br>挑选恰如其分的商业授权。</h1>
         <p class="pricing-hero-sub">
-          所有产品价格全站统一公开，无隐藏按点位收费或硬件加密狗年费。任何商业采购前均可免费下载免装评估包先行在本机验证；支持签署中英文《商业软件授权协议》与开具正规增值税发票。
+          所有产品价格全站统一公开，无按点位阶梯加价，无硬件加密狗年费。任何商业采购前均可免费下载免装包先行验证；支持中英文商业授权协议与正规增值税电子发票。
         </p>
         <div class="pricing-badges">
           <span>✓ 先本机免费实测再签约</span>
           <span>✓ 一次买断支持企业多机型复用</span>
-          <span>✓ 标准商业授权合同与正规增值税发票</span>
+          <span>✓ 标准商业合同与增值税发票</span>
           <span>✓ 款到 2 小时内签发交付</span>
+        </div>
+
+        <!-- Interactive Apple Segmented Product Switcher -->
+        <div class="pricing-seg-wrap" role="tablist" aria-label="按产品线筛选报价">
+          <div class="cat-pills" id="pricing-seg-bar">
+            <button type="button" class="cat-btn active" data-price-tab="all" role="tab" aria-selected="true">全部方案</button>
+            <button type="button" class="cat-btn" data-price-tab="secs" role="tab" aria-selected="false">SecsGemKit 2.0</button>
+            <button type="button" class="cat-btn" data-price-tab="p2g" role="tab" aria-selected="false">Plc2Gem v1.0</button>
+            <button type="button" class="cat-btn" data-price-tab="pro" role="tab" aria-selected="false">PlcBridgePro / Kit</button>
+            <button type="button" class="cat-btn" data-price-tab="svc" role="tab" aria-selected="false">原厂工程服务</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 01: SecsGemKit 2.0 Pricing Matrix -->
-    <section class="section" id="secs-pricing">
+    <section class="section section-alt" id="secs-pricing" data-price-group="secs">
       <div class="wrap">
         <div class="pr-sec-head">
           <div>
             <p class="sec-kicker">产品一 · 半导体设备标准通信源码包</p>
-            <h2>SecsGemKit 2.0 授权档位对比</h2>
+            <h2>SecsGemKit 2.0 授权档位</h2>
             <p>面向拥有自有 C# 上位机团队的半导体、光伏与面板装备制造商。一次买断明文源码，旗下多机型复用无单机抽成。</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="../secsgemkit/">查阅 SecsGemKit 技术规格 →</a>
+          <a class="hero-text-link" href="../secsgemkit/">查阅技术规格 ›</a>
         </div>
 
         <div class="pr-tier-grid pr-cols-4">
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">内部技术验证</span>
-            <h3>免费评估版 (Trial)</h3>
+            <h3>免费评估版</h3>
             <div class="pr-price">¥0 <small>/ 免装即跑</small></div>
-            <p class="pr-fit">立项前在工程师电脑或连接真机验证 28 步自动验收闭环。</p>
+            <p class="pr-fit">立项前在本机或连接真机验证 28 步自动验收闭环。</p>
             <ul class="pr-list">
               <li>完整开放 SECS/GEM + GEM300 能力</li>
               <li>单次运行 30 分钟自动断链（可重连）</li>
-              <li>含免装 28 步自动预检主机与 8 表 Excel 导出</li>
+              <li>含免装 28 步自动预检主机与 8 表 Excel</li>
             </ul>
             <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-download="secsgemkit">免费下载评估包</button>
           </article>
 
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">现代框架商业项目</span>
             <h3>标准源码版</h3>
             <div class="pr-price">¥599 <small>/ 源码买断</small></div>
-            <p class="pr-fit">适用于新建 .NET 8 / .NET 10 现代跨平台设备软件项目（另有 ¥249 个人非商用学习版）。</p>
+            <p class="pr-fit">适用于新建 .NET 8 / .NET 10 现代设备软件项目（另有 ¥249 个人学习版）。</p>
             <ul class="pr-list">
               <li>基于 Secs4Net 传输层的全套 GEM 业务源码</li>
               <li>含 E30 状态机、CSV 字典、Spool 与 Recipe</li>
@@ -99,28 +111,28 @@
             <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="secsgemkit:secs-std">申请标准版报价</button>
           </article>
 
-          <article class="pr-card is-rec">
+          <article class="pr-card is-rec" data-selectable-card>
             <span class="pr-rec-ribbon">主力推荐 · 90% 企业选择</span>
             <span class="pr-tag">新老工控机全兼容</span>
             <h3>专业全兼容源码版</h3>
             <div class="pr-price">¥999 <small>/ 源码买断</small></div>
-            <p class="pr-fit">100% 纯自研零外部 DLL，Windows 7 (.NET 4.8) 老工控机至 .NET 10 一套源码通吃。</p>
+            <p class="pr-fit">100% 纯自研零外部 DLL，Windows 7 (.NET 4.8) 至 .NET 10 一套源码通吃。</p>
             <ul class="pr-list">
               <li>纯自研零反射 Secs.Hsms + 全套 GEM300 源码</li>
-              <li>207/207 双运行时单测 + 西门子 S7/倍福桥接模板</li>
+              <li>207/207 双运行时单测 + 西门子/倍福桥接模板</li>
               <li>附双端源码、授权协议与 6 个月功能更新</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm btn-block" data-open-quote="secsgemkit:secs-pro">申请专业版正式报价</button>
+            <button type="button" class="btn btn-primary btn-sm btn-block" data-open-quote="secsgemkit:secs-pro">申请专业版报价</button>
           </article>
 
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">双核冗余与集团研发</span>
             <h3>双引擎旗舰源码版</h3>
             <div class="pr-price">¥1,499 <small>/ 全量买断</small></div>
             <p class="pr-fit">同时交付纯自研 Native 与 Secs4Net 双传输引擎，支持运行期配置一键切换。</p>
             <ul class="pr-list">
               <li>包含专业版与标准版全部源码工程</li>
-              <li>附 SoakRunner 长稳压测与 Python 双向互通套件</li>
+              <li>附 SoakRunner 长稳压测与 Python 双向互通</li>
               <li>优先排期支持与架构师集成评审答疑</li>
             </ul>
             <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="secsgemkit:secs-dual">申请旗舰版报价</button>
@@ -130,92 +142,92 @@
     </section>
 
     <!-- 02: Plc2Gem v1.0 Pricing Matrix -->
-    <section class="section section-alt" id="p2g-pricing">
+    <section class="section" id="p2g-pricing" data-price-group="p2g">
       <div class="wrap">
         <div class="pr-sec-head">
           <div>
             <p class="sec-kicker">产品二 · 免改老 PLC 外挂式 SECS/GEM 软网关</p>
-            <h2>Plc2Gem v1.0 授权档位对比</h2>
+            <h2>Plc2Gem v1.0 授权档位</h2>
             <p>面向无 PLC 源码或严禁改动程序的存量产线改造。配置 7 页免 Office Excel 表即可上线，内置 Mode A 物理 0 字节只读写锁。</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="../plc2gem/">查阅 Plc2Gem 技术规格 →</a>
+          <a class="hero-text-link" href="../plc2gem/">查阅技术规格 ›</a>
         </div>
 
         <div class="pr-tier-grid pr-cols-4">
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">零硬件仿真验证</span>
             <h3>本机仿真评估版</h3>
             <div class="pr-price">¥0 <small>/ 77MB 免装包</small></div>
             <p class="pr-fit">内置西门子 S7 真实 TCP 仿真从站与 4 套 Excel 模板，5 分钟本机跑通。</p>
             <ul class="pr-list">
-              <li>验证 7 页 Excel 点表强体检与 CSV 字典导出</li>
+              <li>验证 7 页 Excel 点表体检与 CSV 导出</li>
               <li>实测 Mode A 物理 0 字节只读安全锁</li>
               <li>无需安装 Microsoft Office 或 .NET 环境</li>
             </ul>
             <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-download="plc2gem">获取免费评估包</button>
           </article>
 
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">自有工控机部署</span>
             <h3>单机永久授权版</h3>
             <div class="pr-price">¥3,800 <small>/ 台 · 永久</small></div>
             <p class="pr-fit">客户自备 Windows 工控机，绑定单机硬件指纹离线永久激活。</p>
             <ul class="pr-list">
               <li>直连西门子、三菱、欧姆龙、倍福、Modbus</li>
-              <li>RSA-2048 离线授权，100% 适配纯断网洁净室</li>
-              <li>含轻量化监控台与现场脱敏诊断包导出</li>
+              <li>RSA-2048 离线授权，适配纯断网洁净室</li>
+              <li>含轻量化监控台与脱敏诊断包导出</li>
             </ul>
             <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="plc2gem:p2g-single">申请单机版报价</button>
           </article>
 
-          <article class="pr-card is-rec">
+          <article class="pr-card is-rec" data-selectable-card>
             <span class="pr-rec-ribbon">主力推荐 · 现场即插即用</span>
             <span class="pr-tag">软硬一体交钥匙</span>
             <h3>软硬一体工控盒版</h3>
             <div class="pr-price">¥6,800 <small>/ 套 · 含主机</small></div>
-            <p class="pr-fit">出厂预装并激活双千兆网口无风扇工业主机，现场插网线填 Excel 表当天上线。</p>
+            <p class="pr-fit">出厂预装并激活双千兆网口无风扇工业主机，插网线填 Excel 表当天上线。</p>
             <ul class="pr-list">
               <li>双独立网口物理隔离南向 PLC 与北向工厂网</li>
-              <li>省去现场工控机选型、装系统与环境配置工作</li>
-              <li>含硬件质保与首台设备 Excel 点表配置指导</li>
+              <li>省去现场工控机选型、装系统与环境配置</li>
+              <li>含硬件质保与首台设备 Excel 点表指导</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm btn-block" data-open-quote="plc2gem:p2g-box">申请一体盒正式报价</button>
+            <button type="button" class="btn btn-primary btn-sm btn-block" data-open-quote="plc2gem:p2g-box">申请一体盒报价</button>
           </article>
 
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">整车间改造 / 集成商</span>
             <h3>5 机台批量集成套包</h3>
             <div class="pr-price">¥12,800 <small>/ 5 台授权</small></div>
-            <p class="pr-fit">折合仅 ¥2,560 / 台，适合晶圆/封测厂整条老产线批量联网或自动化集成商打包。</p>
+            <p class="pr-fit">折合仅 ¥2,560 / 台，适合晶圆/封测厂整条老产线批量联网打包。</p>
             <ul class="pr-list">
-              <li>可按现场进度分批提交机器码签发离线授权</li>
+              <li>按现场进度分批提交机器码签发离线授权</li>
               <li>统一开具企业增值税发票与批量授权书</li>
-              <li>支持进一步扩展 10 台场地包或源码买断</li>
+              <li>支持扩展 10 台场地包或源码买断</li>
             </ul>
-            <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="plc2gem:p2g-pack5">申请批量集成报价</button>
+            <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="plc2gem:p2g-pack5">申请批量套包报价</button>
           </article>
         </div>
       </div>
     </section>
 
     <!-- 03: PlcBridgePro v2.0 + PlcBridgeKit Free Tool -->
-    <section class="section" id="pro-pricing">
+    <section class="section section-alt" id="pro-pricing" data-price-group="pro">
       <div class="wrap">
         <div class="pr-sec-head">
           <div>
             <p class="sec-kicker">产品三 &amp; 四 · 多品牌 PLC 通信与车间 MES 底座</p>
-            <h2>PlcBridgePro v2.0 与免费工具授权对比</h2>
+            <h2>PlcBridgePro v2.0 与便携诊断工具</h2>
             <p>五大主流 PLC 协议 100% 纯 C# 自研（0 GPL 传染），内置 SQLite WAL 断网严格按序补传与工艺配方失败自动回滚。</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="../plcbridgepro/">查阅 PlcBridgePro 技术规格 →</a>
+          <a class="hero-text-link" href="../plcbridgepro/">查阅技术规格 ›</a>
         </div>
 
         <div class="pr-tier-grid pr-cols-4">
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">社区免费诊断工具</span>
             <h3>PlcBridgeKit v1.0</h3>
             <div class="pr-price">¥0 <small>/ 永久免费</small></div>
-            <p class="pr-fit">41.75 MB 单文件便携工具，供工程师出差压测拆包与排查字节序乱码（另有 ¥399 Pro 个人学习版）。</p>
+            <p class="pr-fit">41.75 MB 单文件便携工具，出差压测拆包与排查字节序乱码（另有 ¥399 Pro 学习版）。</p>
             <ul class="pr-list">
               <li>虚拟 Modbus 从站 + 延迟/半包/闪断注入</li>
               <li>ABCD/CDAB/BADC/DCBA 四字节序 5 秒解码</li>
@@ -224,59 +236,156 @@
             <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-download="plcbridgekit">免费下载便携工具</button>
           </article>
 
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">单台设备产线交付</span>
             <h3>单机运行授权版</h3>
             <div class="pr-price">¥1,800 <small>/ 台 · 永久</small></div>
             <p class="pr-fit">适合单台非标自动化设备或测试台快速对接车间 MES 上线。</p>
             <ul class="pr-list">
               <li>含 S7 / ADS / MC / FINS / Modbus 五大驱动</li>
-              <li>5 页免 Office Excel 热换表 + 暗色 WPF 监控台</li>
-              <li>SQLite WAL 抗断网队列 + 配方失败自动回滚</li>
+              <li>5 页免 Office Excel 热换表 + 暗色监控台</li>
+              <li>SQLite WAL 抗断网队列 + 配方自动回滚</li>
             </ul>
             <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="plcbridgepro:pro-single">申请单机版报价</button>
           </article>
 
-          <article class="pr-card is-rec">
+          <article class="pr-card is-rec" data-selectable-card>
             <span class="pr-rec-ribbon">主力推荐 · 设备厂首选</span>
             <span class="pr-tag">企业内部不限出货台数</span>
             <h3>企业研发不限台数版</h3>
             <div class="pr-price">¥9,800 <small>/ 企业买断</small></div>
-            <p class="pr-fit">年出货 6 台以上即回本——企业旗下所有非标机型不限台数自由集成随设备交付。</p>
+            <p class="pr-fit">年出货 6 台以上即回本——企业旗下所有非标机型不限台数自由集成交付。</p>
             <ul class="pr-list">
               <li>不限出货机台数商业分发，零加密狗、零抽成</li>
-              <li>随附西门子博途 SCL 与倍福 TwinCAT ST 握手块源码</li>
-              <li>支持 .NET Framework 4.8 至 .NET 10 二次开发</li>
+              <li>随附西门子博途 SCL 与倍福 TwinCAT ST 块</li>
+              <li>支持 .NET Framework 4.8 至 .NET 10 开发</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm btn-block" data-open-quote="plcbridgepro:pro-sdk">申请企业版正式报价</button>
+            <button type="button" class="btn btn-primary btn-sm btn-block" data-open-quote="plcbridgepro:pro-sdk">申请企业版报价</button>
           </article>
 
-          <article class="pr-card">
+          <article class="pr-card" data-selectable-card>
             <span class="pr-tag">集团源码资产沉淀</span>
             <h3>全量源码买断旗舰版</h3>
             <div class="pr-price">¥25,800 <small>/ 全源码买断</small></div>
-            <p class="pr-fit">约 1 个工程师月薪即可沉淀整套经过 54/54 双环境测试的企业级多协议底座全部源码。</p>
+            <p class="pr-fit">约 1 个工程师月薪即可沉淀整套经过 54/54 双环境测试的企业级多协议底座。</p>
             <ul class="pr-list">
-              <li>交付全 9 大工程 100% 明文 C# 源码与单测套件</li>
-              <li>含 RSA-2048 自主密钥轮换与许可证签发脚本</li>
+              <li>交付全 9 大工程 100% 明文 C# 源码与单测</li>
+              <li>含 RSA-2048 自主密钥轮换与签发脚本</li>
               <li>架构师 1v1 源码导读与团队集成培训</li>
             </ul>
-            <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="plcbridgepro:pro-src">申请全源码买断报价</button>
+            <button type="button" class="btn btn-secondary btn-sm btn-block" data-open-quote="plcbridgepro:pro-src">申请全源码报价</button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 04: Perpetual Buyout vs Legacy Per-Machine / Per-Tag Licensing Comparison -->
+    <!-- 04: Unified Specialist Engineering Services -->
+    <section class="section" id="svc-pricing" data-price-group="svc">
+      <div class="wrap">
+        <div class="pr-sec-head">
+          <div>
+            <p class="sec-kicker">原厂专家技术服务</p>
+            <h2>排障、晶圆厂 FAT 陪跑与交钥匙定制</h2>
+            <p>所有服务均签订清晰交付范围与节点，点击卡片即可打开专家预约单并查看完整交付步骤。</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-apple-copy="ouoKami_Sama" data-copy-msg="已复制微信号：ouoKami_Sama">复制微信号：ouoKami_Sama</button>
+        </div>
+
+        <div class="svc-pure-3col">
+          <article class="svc-bento-card is-interactive" data-open-quote="service:debug" role="button" tabindex="0">
+            <div class="svc-icon-squircle is-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="sbc-top">
+              <h3>工业通信与 SECS 紧急远程排障</h3>
+              <span class="sbc-price">¥99 / ¥299 按次</span>
+            </div>
+            <p>针对现场偶发掉线、粘包乱码、上位机假死或晶圆厂报文拒码，远程直连定位根因并交付修复补丁。</p>
+            <div class="svc-deliver-tags"><span>15 分钟响应</span><span>根因抓包定位</span><span>交付修复补丁</span></div>
+            <span class="sbc-link">预约原厂工程师 ›</span>
+          </article>
+
+          <article class="svc-bento-card is-interactive" data-open-quote="service:fat" role="button" tabindex="0">
+            <div class="svc-icon-squircle is-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="sbc-top">
+              <h3>晶圆厂 SECS/GEM 验收专项陪跑</h3>
+              <span class="sbc-price">¥1,500 起 / 机型</span>
+            </div>
+            <p>逐项对标晶圆厂 EAP 规范书（Spec Gap）、梳理 VID/CEID/ALID 点表与 SML 抓包，陪跑至 FAT 签核。</p>
+            <div class="svc-deliver-tags"><span>Spec Gap 清单</span><span>点表与 SML 联调</span><span>陪跑至签核</span></div>
+            <span class="sbc-link">预约原厂工程师 ›</span>
+          </article>
+
+          <article class="svc-bento-card is-interactive" data-open-quote="service:custom" role="button" tabindex="0">
+            <div class="svc-icon-squircle is-slate" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <div class="sbc-top">
+              <h3>设备上位机与产线联网交钥匙定制</h3>
+              <span class="sbc-price">30% / 40% / 30% 里程碑</span>
+            </div>
+            <p>基于成熟工业底座定制设备控制界面、多品牌 PLC 数据采集与车间 MES 对接，按节点验收交付。</p>
+            <div class="svc-deliver-tags"><span>原型先确认</span><span>源码文档全交付</span><span>正规增值税票</span></div>
+            <span class="sbc-link">预约原厂工程师 ›</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: Interactive Apple TCO Buyout Savings Calculator + Comparison Table -->
     <section class="section section-alt" id="tco-compare">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-kicker">商业授权模式对比</p>
-          <h2>为什么装备制造企业从“按台插加密狗”转向 EqpKit 一次买断？</h2>
-          <p>以一家年出货 20 台半导体或非标自动化设备的制造企业（3 年周期共 60 台）测算真实总拥有成本（TCO）：</p>
+          <p class="sec-kicker">商业授权总拥有成本（TCO）测算</p>
+          <h2>拖动滑块，测算一次买断为您省下的真实授权费</h2>
+          <p>对比传统“开发席位 + 按台购买 USB 加密狗”模式，看看出货规模越大，一次买断的成本优势有多明显。</p>
         </div>
 
-        <div class="table-card">
+        <!-- Interactive Apple TCO Slider Card -->
+        <div class="apple-tco-calc" id="apple-tco-calc">
+          <div class="tco-controls">
+            <div class="tco-mode-row">
+              <span class="tco-lbl">测算产品类型</span>
+              <div class="cat-pills" id="tco-mode-pills">
+                <button type="button" class="cat-btn active" data-tco-mode="secs">SECS/GEM 协议栈（SecsGemKit ¥999）</button>
+                <button type="button" class="cat-btn" data-tco-mode="plc">多协议 PLC 底座（PlcBridgePro ¥9,800）</button>
+              </div>
+            </div>
+
+            <div class="tco-slider-row">
+              <div class="tco-slider-head">
+                <label for="tco-units-range">预计 3 年设备出货台数</label>
+                <strong id="tco-units-val">30 台</strong>
+              </div>
+              <input type="range" id="tco-units-range" class="apple-range" min="1" max="100" step="1" value="30">
+              <div class="tco-ticks">
+                <span>1 台</span><span>25 台</span><span>50 台</span><span>75 台</span><span>100 台</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tco-results">
+            <div class="tco-res-box">
+              <span>传统按台加密狗总投入</span>
+              <strong id="tco-legacy-cost">¥165,000</strong>
+              <small id="tco-legacy-note">含首年开发费 ¥60,000 + 30 台加密狗</small>
+            </div>
+            <div class="tco-res-box">
+              <span>EqpKit 一次买断投入</span>
+              <strong id="tco-eqp-cost">¥999</strong>
+              <small id="tco-eqp-note">0 单机抽成 · 不限出货台数复用</small>
+            </div>
+            <div class="tco-res-box is-savings">
+              <span>预计 3 年净节省</span>
+              <strong id="tco-save-cost">¥164,001</strong>
+              <small id="tco-save-pct">综合降本 99.4%</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-card" style="margin-top:24px;">
           <table class="matrix-table">
             <thead>
               <tr>
@@ -346,7 +455,97 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/enterprise-config.js?v=2026h" defer></script>
-  <script src="../assets/enterprise-modal.js?v=2026h" defer></script>
+  <script src="../assets/enterprise-config.js?v=2026j" defer></script>
+  <script src="../assets/enterprise-modal.js?v=2026j" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      /* 1. Apple Segmented Pricing Product Switcher */
+      var tabs = document.querySelectorAll("[data-price-tab]");
+      var groups = document.querySelectorAll("[data-price-group]");
+
+      function setPriceTab(key) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute("data-price-tab") === key;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", String(on));
+        });
+        groups.forEach(function (sec) {
+          var g = sec.getAttribute("data-price-group");
+          sec.hidden = (key !== "all" && g !== key);
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          setPriceTab(t.getAttribute("data-price-tab"));
+        });
+      });
+
+      document.querySelectorAll("[data-jump-group]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          setPriceTab("all");
+        });
+      });
+
+      /* 2. Apple Tactile Tier Card Selection Highlight */
+      document.querySelectorAll(".pr-tier-grid").forEach(function (grid) {
+        var cards = grid.querySelectorAll("[data-selectable-card]");
+        cards.forEach(function (card) {
+          card.addEventListener("click", function (e) {
+            if (e.target.closest("button, a")) return;
+            cards.forEach(function (c) { c.classList.remove("is-rec"); });
+            card.classList.add("is-rec");
+          });
+        });
+      });
+
+      /* 3. Interactive Apple TCO Buyout Calculator */
+      var range = document.getElementById("tco-units-range");
+      var unitsVal = document.getElementById("tco-units-val");
+      var legEl = document.getElementById("tco-legacy-cost");
+      var legNote = document.getElementById("tco-legacy-note");
+      var eqpEl = document.getElementById("tco-eqp-cost");
+      var eqpNote = document.getElementById("tco-eqp-note");
+      var saveEl = document.getElementById("tco-save-cost");
+      var savePct = document.getElementById("tco-save-pct");
+      var modeBtns = document.querySelectorAll("[data-tco-mode]");
+      var mode = "secs";
+
+      function updateTco() {
+        if (!range) return;
+        var n = Number(range.value || 30);
+        var legacyBase = mode === "secs" ? 60000 : 30000;
+        var legacyPerUnit = mode === "secs" ? 3500 : 2200;
+        var eqpBuyout = mode === "secs" ? 999 : 9800;
+        var legacyTotal = legacyBase + n * legacyPerUnit;
+        var saved = Math.max(0, legacyTotal - eqpBuyout);
+        var pct = legacyTotal > 0 ? ((saved / legacyTotal) * 100).toFixed(1) : "0.0";
+
+        if (unitsVal) unitsVal.textContent = n + " 台";
+        if (legEl) legEl.textContent = "¥" + legacyTotal.toLocaleString("en-US");
+        if (legNote) legNote.textContent = "含首年开发费 ¥" + legacyBase.toLocaleString("en-US") + " + " + n + " 台加密狗（¥" + legacyPerUnit.toLocaleString("en-US") + "/台）";
+        if (eqpEl) eqpEl.textContent = "¥" + eqpBuyout.toLocaleString("en-US");
+        if (eqpNote) eqpNote.textContent = mode === "secs" ? "SecsGemKit 2.0 专业版买断 · 0 单机抽成" : "PlcBridgePro v2.0 企业不限台数买断";
+        if (saveEl) saveEl.textContent = "¥" + saved.toLocaleString("en-US");
+        if (savePct) savePct.textContent = "3 年综合降本 " + pct + "%";
+
+        var fillPct = ((n - 1) / 99) * 100;
+        range.style.background = "linear-gradient(90deg, #0071e3 " + fillPct + "%, #d2d2d7 " + fillPct + "%)";
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mode = btn.getAttribute("data-tco-mode") || "secs";
+          modeBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          updateTco();
+        });
+      });
+
+      if (range) {
+        range.addEventListener("input", updateTco);
+        updateTco();
+      }
+    });
+  </script>
 </body>
 </html>

@@ -30,6 +30,57 @@ window.EQPKIT_ENTERPRISE = {
     leadWebhookUrl: ""
   },
 
+  services: {
+    debug: {
+      id: "service:debug",
+      kickerZh: "原厂专家技术支持",
+      kickerEn: "Apple-Style Specialist Support",
+      nameZh: "工业通信与 SECS 紧急远程排障",
+      nameEn: "Urgent PLC & SECS/GEM Remote Diagnostics",
+      priceZh: "¥99 / ¥299 按次",
+      priceEn: "From ¥99 / Session",
+      slaZh: "15 分钟内响应 · 远程直连定位根因并交付修复补丁",
+      slaEn: "15-min triage · Root-cause fix & patch delivery",
+      stepsZh: ["01 现场抓包复现", "02 定位协议/粘包根因", "03 交付修复补丁"],
+      stepsEn: ["01 Capture & Repro", "02 Root-Cause Trace", "03 Verified Fix"],
+      chipsZh: ["TCP 粘包/断线重连", "S9Fx / HCACK 拒码", "上位机轮询卡死", "字节序浮点乱码", "紧急加急处理"],
+      chipsEn: ["TCP Framing/Drop", "SECS S9Fx/HCACK Reject", "HMI Polling Freeze", "Endianness Decode", "Urgent"]
+    },
+    fat: {
+      id: "service:fat",
+      kickerZh: "晶圆厂验收专项陪跑",
+      kickerEn: "Fab FAT Acceptance Escort",
+      nameZh: "晶圆厂 SECS/GEM 验收专项陪跑",
+      nameEn: "Fab SECS/GEM FAT Acceptance Escort",
+      priceZh: "¥1,500 起 / 机型",
+      priceEn: "From ¥1,500 / Tool Model",
+      slaZh: "逐项对标厂方 Spec · 远程跟进至协议层 FAT 签核通过",
+      slaEn: "Line-by-line EAP Spec Gap review through FAT sign-off",
+      stepsZh: ["01 厂方 Spec 差距评估", "02 VID/CEID 点表与 SML 联调", "03 陪跑至 FAT 签核"],
+      stepsEn: ["01 EAP Spec Gap Audit", "02 VID/CEID & SML Debug", "03 Sign-off Escort"],
+      chipsZh: ["12 寸晶圆厂 EAP", "8 寸/封测厂验收", "需要 Spec Gap 报告", "GEM300 E87/E40/E94", "Win7 .NET 4.8 环境"],
+      chipsEn: ["300mm Fab EAP", "OSAT Acceptance", "Spec Gap Report", "GEM300 E87/E40/E94", "Win7 .NET 4.8"]
+    },
+    custom: {
+      id: "service:custom",
+      kickerZh: "交钥匙工程定制",
+      kickerEn: "Turnkey Engineering Delivery",
+      nameZh: "设备上位机与产线联网交钥匙定制",
+      nameEn: "Turnkey Equipment HMI & Line Integration",
+      priceZh: "30% / 40% / 30% 里程碑",
+      priceEn: "30 / 40 / 30 Milestones",
+      slaZh: "基于 EqpKit 成熟底座快速交付 · 分阶段节点透明验收",
+      slaEn: "Built on battle-tested EqpKit core · Transparent milestone gates",
+      stepsZh: ["01 架构与原型确认 (30%)", "02 联调与压测验收 (40%)", "03 源码文档交付 (30%)"],
+      stepsEn: ["01 Spec & Prototype (30%)", "02 Site Validation (40%)", "03 Source Handover (30%)"],
+      chipsZh: ["西门子 S7-1200/1500", "倍福 TwinCAT ADS", "三菱 / 欧姆龙 PLC", "WPF/WinForms 上位机", "需开具增值税发票"],
+      chipsEn: ["Siemens S7", "Beckhoff ADS", "Mitsubishi / Omron", "WPF/WinForms HMI", "VAT E-Invoice"]
+    }
+  },
+
+  quickChipsProductZh: ["Win7 .NET 4.8 老工控机", ".NET 8 / 10 新机台", "多机型复用出货", "需要商业授权合同", "需要增值税电子普票", "希望安排 15 分钟远程演示"],
+  quickChipsProductEn: ["Win7 .NET 4.8 IPC", ".NET 8 / 10 New Tool", "Multi-Model Reuse", "Commercial License PDF", "VAT E-Invoice", "15-Min Live Demo"],
+
   proofMetrics: [
     { valZh: "120+ 台", valEn: "120+ Tools", lblZh: "产线机台稳定在线运行（示例数据）", lblEn: "Production tools online (Sample)" },
     { valZh: "18 家", valEn: "18 OEMs", lblZh: "半导体与自动化设备商采用（示例数据）", lblEn: "Equipment OEMs & integrators (Sample)" },

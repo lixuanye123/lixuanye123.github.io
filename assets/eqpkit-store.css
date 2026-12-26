@@ -3696,3 +3696,2446 @@ body[data-storefront="true"] .section-dark-chapter {
     grid-template-columns: 1fr;
   }
 }
+
+
+
+/* ============================================================================
+   V2026I APPLE COMMERCIAL FLAGSHIP DESIGN SYSTEM (apple.com Aesthetic)
+   Pure Luminous White (#FFFFFF) · Pearl Gray (#F5F5F7) · Pro Black (#000000)
+   Apple Signature Blue (#0071E3) · Continuous Squircle Cards (24-28px)
+   True Pill CTAs (980px) · Zero Technical Blueprint Grid Boxes
+   ============================================================================ */
+
+:root {
+  --bg: #ffffff;
+  --bg-1: #f5f5f7;
+  --bg-2: #e8e8ed;
+  --bg-3: #d2d2d7;
+  --surface: #ffffff;
+  --surface-pure: #ffffff;
+
+  --border: rgba(0, 0, 0, 0.08);
+  --border-2: rgba(0, 0, 0, 0.11);
+  --border-strong: #1d1d1f;
+
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+
+  --carbon: #000000;
+  --carbon-2: #161617;
+  --carbon-3: #1d1d1f;
+  --carbon-line: rgba(255, 255, 255, 0.12);
+  --carbon-text: #f5f5f7;
+  --carbon-muted: #a1a1a6;
+
+  --brand: #0071e3;
+  --brand-hover: #0077ed;
+  --signal: #0071e3;
+  --signal-soft: rgba(0, 113, 227, 0.08);
+  --signal-border: rgba(0, 113, 227, 0.28);
+  --apple-link: #0066cc;
+  --apple-copper: #bf4800;
+
+  --emerald: #1e8e3e;
+  --emerald-2: #167a33;
+  --emerald-soft: rgba(30, 142, 62, 0.09);
+  --phosphor: #30d158;
+  --blue: #0071e3;
+  --blue-soft: rgba(0, 113, 227, 0.09);
+
+  --accent: #0071e3;
+  --accent-2: #0071e3;
+  --accent-alt: #1d1d1f;
+  --accent-soft: rgba(0, 113, 227, 0.08);
+  --accent-border: rgba(0, 113, 227, 0.24);
+  --accent-ink: #ffffff;
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --wrap: 1180px;
+  --header-h: 54px;
+  --radius: 24px;
+  --radius-sm: 14px;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --shadow-card-hover: 0 18px 44px rgba(0, 0, 0, 0.085), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-hero: 0 26px 70px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+body[data-theme="hub"],
+body[data-theme="sky"],
+body[data-theme="cyan"],
+body[data-theme="emerald"] {
+  --accent: #0071e3;
+  --accent-2: #0071e3;
+  --accent-soft: rgba(0, 113, 227, 0.08);
+  --accent-border: rgba(0, 113, 227, 0.24);
+  --accent-ink: #ffffff;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.16);
+  color: var(--text);
+}
+
+/* ── Apple Frosted Glass Top Navigation Bar (54px) ──────────────────── */
+.suite-bar {
+  background: #1d1d1f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a1a1a6;
+}
+
+.suite-link {
+  border-radius: 980px;
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 4px 11px;
+}
+
+.suite-link.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.site-header {
+  height: var(--header-h);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #1d1d1f;
+  gap: 9px;
+}
+
+.brand-mark,
+body[data-theme] .brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #2c2c2e 0%, #000000 100%);
+  border: 0;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.brand-mark svg {
+  width: 15px;
+  height: 15px;
+  stroke: #ffffff !important;
+  stroke-width: 2;
+  fill: none;
+}
+
+.brand-sub {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #6e6e73;
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+  padding-left: 10px;
+}
+
+.brand-ver,
+body[data-theme] .brand-ver {
+  border-radius: 980px;
+  background: #f5f5f7;
+  color: #6e6e73;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+.nav-links {
+  gap: 28px;
+}
+
+.nav-links a {
+  color: rgba(29, 29, 31, 0.82);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  transition: color 0.18s ease;
+}
+
+.nav-links a:hover {
+  color: #0071e3;
+}
+
+.lang-toggle {
+  border-radius: 980px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 2px;
+}
+
+.lang-toggle span {
+  border-radius: 980px;
+  padding: 4px 9px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6e6e73;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.lang-toggle[data-lang="zh"] span[data-l="zh"],
+.lang-toggle[data-lang="en"] span[data-l="en"] {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+}
+
+/* ── Signature Apple Pill Buttons (border-radius: 980px) ───────────── */
+.btn {
+  border-radius: 980px;
+  padding: 11px 22px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-sm {
+  padding: 7px 15px;
+  font-size: 13px;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn-primary,
+body[data-theme] .btn-primary {
+  background: #0071e3;
+  color: #ffffff;
+  border: 1px solid #0071e3;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.btn-primary:hover,
+body[data-theme] .btn-primary:hover {
+  background: #0077ed;
+  border-color: #0077ed;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 113, 227, 0.26);
+}
+
+.btn-secondary {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-weight: 500;
+}
+
+.btn-secondary:hover {
+  background: #e8e8ed;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #1d1d1f;
+}
+
+.btn-apple-outline {
+  background: transparent;
+  color: #0066cc;
+  border: 1px solid #0071e3;
+  font-weight: 500;
+}
+
+.btn-apple-outline:hover {
+  background: #0071e3;
+  color: #ffffff;
+}
+
+.btn-amber {
+  background: #0071e3;
+  color: #ffffff;
+  border: 1px solid #0071e3;
+  font-weight: 500;
+}
+
+.btn-amber:hover {
+  background: #0077ed;
+  border-color: #0077ed;
+  box-shadow: 0 4px 18px rgba(0, 113, 227, 0.32);
+}
+
+.btn-white-solid {
+  background: #ffffff;
+  color: #1d1d1f;
+  border: 1px solid #ffffff;
+  font-weight: 600;
+}
+
+.btn-white-solid:hover {
+  background: #f5f5f7;
+  border-color: #f5f5f7;
+  color: #000000;
+  transform: translateY(-1px);
+}
+
+.btn-dark-ghost {
+  border-radius: 980px;
+  padding: 11px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-dark-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+}
+
+/* ── Global Section Rhythm (White <-> Pearl <-> Pure Black) ────────── */
+.section,
+body[data-storefront="true"] .section {
+  background: #ffffff;
+  border-bottom: 0;
+  padding: 92px 0;
+}
+
+.section-alt,
+body[data-storefront="true"] .section-alt {
+  background: #f5f5f7;
+}
+
+.sec-head,
+body[data-storefront="true"] .sec-head {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.sec-kicker,
+.spec-pill,
+.tp-kicker-clean,
+.procure-step-tag,
+.ent-modal-kicker {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--apple-copper);
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.sec-head h2 {
+  margin-top: 8px;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #1d1d1f;
+}
+
+.sec-head p {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.58;
+  color: #6e6e73;
+}
+
+.kicker-with-sample {
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.sample-notice-pill {
+  border-radius: 980px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f5f5f7;
+  color: #6e6e73;
+  font-size: 11.5px;
+  padding: 3px 11px;
+}
+
+/* ── ACT 1: Centered Apple Keynote Hero (/products/) ───────────────── */
+.hero,
+body[data-theme] .hero {
+  background: #ffffff;
+  border-bottom: 0;
+}
+
+body[data-storefront="true"] .hero {
+  padding: 58px 0 72px;
+}
+
+.cinema-hero-frame {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.apple-hero-center {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.apple-hero-center .spec-pill {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--apple-copper);
+}
+
+.apple-hero-center h1 {
+  font-size: clamp(36px, 4.9vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  line-height: 1.10;
+  color: #1d1d1f;
+}
+
+.hero h1 .hl,
+body[data-theme] .hero h1 .hl {
+  text-decoration: none;
+  background: linear-gradient(100deg, #0071e3 0%, #0a58ca 65%, #1d1d1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.apple-hero-center .hero-sub {
+  margin: 18px auto 0;
+  max-width: 720px;
+  font-size: 17.5px;
+  line-height: 1.62;
+  font-weight: 400;
+  color: #6e6e73;
+  text-wrap: balance;
+}
+
+.apple-hero-actions {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.apple-hero-actions .btn {
+  padding: 12px 26px;
+  font-size: 15px;
+}
+
+.hero-text-link {
+  color: var(--apple-link);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 10px;
+}
+
+.hero-text-link:hover {
+  color: #004ea8;
+  text-decoration: underline;
+}
+
+.apple-trust-strip {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 26px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #6e6e73;
+}
+
+.apple-trust-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.apple-trust-strip em {
+  font-style: normal;
+}
+
+.apple-trust-strip .ico {
+  color: var(--emerald);
+  width: 14px;
+  height: 14px;
+}
+
+/* Floating Rounded Cinema Panorama Stage */
+.cinema-photo-stage {
+  margin-top: 42px;
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-hero);
+  background: #0b0d12;
+}
+
+.cinema-photo-stage img {
+  width: 100%;
+  aspect-ratio: 21 / 8.5;
+  min-height: 240px;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: center 46%;
+  display: block;
+}
+
+.cinema-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 28px 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.70) 0%, rgba(0, 0, 0, 0.16) 62%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cinema-photo-overlay span {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.01em;
+}
+
+.cinema-photo-overlay strong {
+  padding: 5px 13px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* 4 Floating Apple Value Cards (Zero Blueprint Grid Borders) */
+.arch-metrics-ledger.arch-metrics-4 {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border: 0;
+  background: transparent;
+}
+
+.arch-metrics-4 .metric-item {
+  padding: 24px 24px;
+  border-radius: 22px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.arch-metrics-4 .metric-item:hover {
+  background: #efeff4;
+  transform: translateY(-2px);
+}
+
+.arch-metrics-4 .metric-val {
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.15;
+}
+
+.arch-metrics-4 .metric-val .unit {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  color: #0071e3;
+  letter-spacing: -0.01em;
+}
+
+.arch-metrics-4 .metric-lbl {
+  font-size: 13.2px;
+  line-height: 1.52;
+  color: #6e6e73;
+}
+
+/* ── ACT 2: Apple Store Bento Product Lineup (#catalog) ────────────── */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cat-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 980px;
+  background: #e8e8ed;
+}
+
+.cat-btn {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 980px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #515154;
+  background: transparent;
+  transition: all 0.18s ease;
+}
+
+.cat-btn:hover {
+  color: #1d1d1f;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.cat-btn.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.catalog-price-link {
+  padding: 6px 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--apple-link);
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  border: 0;
+  background: transparent;
+}
+
+.scenario-card {
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.scenario-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.scenario-card.is-hidden {
+  display: none;
+}
+
+.sc-photo {
+  position: relative;
+  overflow: hidden;
+  background: #0f1116;
+}
+
+.sc-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scenario-card:hover .sc-photo img {
+  transform: scale(1.03);
+}
+
+/* Clean Floating Glass Pill on Photo (subtle, no heavy black rectangle) */
+.sc-badge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  padding: 5px 12px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  color: #1d1d1f;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.sc-badge.is-free {
+  background: rgba(30, 142, 62, 0.90);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.sc-body {
+  padding: 26px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.sc-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sc-head-row h3 {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #1d1d1f;
+  line-height: 1.2;
+}
+
+.sc-sub {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #6e6e73;
+}
+
+.sku-live-price {
+  font-family: var(--sans);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #1d1d1f;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sku-live-price small {
+  display: block;
+  margin-top: 3px;
+  margin-left: 0;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--apple-copper);
+}
+
+.sc-desc {
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #515154;
+}
+
+.sc-expand-box {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #f5f5f7;
+  gap: 12px;
+}
+
+.sc-points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3a3a3c;
+}
+
+.sc-points .ico {
+  color: var(--emerald);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.sku-ed-lbl {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6e6e73;
+  margin-bottom: 8px;
+}
+
+.sku-ed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ed-pill {
+  padding: 6px 13px;
+  border-radius: 980px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: #ffffff;
+  color: #3a3a3c;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+
+.ed-pill:hover {
+  border-color: #0071e3;
+  color: #0071e3;
+}
+
+.ed-pill.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.sc-actions-b2b {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sc-actions-b2b .btn-primary {
+  margin-left: auto;
+}
+
+.sc-exp-btn.is-open {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+/* ── ACT 3: Apple "Pro" Pure-Black Cinema Chapter (#digital-twin) ──── */
+body[data-storefront="true"] .section-dark-chapter {
+  background: #000000;
+  background-image: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(0, 113, 227, 0.16) 0%, transparent 72%);
+  border-bottom: 0;
+  padding: 96px 0;
+  color: #f5f5f7;
+}
+
+.dark-chapter-head {
+  max-width: 740px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.dark-chapter-head .dc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2997ff;
+  letter-spacing: 0.01em;
+}
+
+.dark-chapter-head h2 {
+  margin-top: 10px;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 700;
+  letter-spacing: -0.036em;
+  line-height: 1.12;
+  background: linear-gradient(180deg, #ffffff 0%, #b4b4bb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark-chapter-head p {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #a1a1a6;
+}
+
+.section-dark-chapter .lab-showcase {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #161617;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: stretch;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+.section-dark-chapter .lab-sc-copy {
+  padding: 38px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.section-dark-chapter .lab-sc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #30d158;
+}
+
+.section-dark-chapter .lab-sc-copy h3 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: #f5f5f7;
+}
+
+.section-dark-chapter .lab-sc-copy p {
+  font-size: 14.8px;
+  line-height: 1.65;
+  color: #a1a1a6;
+}
+
+.section-dark-chapter .lab-sc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-dark-chapter .lab-sc-tags span {
+  padding: 5px 12px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #d2d2d7;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.section-dark-chapter .lab-sc-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #0a0c10;
+}
+
+.section-dark-chapter .lab-sc-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-dark-chapter .lab-sc-media:hover img {
+  transform: scale(1.03);
+}
+
+/* Interactive Network Cut Simulator inside Apple Pro Dark Band */
+.visual-flow-stage {
+  margin-top: 22px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #161617;
+  overflow: hidden;
+}
+
+.vf-topbar {
+  padding: 16px 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.vf-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #f5f5f7;
+}
+
+.vf-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 12px rgba(48, 209, 88, 0.75);
+}
+
+.visual-flow-stage[data-state="fault"] .vf-dot {
+  background: #ff9f0a;
+  box-shadow: 0 0 12px rgba(255, 159, 10, 0.85);
+}
+
+.vf-cut-btn {
+  padding: 8px 18px;
+  border-radius: 980px;
+  background: rgba(255, 159, 10, 0.16);
+  border: 1px solid rgba(255, 159, 10, 0.55);
+  color: #ffd60a;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.vf-cut-btn:hover {
+  background: #ff9f0a;
+  border-color: #ff9f0a;
+  color: #000000;
+}
+
+.visual-flow-stage[data-state="fault"] .vf-cut-btn {
+  background: #30d158;
+  border-color: #30d158;
+  color: #000000;
+}
+
+.vf-diagram {
+  padding: 24px 26px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.12fr) 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+
+.vf-node {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #1d1d1f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vf-node-core {
+  background: linear-gradient(155deg, rgba(0, 113, 227, 0.22) 0%, rgba(29, 29, 31, 0.96) 100%);
+  border-color: rgba(41, 151, 255, 0.42);
+}
+
+.vf-kicker {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #2997ff;
+  margin-bottom: 5px;
+}
+
+.vf-node strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.vf-node p {
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: #a1a1a6;
+}
+
+.vf-line {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vf-pulse {
+  background: linear-gradient(90deg, transparent, #30d158, transparent);
+}
+
+.visual-flow-stage[data-state="fault"] .vf-bridge-2 .vf-line {
+  background: repeating-linear-gradient(90deg, rgba(255, 69, 58, 0.7) 0 6px, transparent 6px 12px);
+}
+
+.visual-flow-stage[data-state="fault"] .vf-bridge-2 .vf-pulse {
+  display: none;
+}
+
+.mid-consult-strip {
+  margin-top: 22px;
+  padding: 22px 28px;
+  border-radius: 22px;
+  background: #161617;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-left: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.mcs-copy strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mcs-copy span {
+  font-size: 13.5px;
+  color: #a1a1a6;
+}
+
+.mcs-btn {
+  padding: 10px 20px;
+  border-radius: 980px;
+  background: #0071e3;
+  border: 1px solid #0071e3;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.mcs-btn:hover {
+  background: #0077ed;
+  border-color: #0077ed;
+  color: #ffffff;
+}
+
+/* ── ACT 4: Customer Proof & Case Studies (#cases) ─────────────────── */
+.proof-scale-bar {
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border: 0;
+  background: transparent;
+}
+
+.ps-item {
+  padding: 22px 16px;
+  border-radius: 22px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ps-item dt {
+  font-family: var(--sans);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+}
+
+.ps-item dd {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #6e6e73;
+  text-wrap: balance;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  border: 0;
+  background: transparent;
+}
+
+.case-card {
+  padding: 28px 26px;
+  border-radius: 26px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  gap: 12px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+}
+
+.case-card:hover {
+  background: #ffffff;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.case-ind {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--apple-copper);
+}
+
+.case-prod {
+  padding: 4px 10px;
+  border-radius: 980px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.case-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.case-p {
+  font-size: 13.8px;
+  line-height: 1.64;
+  color: #515154;
+}
+
+.case-result {
+  padding: 13px 16px;
+  border-radius: 14px;
+  border-left: 0;
+  background: rgba(30, 142, 62, 0.09);
+  color: #135e29;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── ACT 5: Assurance Pillars, 4 Steps & Technical Specs Drawer ────── */
+.trust-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  border: 0;
+  background: transparent;
+}
+
+.trust-pillar {
+  padding: 30px 28px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
+  gap: 10px;
+}
+
+.trust-pillar h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.trust-pillar p {
+  font-size: 14px;
+  line-height: 1.62;
+  color: #6e6e73;
+}
+
+.procure-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border: 0;
+  background: transparent;
+}
+
+.procure-step {
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
+  gap: 8px;
+}
+
+.procure-step-tag {
+  color: #0071e3;
+  font-size: 12px;
+}
+
+.procure-step h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.procure-step p {
+  font-size: 13.2px;
+  line-height: 1.56;
+  color: #6e6e73;
+}
+
+/* Sleek Rounded Expandable R&D Drawer */
+.tech-drawer {
+  margin-top: 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.tech-drawer-bar {
+  padding: 22px 28px;
+  background: #ffffff;
+}
+
+.tech-drawer-bar:hover {
+  background: #fafafa;
+}
+
+.td-bar-copy strong {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.td-bar-copy span {
+  font-size: 13.2px;
+  color: #6e6e73;
+}
+
+.td-bar-cta {
+  padding: 9px 18px;
+  border-radius: 980px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tech-drawer-bar:hover .td-bar-cta {
+  background: #0071e3;
+  border-color: #0071e3;
+  color: #ffffff;
+}
+
+.td-tabs {
+  padding: 10px 18px;
+  gap: 6px;
+  background: #f5f5f7;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.td-tab {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 980px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #515154;
+}
+
+.td-tab.active {
+  background: #1d1d1f;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* ── ACT 6: Services, FAQ & Dramatic Dark Callout Card ─────────────── */
+.svc-pure-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  border: 0;
+  background: transparent;
+}
+
+.svc-bento-card {
+  padding: 28px 26px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
+  gap: 12px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.section:not(.section-alt) .svc-bento-card {
+  background: #f5f5f7;
+  box-shadow: none;
+}
+
+.svc-bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  background: #ffffff;
+}
+
+.sbc-top h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.sbc-price {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--apple-copper);
+}
+
+.svc-bento-card p {
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: #6e6e73;
+}
+
+.sbc-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--apple-link);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sbc-link:hover {
+  background: transparent;
+  color: #004ea8;
+  text-decoration: underline;
+}
+
+/* Clean Borderless Single-Column Apple FAQ Container */
+.faq-list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  max-width: 860px;
+  margin: 0 auto;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.faq-item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 0;
+  background: transparent;
+  margin: 0;
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-q {
+  width: 100%;
+  padding: 22px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.faq-a p {
+  padding: 0 28px 22px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #6e6e73;
+}
+
+/* Dramatic Apple Pure-Black Final Callout Card */
+.store-cta-banner {
+  margin-top: 44px;
+  padding: 46px 48px;
+  border-radius: 28px;
+  background: #000000;
+  background-image: radial-gradient(circle at 85% 20%, rgba(0, 113, 227, 0.28) 0%, transparent 55%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.14);
+}
+
+.scb-copy h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.scb-copy p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #a1a1a6;
+}
+
+/* Authentic Apple Editorial Light Footer (#F5F5F7) */
+.corp-footer {
+  background: #f5f5f7;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: #6e6e73;
+  padding: 52px 0 36px;
+}
+
+.corp-footer-col h4 {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 12px;
+}
+
+.corp-footer-col a {
+  font-size: 12.5px;
+  color: #6e6e73;
+}
+
+.corp-footer-col a:hover {
+  color: #1d1d1f;
+  text-decoration: underline;
+}
+
+.corp-footer-bottom {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: #86868b;
+  font-size: 12px;
+}
+
+.ent-sample-chip {
+  border-radius: 980px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: #e8e8ed;
+  color: #6e6e73;
+  font-size: 10.5px;
+  padding: 1px 8px;
+}
+
+/* ── Dedicated /pricing/ Page — Apple Store Compare Grid ───────────── */
+.pricing-hero {
+  padding: 68px 0 56px;
+  background: #ffffff;
+  border-bottom: 0;
+  text-align: center;
+}
+
+.pricing-hero .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pricing-hero h1 {
+  margin-top: 10px;
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.036em;
+  color: #1d1d1f;
+}
+
+.pricing-hero-sub {
+  margin: 16px auto 0;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.62;
+  color: #6e6e73;
+}
+
+.pricing-badges {
+  margin-top: 24px;
+  justify-content: center;
+  gap: 10px 24px;
+  color: #1d1d1f;
+  font-weight: 500;
+}
+
+.pr-sec-head {
+  margin-bottom: 32px;
+}
+
+.pr-sec-head h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+}
+
+.pr-sec-head p {
+  font-size: 15px;
+  color: #6e6e73;
+}
+
+.pr-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  border: 0;
+  background: transparent;
+}
+
+.pr-card {
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-card);
+  gap: 12px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.section:not(.section-alt) .pr-card {
+  background: #f5f5f7;
+  box-shadow: none;
+}
+
+.pr-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  background: #ffffff;
+}
+
+.pr-card.is-rec {
+  background: #ffffff;
+  border: 2px solid #0071e3;
+  box-shadow: 0 12px 36px rgba(0, 113, 227, 0.12);
+}
+
+.pr-rec-ribbon {
+  border-radius: 980px;
+  background: rgba(191, 72, 0, 0.10);
+  color: var(--apple-copper);
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.pr-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pr-price {
+  font-family: var(--sans);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-list {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  padding-top: 12px;
+}
+
+.table-card {
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  overflow-x: auto;
+}
+
+.matrix-table th {
+  background: #f5f5f7;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6e6e73;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.matrix-table td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  color: #1d1d1f;
+}
+
+.matrix-tag {
+  border-radius: 980px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+.matrix-tag.is-ok {
+  background: rgba(30, 142, 62, 0.10);
+  border-color: rgba(30, 142, 62, 0.22);
+  color: #135e29;
+}
+
+/* ── Apple-Sheet Enterprise Quote & Download Modals ────────────────── */
+.modal-backdrop,
+.contact-modal {
+  background: rgba(0, 0, 0, 0.46);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.contact-box,
+.ent-modal-box {
+  border-radius: 24px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 32px 88px rgba(0, 0, 0, 0.24) !important;
+  padding: 28px 30px !important;
+}
+
+.contact-close {
+  border-radius: 50% !important;
+  background: #f5f5f7 !important;
+  color: #515154 !important;
+  border: 0 !important;
+}
+
+.contact-close:hover {
+  background: #e8e8ed !important;
+  color: #1d1d1f !important;
+}
+
+.elf-field input,
+.elf-field select,
+.elf-field textarea {
+  border-radius: 12px;
+  border: 1px solid #d2d2d7;
+  padding: 10px 13px;
+  font-size: 14px;
+}
+
+.elf-field input:focus,
+.elf-field select:focus,
+.elf-field textarea:focus {
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+}
+
+.ent-direct-bar {
+  border-radius: 16px;
+  background: #f5f5f7;
+  border: 0;
+  padding: 14px 18px;
+}
+
+.edm-tabs {
+  border: 0;
+  border-radius: 14px;
+  padding: 4px;
+  background: #f5f5f7;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.edm-tab {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: #515154;
+}
+
+.edm-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.edm-card {
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+
+.edm-sha-box {
+  border-radius: 12px;
+  background: #1d1d1f;
+}
+
+/* ── Unified Apple Styling on All 4 Product Subpages ───────────────── */
+body:not([data-storefront="true"]) .hero {
+  background: #ffffff;
+  padding: 64px 0 56px;
+}
+
+body:not([data-storefront="true"]) .hero-product-frame {
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
+}
+
+body:not([data-storefront="true"]) .card,
+body:not([data-storefront="true"]) .feat-card,
+body:not([data-storefront="true"]) .price-card,
+body:not([data-storefront="true"]) .tier-card,
+body:not([data-storefront="true"]) .boundary-card,
+body:not([data-storefront="true"]) .service-card,
+body:not([data-storefront="true"]) .svc-card,
+body:not([data-storefront="true"]) .metrics-strip {
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Mobile Sticky Frosted Pill Bar & Responsive Refinements ───────── */
+@media (max-width: 1060px) {
+  .section-dark-chapter .lab-showcase {
+    grid-template-columns: 1fr;
+  }
+  .vf-diagram {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .vf-bridge {
+    display: none;
+  }
+  .scenario-grid,
+  .trust-pillars-grid,
+  .case-grid,
+  .svc-pure-3col {
+    grid-template-columns: 1fr;
+  }
+  .arch-metrics-ledger.arch-metrics-4,
+  .proof-scale-bar,
+  .procure-grid,
+  .pr-tier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-storefront="true"] .hero {
+    padding: 36px 0 46px;
+  }
+  body[data-storefront="true"] .section,
+  body[data-storefront="true"] .section-dark-chapter {
+    padding: 60px 0;
+  }
+  .apple-hero-center h1 {
+    font-size: 26px;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  .apple-hero-center .hero-sub {
+    font-size: 15.5px;
+  }
+  .cinema-photo-stage {
+    margin-top: 28px;
+    border-radius: 20px;
+  }
+  .cinema-photo-stage img {
+    min-height: 190px;
+  }
+  .arch-metrics-ledger.arch-metrics-4 {
+    gap: 10px;
+  }
+  .arch-metrics-4 .metric-item {
+    padding: 16px 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+  }
+  .arch-metrics-4 .metric-val {
+    font-size: 22px;
+  }
+  .cat-pills {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cat-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .cat-btn {
+    white-space: nowrap;
+    padding: 7px 14px;
+    font-size: 12.5px;
+  }
+  .scenario-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 2px 14px;
+  }
+  .scenario-card {
+    flex: 0 0 88%;
+    max-width: 344px;
+    border-radius: 22px;
+    scroll-snap-align: start;
+  }
+  .sc-body {
+    padding: 20px 20px 22px;
+  }
+  .sc-head-row h3 {
+    font-size: 21px;
+  }
+  .sc-actions-b2b {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sc-actions-b2b .btn-primary {
+    margin-left: 0;
+    grid-column: span 2;
+  }
+  .section-dark-chapter .lab-sc-copy {
+    padding: 26px 22px;
+  }
+  .store-cta-banner {
+    padding: 30px 24px;
+    border-radius: 22px;
+  }
+  .procure-grid,
+  .pr-tier-grid {
+    grid-template-columns: 1fr;
+  }
+  .proof-scale-bar {
+    gap: 10px;
+  }
+  .ps-item {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .ps-item dt {
+    font-size: 24px;
+  }
+  .mobile-float-bar {
+    background: rgba(255, 255, 255, 0.88);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  .mfb-btn {
+    border-radius: 980px;
+  }
+  .mfb-secondary,
+  .mfb-cart {
+    background: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #1d1d1f;
+  }
+  .mfb-primary {
+    background: #0071e3;
+    border-color: #0071e3;
+    color: #ffffff;
+  }
+}
+
+
+
+/* ============================================================================
+   V2026J APPLE INTERACTIONS, SERVICE CARDS, SPRING SHEETS & TCO SLIDER
+   ============================================================================ */
+
+/* 1. Apple Spring Sheet Modal Open/Close Transitions */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.modal-backdrop .apple-sheet {
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+}
+
+.modal-backdrop.is-open .apple-sheet {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Selection Summary Banner & 3-Step Roadmap inside Modal */
+.apple-sel-banner {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.asb-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.asb-top strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -0.015em;
+}
+
+.asb-top span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.2px;
+  color: #6e6e73;
+}
+
+.asb-price {
+  padding: 5px 12px;
+  border-radius: 980px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 113, 227, 0.22);
+  color: #0071e3 !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-top: 0 !important;
+}
+
+.asb-steps {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.asb-step-pill {
+  padding: 4px 10px;
+  border-radius: 980px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #3a3a3c;
+}
+
+/* Quick-Tap Interactive Scenario Chips */
+.elf-quick-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.elf-quick-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6e6e73;
+}
+
+.elf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.elf-chip {
+  padding: 5px 12px;
+  border-radius: 980px;
+  border: 1px solid rgba(0, 0, 0, 0.11);
+  background: #f5f5f7;
+  color: #3a3a3c;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+
+.elf-chip:hover {
+  border-color: #0071e3;
+  color: #0071e3;
+  background: rgba(0, 113, 227, 0.05);
+}
+
+.elf-chip.active {
+  background: #0071e3;
+  border-color: #0071e3;
+  color: #ffffff;
+}
+
+.edb-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.edb-sub-mail {
+  font-size: 11.5px;
+  color: #6e6e73;
+}
+
+.edb-btns {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Tactile Copied Checkmark Feedback & iOS-Style Frosted Toast */
+.btn.is-copied,
+.copy-btn.is-copied {
+  background: #1e8e3e !important;
+  border-color: #1e8e3e !important;
+  color: #ffffff !important;
+}
+
+.toast {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px !important;
+  border-radius: 980px !important;
+  background: rgba(29, 29, 31, 0.90) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f5f5f7 !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24) !important;
+}
+
+.toast-check {
+  width: 15px;
+  height: 15px;
+  stroke: #30d158;
+  stroke-width: 2.5;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* 2. Interactive Apple Specialist Service Cards + Concierge Bar */
+.svc-bento-card.is-interactive {
+  cursor: pointer;
+  position: relative;
+}
+
+.svc-bento-card.is-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(0, 113, 227, 0.22);
+}
+
+.svc-bento-card.is-interactive:active {
+  transform: translateY(-1px) scale(0.992);
+}
+
+.svc-icon-squircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.svc-icon-squircle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svc-icon-squircle.is-blue {
+  background: rgba(0, 113, 227, 0.10);
+  color: #0071e3;
+}
+
+.svc-icon-squircle.is-emerald {
+  background: rgba(30, 142, 62, 0.10);
+  color: #1e8e3e;
+}
+
+.svc-icon-squircle.is-slate {
+  background: rgba(29, 29, 31, 0.08);
+  color: #1d1d1f;
+}
+
+.svc-deliver-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.svc-deliver-tags span {
+  padding: 4px 10px;
+  border-radius: 980px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #515154;
+}
+
+.section-alt .svc-deliver-tags span {
+  background: #f5f5f7;
+}
+
+.apple-concierge-bar {
+  margin-top: 24px;
+  padding: 22px 28px;
+  border-radius: 22px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.acb-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.acb-badge {
+  padding: 5px 12px;
+  border-radius: 980px;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.acb-left strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.acb-left p {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #6e6e73;
+}
+
+.acb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 3. /pricing/ Segmented Switcher, Selectable Cards & Apple TCO Calculator */
+.pricing-seg-wrap {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.pr-card[data-selectable-card] {
+  cursor: pointer;
+}
+
+.apple-tco-calc {
+  padding: 32px 34px;
+  border-radius: 26px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.tco-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.tco-lbl {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6e6e73;
+  margin-bottom: 10px;
+}
+
+.tco-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tco-slider-head label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.tco-slider-head strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0071e3;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 980px;
+  background: #d2d2d7;
+  outline: none;
+  cursor: pointer;
+}
+
+.apple-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  cursor: grab;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.apple-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.28);
+}
+
+.apple-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  cursor: grab;
+}
+
+.tco-ticks {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #86868b;
+}
+
+.tco-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tco-res-box {
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tco-res-box span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6e6e73;
+}
+
+.tco-res-box strong {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  font-variant-numeric: tabular-nums;
+}
+
+.tco-res-box small {
+  font-size: 12px;
+  color: #86868b;
+}
+
+.tco-res-box.is-savings {
+  background: linear-gradient(135deg, rgba(0, 113, 227, 0.08) 0%, rgba(30, 142, 62, 0.10) 100%);
+  border: 1px solid rgba(0, 113, 227, 0.20);
+}
+
+.tco-res-box.is-savings strong {
+  color: #0071e3;
+}
+
+.tco-res-box.is-savings small {
+  color: #1e8e3e;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .tco-controls,
+  .tco-results {
+    grid-template-columns: 1fr;
+  }
+  .apple-tco-calc {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .apple-concierge-bar {
+    padding: 18px;
+  }
+  .asb-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pricing-hero h1 {
+    font-size: 26px;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  #pricing-seg-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+}

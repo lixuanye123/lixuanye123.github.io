@@ -1,5 +1,9 @@
 /**
- * EqpKit 标准企业级 B2B 转化弹窗引擎（全部连接真实可打通微信、邮箱、下载直链与担保渠道）
+ * EqpKit Apple-Style Commercial Sheet Modal Engine (V2026J)
+ * - Context-aware Product Configurator & Specialist Service Booking Sheets
+ * - Smooth spring entrance/exit transitions, quick-tap scenario chips, live summary pill
+ * - 100% real live channels: WeChat (ouoKami_Sama), Email (1224846840@qq.com / lixuanye777@gmail.com),
+ *   Official Account, real Quark/GitHub/Baidu download mirrors & Goofish escrow links
  */
 (function () {
   "use strict";
@@ -25,14 +29,29 @@
       el.className = "toast";
       document.body.appendChild(el);
     }
-    el.textContent = msg;
+    el.innerHTML = '<svg class="toast-check" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>' + msg + "</span>";
     el.classList.add("show");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2600);
+    showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2800);
   }
 
-  function copyClip(text, msg) {
-    var ok = function () { showToast(msg || (isEn() ? "Copied to clipboard" : "已复制到剪贴板")); };
+  function flashButtonCopied(btn, copiedText) {
+    if (!btn) return;
+    if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+    btn.classList.add("is-copied");
+    btn.textContent = copiedText || (isEn() ? "✓ Copied" : "✓ 已复制");
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function () {
+      btn.classList.remove("is-copied");
+      btn.textContent = btn.dataset.origLabel;
+    }, 1800);
+  }
+
+  function copyClip(text, msg, triggerBtn) {
+    var ok = function () {
+      showToast(msg || (isEn() ? "Copied to clipboard" : "已复制到剪贴板"));
+      if (triggerBtn) flashButtonCopied(triggerBtn);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(ok, function () { fallbackCopy(text, ok); });
     } else {
@@ -61,77 +80,159 @@
     return "";
   }
 
-  /* ── Inject Modals Once ─────────────────────────────────────────────── */
+  function resolveSelectionMeta(specValue) {
+    var en = isEn();
+    if (specValue && specValue.indexOf("service:") === 0) {
+      var svcKey = specValue.split(":")[1];
+      var svc = ENT.services && ENT.services[svcKey];
+      if (svc) {
+        return {
+          isService: true,
+          kicker: en ? svc.kickerEn : svc.kickerZh,
+          title: en ? svc.nameEn : svc.nameZh,
+          price: en ? svc.priceEn : svc.priceZh,
+          sla: en ? svc.slaEn : svc.slaZh,
+          steps: en ? svc.stepsEn : svc.stepsZh,
+          chips: en ? svc.chipsEn : svc.chipsZh,
+          ctaLabel: en ? "Generate Booking Brief & Email" : "生成服务预约单并发送邮件"
+        };
+      }
+    }
+
+    var parts = (specValue || "secsgemkit:secs-pro").split(":");
+    var pKey = parts[0];
+    var tId = parts[1];
+    var prod = ENT.catalog[pKey] || ENT.catalog.secsgemkit;
+    var tier = prod.tiers.find(function (t) { return t.id === tId; }) || prod.tiers.find(function (t) { return t.rec; }) || prod.tiers[0];
+    var priceStr = tier.price === 0 ? (en ? "Free" : "¥0 免费") : ("¥" + tier.price.toLocaleString("en-US"));
+    return {
+      isService: false,
+      kicker: en ? "Official Quote & Live Demo" : "企业商务报价与选型演示",
+      title: prod.name + " · " + (en ? tier.nameEn : tier.nameZh),
+      price: priceStr + " · " + (en ? tier.unitEn : tier.unitZh),
+      sla: en ? ENT.identity.slaEn : ENT.identity.slaZh,
+      steps: en
+        ? ["01 Confirm Scenario", "02 Formal Quote & License PDF", "03 2-Hour Delivery"]
+        : ["01 确认机型与运行环境", "02 出具正式报价单与协议", "03 款到 2 小时内签发"],
+      chips: en ? (ENT.quickChipsProductEn || []) : (ENT.quickChipsProductZh || []),
+      ctaLabel: en ? "Generate Official Quote & Email" : "生成正式询价单并发送邮件"
+    };
+  }
+
+  /* ── Smooth Open / Close with Apple Spring Animation ───────────────── */
+  function openBackdrop(el) {
+    if (!el) return;
+    clearTimeout(el._closeTimer);
+    el.hidden = false;
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(function () {
+      el.classList.add("is-open");
+    });
+  }
+
+  function closeBackdrop(el) {
+    if (!el || el.hidden) return;
+    el.classList.remove("is-open");
+    clearTimeout(el._closeTimer);
+    el._closeTimer = setTimeout(function () {
+      el.hidden = true;
+      var anyOpen = document.querySelector(".modal-backdrop.is-open");
+      if (!anyOpen) document.body.classList.remove("modal-open");
+    }, 220);
+  }
+
+  function closeAllModals() {
+    closeBackdrop(document.getElementById("eqp-lead-modal"));
+    closeBackdrop(document.getElementById("eqp-download-modal"));
+  }
+
+  /* ── Inject Modals Once ────────────────────────────────────────────── */
   function ensureModals() {
     if (document.getElementById("eqp-lead-modal")) return;
 
     var wrap = document.createElement("div");
     wrap.innerHTML = [
-      /* 1. Enterprise Demo & Formal Quote Lead Modal (100% Real Contact Channels) */
+      /* 1. Apple Specialist & Formal Quote Sheet Modal */
       '<div class="modal-backdrop" id="eqp-lead-modal" hidden role="dialog" aria-modal="true" aria-labelledby="elm-title">',
-      '  <div class="contact-box ent-modal-box">',
+      '  <div class="contact-box ent-modal-box apple-sheet">',
       '    <div class="contact-head">',
       '      <div>',
-      '        <span class="ent-modal-kicker" id="elm-kicker">选型顾问与商务报价</span>',
+      '        <span class="ent-modal-kicker" id="elm-kicker">企业商务报价与选型演示</span>',
       '        <h3 id="elm-title">预约技术演示 / 获取正式报价单</h3>',
-      '        <p id="elm-sub">填写现场需求后自动生成询价单并直达工程师邮箱，也可直接复制微信号即时沟通。</p>',
+      '        <p id="elm-sub">选择意向方案或服务，点击一键生成规范询价单，支持微信秒连或邮件直达。</p>',
       '      </div>',
-      '      <button type="button" class="close-btn" data-close-ent-modal aria-label="Close">',
+      '      <button type="button" class="close-btn contact-close" data-close-ent-modal aria-label="Close">',
       '        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
       '      </button>',
       '    </div>',
+
+      /* Apple Selection Summary Banner + 3-Step Roadmap */
+      '    <div class="apple-sel-banner" id="elm-sel-banner">',
+      '      <div class="asb-top">',
+      '        <div>',
+      '          <strong id="asb-title">SecsGemKit 2.0 · 专业全兼容源码版</strong>',
+      '          <span id="asb-sla">工作日 2 小时内响应 · 支持正规增值税电子普票</span>',
+      '        </div>',
+      '        <span class="asb-price" id="asb-price">¥999 · 主力推荐</span>',
+      '      </div>',
+      '      <div class="asb-steps" id="asb-steps"></div>',
+      '    </div>',
+
       '    <form class="ent-lead-form" id="ent-lead-form" novalidate>',
       '      <div class="elf-grid">',
       '        <label class="elf-field">',
-      '          <span>企业 / 团队名称 *</span>',
-      '          <input type="text" id="elf-company" required placeholder="例如：某半导体设备公司 / 自动化团队">',
+      '          <span id="lbl-elf-sku">意向方案 / 工程服务</span>',
+      '          <select id="elf-sku"></select>',
       '        </label>',
       '        <label class="elf-field">',
-      '          <span>您的称呼与岗位 *</span>',
-      '          <input type="text" id="elf-name" required placeholder="例如：张工 · 上位机研发 / 采购">',
+      '          <span id="lbl-elf-contact">回访微信或接收邮箱 *</span>',
+      '          <input type="text" id="elf-contact" required placeholder="用于接收正式报价单、评估包与合同">',
       '        </label>',
       '      </div>',
       '      <div class="elf-grid">',
       '        <label class="elf-field">',
-      '          <span>回访微信或接收邮箱 *</span>',
-      '          <input type="text" id="elf-contact" required placeholder="用于接收正式报价单、评估包与合同样本">',
+      '          <span id="lbl-elf-company">企业 / 团队名称 *</span>',
+      '          <input type="text" id="elf-company" required placeholder="例如：某半导体装备公司 / 自动化团队">',
       '        </label>',
       '        <label class="elf-field">',
-      '          <span>意向产品与授权版本</span>',
-      '          <select id="elf-sku"></select>',
+      '          <span id="lbl-elf-name">您的称呼与岗位 *</span>',
+      '          <input type="text" id="elf-name" required placeholder="例如：张工 · 上位机研发 / 采购">',
       '        </label>',
       '      </div>',
+      '      <div class="elf-quick-wrap">',
+      '        <span class="elf-quick-lbl" id="lbl-elf-chips">点选现场标签（自动填入备注）</span>',
+      '        <div class="elf-chips" id="elf-chips"></div>',
+      '      </div>',
       '      <label class="elf-field">',
-      '        <span>现场 PLC / 运行环境与交付需求（选填）</span>',
-      '        <textarea id="elf-note" rows="2" placeholder="例如：西门子 S7-1500 + Win7 .NET 4.8 工控机，下月进 12 寸厂验收，需开具电子普票"></textarea>',
+      '        <span id="lbl-elf-note">补充需求说明（选填）</span>',
+      '        <textarea id="elf-note" rows="2" placeholder="例如：西门子 S7-1500 + Win7 .NET 4.8 工控机，下月进 12 寸厂验收"></textarea>',
       '      </label>',
-      '      <div class="elf-error" id="elf-error" hidden>请填写企业/团队名称、称呼及回访微信或邮箱，或直接添加下方微信沟通。</div>',
+      '      <div class="elf-error" id="elf-error" hidden>请填写回访微信或邮箱、企业/团队名称与称呼，或直接复制下方微信号即时沟通。</div>',
       '      <div class="elf-actions">',
-      '        <button type="submit" class="btn btn-primary" id="elf-submit-btn">生成询价单并发送邮件</button>',
+      '        <button type="submit" class="btn btn-primary" id="elf-submit-btn">生成正式询价单并发送邮件</button>',
       '        <button type="button" class="btn btn-secondary" id="elf-copy-direct">复制需求并加微信对接</button>',
-      '        <a class="btn btn-secondary" id="elf-xianyu-direct" href="#" target="_blank" rel="noopener noreferrer" hidden>平台担保拍单 ↗</a>',
+      '        <a class="btn btn-secondary" id="elf-xianyu-direct" href="#" target="_blank" rel="noopener noreferrer" hidden>担保平台拍单 ↗</a>',
       '      </div>',
       '    </form>',
+
       '    <div class="elf-success" id="elf-success" hidden>',
-      '      <div class="elf-succ-badge" id="elf-ticket-id">询价单号：EQP-20260001 · 已复制</div>',
-      '      <p id="elf-succ-msg">询价单已自动复制到剪贴板，并正在调起邮件客户端发送至 1224846840@qq.com。如需最快响应，请直接添加下方微信号粘贴发送：</p>',
+      '      <div class="elf-succ-badge" id="elf-ticket-id">✓ 询价单号：EQP-20260001 · 已复制</div>',
+      '      <p id="elf-succ-msg">询价单已自动复制到剪贴板，可一键发送至工程师邮箱，或直接添加微信号粘贴发送：</p>',
       '      <pre class="order-tpl-pre" id="elf-summary-pre"></pre>',
-      '      <div class="elf-actions" style="margin-top:10px;">',
+      '      <div class="elf-actions" style="margin-top:12px;">',
       '        <a class="btn btn-primary btn-sm" id="elf-mailto-btn" href="#">打开邮件发送</a>',
       '        <button type="button" class="btn btn-secondary btn-sm" id="elf-copy-wx-after">复制微信号：' + ENT.identity.wechatId + '</button>',
       '        <button type="button" class="btn btn-secondary btn-sm" id="elf-reset-btn">返回修改</button>',
       '      </div>',
       '    </div>',
+
       '    <div class="ent-direct-bar">',
-      '      <div>',
-      '        <span class="edb-lbl">商务与技术微信（最快响应）</span>',
+      '      <div class="edb-info">',
+      '        <span class="edb-lbl">原厂技术与商务微信（最快 10 分钟响应）</span>',
       '        <strong id="edb-wx">' + ENT.identity.wechatId + '</strong>',
+      '        <span class="edb-sub-mail">邮箱：' + ENT.identity.salesEmail + ' / ' + ENT.identity.salesEmailEn + '</span>',
       '      </div>',
-      '      <div>',
-      '        <span class="edb-lbl">商务与收货邮箱（国内 / 海外）</span>',
-      '        <strong id="edb-email">' + ENT.identity.salesEmail + ' / ' + ENT.identity.salesEmailEn + '</strong>',
-      '      </div>',
-      '      <div style="display:flex;gap:6px;flex-wrap:wrap;">',
+      '      <div class="edb-btns">',
       '        <button type="button" class="btn btn-primary btn-sm" id="edb-copy-wx">复制微信号</button>',
       '        <button type="button" class="btn btn-secondary btn-sm" id="edb-copy-mail">复制邮箱</button>',
       '      </div>',
@@ -139,29 +240,29 @@
       '  </div>',
       '</div>',
 
-      /* 2. Enterprise Download Center Modal (100% Real Reachable Download & Fulfillment Links) */
+      /* 2. Apple-Style Official Evaluation Download Center Sheet */
       '<div class="modal-backdrop" id="eqp-download-modal" hidden role="dialog" aria-modal="true" aria-labelledby="edm-title">',
-      '  <div class="contact-box ent-modal-box">',
+      '  <div class="contact-box ent-modal-box apple-sheet">',
       '    <div class="contact-head">',
       '      <div>',
       '        <span class="ent-modal-kicker" id="edm-kicker">官方评估发行版下载中心</span>',
       '        <h3 id="edm-title">免费下载本机评估包（免安装环境）</h3>',
-      '        <p id="edm-sub">支持国内高速直链、GitHub 官方发布源或微信/邮件即时获取离线测试包。</p>',
+      '        <p id="edm-sub">支持国内高速直链、GitHub 官方源，或通过微信与邮箱即时获取离线评估包。</p>',
       '      </div>',
-      '      <button type="button" class="close-btn" data-close-ent-modal aria-label="Close">',
+      '      <button type="button" class="close-btn contact-close" data-close-ent-modal aria-label="Close">',
       '        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
       '      </button>',
       '    </div>',
       '    <div class="edm-tabs" id="edm-tabs" role="tablist"></div>',
       '    <div class="edm-card" id="edm-card"></div>',
       '    <div class="ent-direct-bar">',
-      '      <div>',
-      '        <span class="edb-lbl">技术支持微信 / 公众号</span>',
+      '      <div class="edb-info">',
+      '        <span class="edb-lbl">评估技术支持微信 / 公众号</span>',
       '        <strong>' + ENT.identity.wechatId + ' · ' + ENT.identity.officialAccount + '</strong>',
       '      </div>',
-      '      <div style="display:flex;gap:6px;flex-wrap:wrap;">',
+      '      <div class="edb-btns">',
       '        <button type="button" class="btn btn-secondary btn-sm" id="edm-copy-wx">复制微信号</button>',
-      '        <button type="button" class="btn btn-primary btn-sm" id="edm-to-quote">实测后申请报价单 →</button>',
+      '        <button type="button" class="btn btn-primary btn-sm" id="edm-to-quote">实测后申请报价 →</button>',
       '      </div>',
       '    </div>',
       '  </div>',
@@ -187,19 +288,75 @@
         html.push('<option value="' + pKey + ":" + tier.id + '">' + label + "</option>");
       });
     });
-    html.push('<option value="service:fat">' + (en ? "Vendor Service — Fab FAT Acceptance Escort (From ¥1,500)" : "原厂工程服务 — 晶圆厂 SECS/GEM 验收专项陪跑（¥1,500 起）") + "</option>");
-    html.push('<option value="service:custom">' + (en ? "Vendor Service — Turnkey Equipment HMI / MES Custom" : "原厂工程服务 — 设备上位机与产线联网交钥匙定制（里程碑）") + "</option>");
-    html.push('<option value="service:debug">' + (en ? "Vendor Service — Urgent Remote Troubleshooting" : "原厂工程服务 — 工业通信与 SECS 紧急远程排障（¥99 / ¥299）") + "</option>");
+    html.push('<option value="service:debug">' + (en ? "Specialist Service — Urgent PLC / SECS Remote Debug" : "原厂工程服务 — 工业通信与 SECS 紧急远程排障（¥99 / ¥299）") + "</option>");
+    html.push('<option value="service:fat">' + (en ? "Specialist Service — Fab FAT Acceptance Escort (From ¥1,500)" : "原厂工程服务 — 晶圆厂 SECS/GEM 验收专项陪跑（¥1,500 起）") + "</option>");
+    html.push('<option value="service:custom">' + (en ? "Specialist Service — Turnkey Equipment HMI / MES Custom" : "原厂工程服务 — 设备上位机与产线联网交钥匙定制（里程碑）") + "</option>");
     sel.innerHTML = html.join("");
   }
 
-  function syncXianyuButton() {
+  function syncSelectionUI() {
     var sel = document.getElementById("elf-sku");
+    if (!sel) return;
+    var val = sel.value;
+    var meta = resolveSelectionMeta(val);
+    var en = isEn();
+
+    var kicker = document.getElementById("elm-kicker");
+    var title = document.getElementById("elm-title");
+    var sub = document.getElementById("elm-sub");
+    var asbTitle = document.getElementById("asb-title");
+    var asbSla = document.getElementById("asb-sla");
+    var asbPrice = document.getElementById("asb-price");
+    var asbSteps = document.getElementById("asb-steps");
+    var chipsBox = document.getElementById("elf-chips");
+    var submitBtn = document.getElementById("elf-submit-btn");
     var xBtn = document.getElementById("elf-xianyu-direct");
-    if (!sel || !xBtn) return;
-    var xUrl = resolveXianyuUrl(sel.value);
-    xBtn.hidden = !xUrl;
-    if (xUrl) xBtn.setAttribute("href", xUrl);
+
+    if (kicker) kicker.textContent = meta.kicker;
+    if (title) {
+      title.textContent = meta.isService
+        ? (en ? ("Book Specialist · " + meta.title) : ("预约原厂服务 · " + meta.title))
+        : (en ? "Request Official Quote / Live Demo" : "预约技术演示 / 获取正式报价单");
+    }
+    if (sub) {
+      sub.textContent = meta.isService
+        ? (en ? "Select your shop-floor symptoms below to generate a structured engineering brief immediately." : "点选现场特征标签即可快速生成服务预约单，直连原厂工程师排查或排期。")
+        : (en ? "Generate an official quote request with contract & VAT invoice support, or copy WeChat for instant reply." : "点选运行环境标签即可一键生成规范询价单，支持微信即时沟通或邮件直达。");
+    }
+    if (asbTitle) asbTitle.textContent = meta.title;
+    if (asbSla) asbSla.textContent = meta.sla;
+    if (asbPrice) asbPrice.textContent = meta.price;
+    if (asbSteps) {
+      asbSteps.innerHTML = (meta.steps || []).map(function (st) {
+        return '<span class="asb-step-pill">' + st + "</span>";
+      }).join("");
+    }
+    if (submitBtn) submitBtn.textContent = meta.ctaLabel;
+
+    if (chipsBox) {
+      chipsBox.innerHTML = (meta.chips || []).map(function (c) {
+        return '<button type="button" class="elf-chip" data-chip-val="' + c + '">' + c + "</button>";
+      }).join("");
+      chipsBox.querySelectorAll(".elf-chip").forEach(function (chipBtn) {
+        chipBtn.addEventListener("click", function () {
+          chipBtn.classList.toggle("active");
+          var noteEl = document.getElementById("elf-note");
+          if (!noteEl) return;
+          var selected = Array.prototype.slice.call(chipsBox.querySelectorAll(".elf-chip.active")).map(function (b) {
+            return b.getAttribute("data-chip-val");
+          });
+          var customPart = (noteEl.dataset.manualText || "").trim();
+          var chipLine = selected.length ? ("[" + selected.join(" · ") + "]") : "";
+          noteEl.value = [chipLine, customPart].filter(Boolean).join(" ");
+        });
+      });
+    }
+
+    if (xBtn) {
+      var xUrl = resolveXianyuUrl(val);
+      xBtn.hidden = !xUrl;
+      if (xUrl) xBtn.setAttribute("href", xUrl);
+    }
   }
 
   var currentDlProduct = "secsgemkit";
@@ -236,61 +393,60 @@
 
     var btnsHtml = [];
     if (dl.cdnUrl) {
-      btnsHtml.push('<a class="btn btn-primary btn-sm" href="' + dl.cdnUrl + '" target="_blank" rel="noopener noreferrer">' + (en ? "Direct Enterprise CDN ↗" : "官方域名高速直下 ↗") + "</a>");
+      btnsHtml.push('<a class="btn btn-primary btn-sm" href="' + dl.cdnUrl + '" target="_blank" rel="noopener noreferrer">' + (en ? "Direct Enterprise CDN ↗" : "官方高速直下 ↗") + "</a>");
     }
     if (dl.quarkUrl) {
-      btnsHtml.push('<a class="btn ' + (dl.cdnUrl ? "btn-secondary" : "btn-primary") + ' btn-sm" href="' + dl.quarkUrl + '" target="_blank" rel="noopener noreferrer">' + (en ? "China High-Speed Mirror (Quark) ↗" : "国内高速直下（夸克免提取码） ↗") + "</a>");
+      btnsHtml.push('<a class="btn ' + (dl.cdnUrl ? "btn-secondary" : "btn-primary") + ' btn-sm" href="' + dl.quarkUrl + '" target="_blank" rel="noopener noreferrer">' + (en ? "China High-Speed Mirror ↗" : "国内高速直下（夸克免提取码） ↗") + "</a>");
     }
     if (dl.githubUrl) {
-      btnsHtml.push('<a class="btn btn-secondary btn-sm" href="' + dl.githubUrl + '" target="_blank" rel="noopener noreferrer">GitHub Releases 官方源 ↗</a>');
+      btnsHtml.push('<a class="btn btn-secondary btn-sm" href="' + dl.githubUrl + '" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>');
     }
     if (dl.baiduUrl) {
-      btnsHtml.push('<a class="btn btn-secondary btn-sm" href="' + dl.baiduUrl + '" target="_blank" rel="noopener noreferrer">' + (en ? ("Baidu Cloud (Code: " + dl.baiduCode + ") ↗") : ("百度网盘（提取码 " + dl.baiduCode + "） ↗")) + "</a>");
+      btnsHtml.push('<a class="btn btn-secondary btn-sm" href="' + dl.baiduUrl + '" target="_blank" rel="noopener noreferrer">' + (en ? ("Baidu Cloud (" + dl.baiduCode + ") ↗") : ("百度网盘（码 " + dl.baiduCode + "） ↗")) + "</a>");
     }
 
-    /* When package has no public mirror yet, provide real working WeChat + Email + OA triggers */
     if (!btnsHtml.length) {
       var mailSubj = encodeURIComponent("申请获取免费评估安装包 - " + prod.name);
       var mailBody = encodeURIComponent("您好，申请获取 " + prod.name + " (" + dl.pkgName + ") 免装评估包。\n\n现场 PLC / 运行环境：\n单位或称呼：");
       btnsHtml.push('<button type="button" class="btn btn-primary btn-sm" data-dl-copy-wx="1">' + (en ? ("Copy WeChat for Instant Package (" + ENT.identity.wechatId + ")") : ("复制微信号秒领安装包 (" + ENT.identity.wechatId + ")")) + "</button>");
-      btnsHtml.push('<a class="btn btn-secondary btn-sm" href="mailto:' + activeMail + "?subject=" + mailSubj + "&body=" + mailBody + '">' + (en ? ("Request via Email (" + activeMail + ")") : "发邮件获取评估包直链") + "</a>");
-      btnsHtml.push('<button type="button" class="btn btn-secondary btn-sm" data-dl-copy-oa="1">' + (en ? "Copy WeChat Official Account" : "复制公众号：半导体自动化笔记") + "</button>");
+      btnsHtml.push('<a class="btn btn-secondary btn-sm" href="mailto:' + activeMail + "?subject=" + mailSubj + "&body=" + mailBody + '">' + (en ? "Request via Email" : "发邮件获取下载直链") + "</a>");
+      btnsHtml.push('<button type="button" class="btn btn-secondary btn-sm" data-dl-copy-oa="1">' + (en ? "Copy Official Account" : "复制公众号：半导体自动化笔记") + "</button>");
     }
 
     card.innerHTML = [
       '<div class="edm-pkg-head">',
       '  <div>',
-      '    <strong>' + dl.pkgName + '</strong>',
+      '    <strong>' + dl.pkgName + "</strong>",
       '    <span>' + dl.size + "</span>",
       '  </div>',
-      '  <span class="edm-verified-badge">WIN-X64 PORTABLE</span>',
+      '  <span class="edm-verified-badge">WIN-X64 免装便携</span>',
       '</div>',
       '<p class="edm-env">' + (en ? dl.envEn : dl.envZh) + "</p>",
       '<div class="edm-dl-btns">' + btnsHtml.join("") + "</div>",
       '<div class="edm-sha-box">',
-      '  <span>' + (en ? "Verify / Self-Test: " : "本地校验与自检命令：") + "<code>" + dl.verifyCmd + "</code></span>",
-      '  <button type="button" class="copy-btn" data-copy-cmd="1">' + (en ? "Copy Command" : "复制命令") + "</button>",
+      '  <span>' + (en ? "Verify: " : "本地校验命令：") + "<code>" + dl.verifyCmd + "</code></span>",
+      '  <button type="button" class="copy-btn" data-copy-cmd="1">' + (en ? "Copy" : "复制") + "</button>",
       '</div>'
     ].join("");
 
     var wxBtn = card.querySelector("[data-dl-copy-wx]");
     if (wxBtn) {
       wxBtn.addEventListener("click", function () {
-        copyClip(ENT.identity.wechatId, "已复制微信号：" + ENT.identity.wechatId + "（添加备注 " + prod.name + " 即刻发包）");
+        copyClip(ENT.identity.wechatId, "已复制微信号：" + ENT.identity.wechatId + "（添加备注 " + prod.name + " 即刻发包）", wxBtn);
       });
     }
 
     var oaBtn = card.querySelector("[data-dl-copy-oa]");
     if (oaBtn) {
       oaBtn.addEventListener("click", function () {
-        copyClip(ENT.identity.officialAccount, "已复制公众号：" + ENT.identity.officialAccount);
+        copyClip(ENT.identity.officialAccount, "已复制公众号：" + ENT.identity.officialAccount, oaBtn);
       });
     }
 
     var cmdBtn = card.querySelector("[data-copy-cmd]");
     if (cmdBtn) {
       cmdBtn.addEventListener("click", function () {
-        copyClip(dl.verifyCmd, isEn() ? "Command copied" : "校验命令已复制");
+        copyClip(dl.verifyCmd, isEn() ? "Command copied" : "校验命令已复制", cmdBtn);
       });
     }
   }
@@ -301,25 +457,17 @@
     var contact = (document.getElementById("elf-contact").value || "").trim() || "（未填写回访方式）";
     var skuSel = document.getElementById("elf-sku");
     var skuText = skuSel && skuSel.options[skuSel.selectedIndex] ? skuSel.options[skuSel.selectedIndex].text : "";
-    var note = (document.getElementById("elf-note").value || "").trim() || "申请获取评估建议、正式报价单与商业授权协议样本";
+    var note = (document.getElementById("elf-note").value || "").trim() || "申请获取选型建议、正式报价单与授权协议样本";
 
     return [
-      "【EqpKit 演示与商业报价申请单】",
-      "询价单号：" + ticketId,
+      "【EqpKit 演示预约与商业报价申请单】",
+      "单    号：" + ticketId,
       "申请单位：" + comp,
       "联 系 人：" + name,
       "回访方式：" + contact,
       "意向方案：" + skuText,
-      "现场环境：" + note
+      "现场需求：" + note
     ].join("\n");
-  }
-
-  function closeAllModals() {
-    var m1 = document.getElementById("eqp-lead-modal");
-    var m2 = document.getElementById("eqp-download-modal");
-    if (m1) m1.hidden = true;
-    if (m2) m2.hidden = true;
-    document.body.classList.remove("modal-open");
   }
 
   function openLeadModal(spec) {
@@ -330,10 +478,15 @@
     var succ = document.getElementById("elf-success");
     var err = document.getElementById("elf-error");
     var sel = document.getElementById("elf-sku");
+    var noteEl = document.getElementById("elf-note");
 
     if (form) form.hidden = false;
     if (succ) succ.hidden = true;
     if (err) err.hidden = true;
+    if (noteEl) {
+      noteEl.value = "";
+      noteEl.dataset.manualText = "";
+    }
 
     if (sel && spec) {
       var matched = false;
@@ -354,21 +507,14 @@
       }
     }
 
-    syncXianyuButton();
-    if (m) {
-      m.hidden = false;
-      document.body.classList.add("modal-open");
-    }
+    syncSelectionUI();
+    openBackdrop(m);
   }
 
   function openDownloadModal(pKey) {
     ensureModals();
     renderDownloadProduct(pKey || "secsgemkit");
-    var m = document.getElementById("eqp-download-modal");
-    if (m) {
-      m.hidden = false;
-      document.body.classList.add("modal-open");
-    }
+    openBackdrop(document.getElementById("eqp-download-modal"));
   }
 
   function bindModalEvents() {
@@ -390,12 +536,18 @@
     });
 
     var skuSel = document.getElementById("elf-sku");
-    if (skuSel) skuSel.addEventListener("change", syncXianyuButton);
+    if (skuSel) skuSel.addEventListener("change", syncSelectionUI);
+
+    var noteEl = document.getElementById("elf-note");
+    if (noteEl) {
+      noteEl.addEventListener("input", function () {
+        noteEl.dataset.manualText = noteEl.value.replace(/^\[[^\]]+\]\s*/, "");
+      });
+    }
 
     var form = document.getElementById("ent-lead-form");
     var err = document.getElementById("elf-error");
     var succ = document.getElementById("elf-success");
-    var lastSummary = "";
 
     if (form) {
       form.addEventListener("submit", function (e) {
@@ -410,7 +562,7 @@
         if (err) err.hidden = true;
 
         var ticket = "EQP-" + new Date().getFullYear() + String(Math.floor(1000 + Math.random() * 9000));
-        lastSummary = buildLeadSummary(ticket);
+        var summary = buildLeadSummary(ticket);
         var targetEmail = getActiveEmail();
 
         if (ENT.identity.leadWebhookUrl) {
@@ -418,29 +570,29 @@
             fetch(ENT.identity.leadWebhookUrl, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ ticket: ticket, company: comp, name: name, contact: contact, summary: lastSummary })
+              body: JSON.stringify({ ticket: ticket, company: comp, name: name, contact: contact, summary: summary })
             });
           } catch (_) {}
         }
 
         var mailHref = "mailto:" + targetEmail
-          + "?subject=" + encodeURIComponent("[" + ticket + "] EqpKit 报价与技术演示申请 - " + comp)
-          + "&body=" + encodeURIComponent(lastSummary);
+          + "?subject=" + encodeURIComponent("[" + ticket + "] EqpKit 预约与报价申请 - " + comp)
+          + "&body=" + encodeURIComponent(summary);
 
         var ticketEl = document.getElementById("elf-ticket-id");
         var succMsg = document.getElementById("elf-succ-msg");
         var preEl = document.getElementById("elf-summary-pre");
         var mailBtn = document.getElementById("elf-mailto-btn");
-        if (ticketEl) ticketEl.textContent = "正式询价单号：" + ticket + " · 已生成并复制";
+        if (ticketEl) ticketEl.textContent = "✓ 正式申请单号：" + ticket + " · 已自动复制";
         if (succMsg) {
-          succMsg.textContent = "询价单已自动复制，您可点击「打开邮件发送」直达 " + targetEmail + "，或直接添加微信 " + ENT.identity.wechatId + " 粘贴发送：";
+          succMsg.textContent = "申请单已复制到剪贴板，点击「打开邮件发送」直达 " + targetEmail + "，或直接添加微信 " + ENT.identity.wechatId + " 粘贴发送：";
         }
-        if (preEl) preEl.textContent = lastSummary;
+        if (preEl) preEl.textContent = summary;
         if (mailBtn) mailBtn.setAttribute("href", mailHref);
 
         form.hidden = true;
         if (succ) succ.hidden = false;
-        copyClip(lastSummary, "询价单 " + ticket + " 已复制，可发邮件或加微信 " + ENT.identity.wechatId);
+        copyClip(summary, "申请单 " + ticket + " 已复制，可发邮件或加微信 " + ENT.identity.wechatId);
       });
     }
 
@@ -449,14 +601,14 @@
       copyDirectBtn.addEventListener("click", function () {
         var ticket = "EQP-" + new Date().getFullYear() + String(Math.floor(1000 + Math.random() * 9000));
         var txt = buildLeadSummary(ticket);
-        copyClip(txt + "\n对接微信号：" + ENT.identity.wechatId, "需求单已复制！请打开微信搜索添加：" + ENT.identity.wechatId);
+        copyClip(txt + "\n对接微信号：" + ENT.identity.wechatId, "需求单已复制！微信搜索添加：" + ENT.identity.wechatId, copyDirectBtn);
       });
     }
 
     var copyWxAfter = document.getElementById("elf-copy-wx-after");
     if (copyWxAfter) {
       copyWxAfter.addEventListener("click", function () {
-        copyClip(ENT.identity.wechatId, "已复制微信号：" + ENT.identity.wechatId);
+        copyClip(ENT.identity.wechatId, "已复制微信号：" + ENT.identity.wechatId, copyWxAfter);
       });
     }
 
@@ -471,7 +623,7 @@
     var copyWxBtn = document.getElementById("edb-copy-wx");
     if (copyWxBtn) {
       copyWxBtn.addEventListener("click", function () {
-        copyClip(ENT.identity.wechatId, "已复制商务微信号：" + ENT.identity.wechatId);
+        copyClip(ENT.identity.wechatId, "已复制商务微信号：" + ENT.identity.wechatId, copyWxBtn);
       });
     }
 
@@ -479,14 +631,14 @@
     if (copyMailBtn) {
       copyMailBtn.addEventListener("click", function () {
         var m = getActiveEmail();
-        copyClip(m, "已复制商务邮箱：" + m);
+        copyClip(m, "已复制商务邮箱：" + m, copyMailBtn);
       });
     }
 
     var dlCopyWx = document.getElementById("edm-copy-wx");
     if (dlCopyWx) {
       dlCopyWx.addEventListener("click", function () {
-        copyClip(ENT.identity.wechatId, "已复制技术支持微信号：" + ENT.identity.wechatId);
+        copyClip(ENT.identity.wechatId, "已复制技术支持微信号：" + ENT.identity.wechatId, dlCopyWx);
       });
     }
 
@@ -494,12 +646,21 @@
     if (toQuoteBtn) {
       toQuoteBtn.addEventListener("click", function () {
         closeAllModals();
-        openLeadModal(currentDlProduct);
+        setTimeout(function () { openLeadModal(currentDlProduct); }, 230);
       });
     }
   }
 
   document.addEventListener("click", function (e) {
+    var copyTrigger = e.target.closest("[data-apple-copy]");
+    if (copyTrigger) {
+      e.preventDefault();
+      var val = copyTrigger.getAttribute("data-apple-copy");
+      var msg = copyTrigger.getAttribute("data-copy-msg") || ("已复制：" + val);
+      copyClip(val, msg, copyTrigger);
+      return;
+    }
+
     var dlBtn = e.target.closest("[data-open-download]");
     if (dlBtn) {
       e.preventDefault();
@@ -521,8 +682,18 @@
     }
   });
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var card = e.target.closest("[role='button'][data-open-quote]");
+    if (card) {
+      e.preventDefault();
+      openLeadModal(card.getAttribute("data-open-quote") || "service:fat");
+    }
+  });
+
   window.EQPKIT_MODALS = {
     openQuote: openLeadModal,
-    openDownload: openDownloadModal
+    openDownload: openDownloadModal,
+    copyWithToast: copyClip
   };
 })();
